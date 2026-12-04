@@ -1,0 +1,121 @@
+=== Rank Orbit MCP ===
+Contributors: rankorbit
+Tags: mcp, ai, elementor, page-builder, automation
+Requires at least: 6.9
+Tested up to: 7.1
+Stable tag: 3.29.1
+Requires PHP: 8.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Connect AI agents (Claude, Cursor, ChatGPT and other MCP clients) to this WordPress site to build Elementor pages and manage content.
+
+== Description ==
+
+Rank Orbit MCP turns a WordPress site into an MCP (Model Context Protocol) server. An AI client connected to it can read and edit Elementor pages, WordPress content, media, menus, settings and more, with a History screen to review and undo changes.
+
+Rank Orbit MCP is a fork of EMCP Tools by Mian Shahzad Raza (https://github.com/msrbuilds/elementor-mcp), distributed under the GNU GPL v2 or later. This fork removes the upstream licensing SDK, the EMCP Cloud connection and the upstream updater, and contains the free feature set only.
+
+**Main features**
+
+* Elementor pages, containers, widgets, atomic elements (Elementor 4), templates, global colors and fonts, and whole pages built from one JSON structure.
+* WordPress content: posts, pages, custom post types, taxonomy terms, media, menus, users, settings, plugins and themes.
+* Yoast SEO and Rank Math: post, page and category SEO (title, description, focus keyword, canonical, robots, social, schema), a site-wide audit of what is missing, and SEO settings, all undoable from History.
+* Schema (JSON-LD): a site business profile (LocalBusiness and 50+ subtypes such as Dentist, LegalService, Restaurant, RealEstateAgent, Organization or Person) on every page, and Service, FAQ, Contact, Product, Event, Article, HowTo, VideoObject or any schema.org type on single pages. Works on its own or joins the Yoast SEO / Rank Math schema graph.
+* Integrations with ACF, Meta Box, Contact Form 7, Slim SEO, Kadence, Astra, Spectra, GeneratePress, Redirection, LiteSpeed Cache, Wordfence and others when those plugins are active.
+* Performance analyzer and security scanner.
+* Stock images from Unsplash, Pexels and Pixabay (API keys required).
+* History with undo, MCP log, redirects, prompts and brand kits.
+
+SEO-safe preset: the SEO write tools (Yoast SEO, Rank Math, Schema, creating and updating redirects) are on, together with the Elementor, page, post and media tools. Plugin and theme installs, users, files and file reads, raw database queries, WP-CLI, deleting posts, page content, media, terms or redirects, WordPress settings, menu changes and custom code (including custom JavaScript) stay switched off. Site-wide SEO changes and noindexing a live page need confirm:true. Adjust any tool under Rank Orbit MCP > Tools.
+
+== Installation ==
+
+1. Upload the zip under Plugins > Add New > Upload Plugin and activate it.
+2. Open Rank Orbit MCP > Connection and follow the four steps to connect your AI client.
+3. Create a separate WordPress user and Application Password for the AI client where possible, and revoke it when you no longer need it.
+
+The MCP endpoint is `https://your-site.com/wp-json/mcp/rankorbit-mcp-server`.
+
+Do not run Rank Orbit MCP and the original EMCP Tools plugin on the same site. They share internal code, so Rank Orbit MCP pauses itself when EMCP Tools is active.
+
+== Updates ==
+
+This plugin does not update itself. Download the new zip from the GitHub releases of the Rank Orbit MCP repository and upload it under Plugins > Add New > Upload Plugin (choose "Replace current with uploaded").
+
+== External services ==
+
+The plugin only contacts outside services for features you use:
+
+* wordpress.org: plugin and theme installs, core file checksums for the security scanner.
+* Unsplash, Pexels, Pixabay: stock image search, with your own API keys.
+* The URL you ask a tool to fetch, for example when sideloading an image.
+
+== Changelog ==
+
+= 3.29.1 =
+* Fix: connecting an MCP client (claude.ai connector, Claude Desktop) failed at the WordPress sign-in on sites where another plugin answers every /.well-known/oauth-* address itself, such as RTMKit for Elementor. Rank Orbit MCP now answers the discovery addresses that name its own MCP endpoint and sign-in server first; the shared addresses are left to the other plugin.
+
+= 3.29.0 =
+* Based on EMCP Tools 3.22.1 (was 3.22.0). Brings its fix that keeps backslashes in custom fields, ACF values and SEO fields, a clear-cache tool, protected backups before file edits (with a File backups panel under History), update-code-snippet, delete-code-snippet and background site backups. Tools that delete, purge or change code stay off by default.
+* Fix: changing only the page template with update-page-settings was not recorded in History; an undo of page settings now also restores the page template.
+Full sweep: every tool that is on by default was run on a test site, checked for History, undo (the database must match the state before the change exactly) and PHP warnings, and every admin screen was opened and checked.
+* Security: query (raw SQL reads), read-file, search-files and add-custom-js are switched off by default, also once when updating. query could read any plugin's stored secrets, such as SMTP passwords or payment keys. Switch them on under Rank Orbit MCP > Tools only on sites where you need them.
+* Fix: terms created for new names by set-post-terms, create-post and update-post are recorded in History, so an undo also removes them (it left empty terms behind). set-post-terms now reports the created names.
+* Fix: the media alt text set by add-atomic-image is recorded in History and restored by an undo.
+* Fix: the admin top bar no longer shows a Changelog icon that opened a "not allowed" page, or the empty notifications bell.
+* Fix: the 3.28.0 tool preset (delete-post, delete-page-content, WordPress update-settings and menu-write off) is now also applied on the first MCP, REST or front-end request after an update, not only when someone opens wp-admin.
+* Fix: undoing a global class delete restores the pages through Elementor, so Elementor's record of which page uses which class is rebuilt. Before, a later undo of the class's creation left the class id on those elements.
+* Fix: when a global class undo is refused because of newer class changes, the message lists those change ids, newest first.
+
+= 3.28.0 =
+* Fix: forms and other repeater widgets (icon list, price list, slides, tabs, social icons and more) saved through MCP tools now get the row ids Elementor expects. Form fields get a valid, unique custom_id (from the label, or email / tel / message), so inputs no longer render as name="form_fields[]" and submissions map to the right fields. Existing valid ids are never changed.
+* Fix: creating, updating, deleting and reordering global classes is now recorded in History and can be undone. Undoing a delete also puts the class back on the pages Elementor removed it from.
+* Fix: the notifications panel in the admin no longer loads upstream EMCP news and Pro offers from emcptools.com. Nothing is fetched and the panel stays empty; a list cached by an earlier version is deleted.
+* Change: the confirm message for site-wide SEO changes no longer says the change is irreversible; it can be undone from History.
+* Change: delete-post, delete-page-content, WordPress update-settings and menu-write (menu changes have no undo) are switched off by default, also once when updating. Switch any of them on under Rank Orbit MCP > Tools; a tool you switch on afterwards stays on.
+
+= 3.27.0 =
+* New: SEO-safe preset. Yoast SEO write, Rank Math write, Schema write, Create Redirect and Update Redirect are on by default (also switched on once when updating; a tool you switch off afterwards stays off). Delete Redirect and every risky tool stay off.
+* New: safety confirmations. Yoast / Rank Math site settings and the schema site profile need confirm:true; setting noindex on a published page, the home page, the posts page or a term with published posts needs confirm:true. Drafts and ordinary SEO edits need no confirmation.
+
+= 3.26.0 =
+* New: page caches are cleared after MCP changes, so visitors see the new version at once. A changed page clears only itself; Elementor kit (global colors, fonts, classes, variables), templates, SEO settings, term SEO and the schema site profile clear all pages. Supports 10Web Booster, WP-Optimize, LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer and Breeze, plus the rankorbit_mcp_purge_post / rankorbit_mcp_purge_all actions for other cache layers. History undo clears caches too.
+* New: when an undo is refused because the same page or object has newer changes, the error now lists those change ids, newest first, so you know what to undo first.
+* New: schema and Yoast / Rank Math audits accept status "any"; their descriptions say that drafts are only listed when status is passed.
+
+= 3.25.0 =
+* Fix: add-atomic-widget and update-atomic-widget stored e-heading, e-paragraph and e-button text in a format Elementor 4.3+ renders as an empty element. Text is now wrapped the way the installed Elementor expects.
+* Fix: build-page and save-as-template are recorded in History as creations (undo removes the new page or template); sideload-image and set-post-terms are now recorded and undoable.
+* Security: content mirror exports (export-content) moved from the public uploads/emcp-content-mirror folder to a folder with a per-site secret name, with deny files for Apache, LiteSpeed and IIS. An existing folder is moved automatically.
+* New: create-page accepts a slug.
+* Fix: get-global-settings lists custom colors and fonts next to the system ones.
+* Fix: list-widgets search matches multi-word queries and hyphenated names.
+* Fix: add-block, insert-pattern and move-block report the path the block actually landed at.
+
+= 3.24.1 =
+* Fix: the query tool now reports SQL errors (unknown table, syntax error) instead of answering with 0 rows.
+
+= 3.24.0 =
+* New: Schema module (on by default) with schema-read and schema-write tools.
+* Site business profile output on every page: Organization, Person, LocalBusiness or a subtype (Dentist, Physician, LegalService, Attorney, Restaurant, RealEstateAgent, Store, AutoRepair, BeautySalon, Plumber and more), with address, phone, opening hours, geo, price range and social profiles.
+* Page schema of any schema.org type: Service, FAQPage (from simple question/answer pairs), ContactPage, AboutPage and other page types, Product, Review, Event, HowTo, Article, VideoObject, Course, JobPosting, Recipe, and custom types. Required properties are checked; providers, publishers, dates and authors are filled in automatically.
+* One connected graph: with Yoast SEO or Rank Math the profile merges into their Organization node and page types into their WebPage node; without an SEO plugin the module prints its own JSON-LD.
+* inspect-page reads the JSON-LD a page actually outputs; audit lists pages with and without schema.
+* Every change is undoable from History. The write tool ships switched off.
+
+
+= 3.23.0 =
+* New: Yoast SEO tools (yoast-read, yoast-write). Read and change post, page and term SEO title, description, focus keyphrase, canonical, noindex/nofollow and advanced robots, breadcrumb title, cornerstone, primary category, Open Graph and X fields, and schema page and article type. Reads also show the title and description Yoast actually outputs.
+* New: Rank Math tools (rankmath-read, rankmath-write) with the same field set plus secondary keywords, pillar content and X card type. Warns when Rank Math setup is unfinished (Rank Math prints no tags until then).
+* New: audit operation for both plugins lists posts with missing SEO titles, descriptions or focus keywords.
+* New: update-settings for both plugins (title templates, separator, homepage, knowledge graph, social profiles, per post type and taxonomy templates), limited to an allowlist.
+* Every change is recorded in History and can be undone. Yoast indexables are rebuilt at once after a change or an undo.
+* Write tools ship switched off; turn them on under Rank Orbit MCP > Tools.
+
+= 3.22.0 =
+* First Rank Orbit MCP release, based on EMCP Tools 3.22.0.
+* Rebranded admin, admin bar and MCP server (`rankorbit-mcp-server`).
+* Removed the Freemius SDK, EMCP Cloud, Static Site, the upstream updater and Pro upgrade prompts.
+
+The upstream EMCP Tools changelog is in CHANGELOG.md.
