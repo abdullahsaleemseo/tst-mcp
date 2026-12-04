@@ -1,0 +1,8 @@
+# Real configuration and secrets: never commit.
+config/config.php
+public/app-root.php
+keys/*
+!keys/.htaccess
+!keys/README.md
+logs/*
+!logs/.htaccess
