@@ -1,0 +1,25 @@
+/* TST MCP > License */
+.tst-license { max-width: 760px; }
+.tst-license__head { display: flex; align-items: center; gap: 14px; margin: 18px 0 16px; }
+.tst-license__head img { border-radius: 10px; }
+.tst-license__head h1 { margin: 0; padding: 0; font-size: 23px; font-weight: 700; }
+.tst-license__head p { margin: 2px 0 0; color: #646970; }
+.tst-license__back { margin-left: auto !important; }
+.tst-license__card { background: #fff; border: 1px solid #dcdcde; border-radius: 10px; padding: 22px 24px; }
+.tst-license__status { border-radius: 8px; padding: 12px 14px; margin-bottom: 18px; border-left: 4px solid; }
+.tst-license__status--active { background: #edfaef; border-color: #00a32a; }
+.tst-license__status--grace { background: #fcf9e8; border-color: #dba617; }
+.tst-license__status--locked { background: #fcf0f1; border-color: #d63638; }
+.tst-license__status--none { background: #eef2ff; border-color: #4f46e5; }
+.tst-license__details { border-collapse: collapse; width: 100%; margin-bottom: 18px; }
+.tst-license__details th { text-align: left; font-weight: 600; width: 190px; padding: 7px 10px 7px 0; vertical-align: top; color: #50575e; }
+.tst-license__details td { padding: 7px 0; }
+.tst-license__details tr + tr th, .tst-license__details tr + tr td { border-top: 1px solid #f0f0f1; }
+.tst-license__error { color: #b32d2e; }
+.tst-license__form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.tst-license__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tst-license__row input { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+.tst-license__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.tst-license__danger { color: #b32d2e !important; }
+.button.tst-license__danger { border-color: #d63638 !important; }
+.tst-license__foot { margin-top: 14px; }

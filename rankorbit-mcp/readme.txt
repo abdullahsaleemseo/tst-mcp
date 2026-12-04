@@ -55,6 +55,9 @@ The plugin only contacts outside services for features you use:
 
 == Changelog ==
 
+= Unreleased =
+* New: TST MCP license. TST MCP > License activates the site with a TST-XXXX-XXXX-XXXX key from mcp.trickysofttech.com and shows the plan, expiry date and sites used. Every answer from the license server must carry a valid Ed25519 signature, otherwise it is ignored. The license is checked once a day; if the server cannot be reached, the last verified check stays valid for 7 days. When the license is expired, suspended, cancelled or not valid for the site, TST MCP pauses: MCP tools and all plugin features are off and only the License screen works. Settings and data are kept. Deactivate frees the site slot. WP-CLI: wp tst-mcp license status|activate|deactivate|check.
+
 = 3.29.1 =
 * Rebrand: the plugin is now TST MCP (MCP by Tricky Soft Tech), https://mcp.trickysofttech.com. The MCP endpoint is now `/wp-json/mcp/tst-mcp-server`; AI clients connected to the old address must be reconnected with the new one. Settings, History and tool toggles are kept.
 * Fix: connecting an MCP client (claude.ai connector, Claude Desktop) failed at the WordPress sign-in on sites where another plugin answers every /.well-known/oauth-* address itself, such as RTMKit for Elementor. TST MCP now answers the discovery addresses that name its own MCP endpoint and sign-in server first; the shared addresses are left to the other plugin.

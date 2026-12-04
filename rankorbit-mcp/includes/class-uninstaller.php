@@ -51,6 +51,11 @@ class EMCP_Tools_Uninstaller {
 	 * @since 3.20.0
 	 */
 	private static function run_site(): void {
+		// TST MCP: free this site's license slot (best effort), then forget the key.
+		if ( defined( 'EMCP_TOOLS_DIR' ) && is_file( EMCP_TOOLS_DIR . 'includes/license/class-license.php' ) ) {
+			require_once EMCP_TOOLS_DIR . 'includes/license/class-license.php';
+			EMCP_Tools_License::release_on_uninstall();
+		}
 		delete_option( 'emcp_tools_disabled_tools' );
 		delete_option( 'emcp_tools_low_tool_mode' );
 		delete_option( 'emcp_tools_defaults_applied' );

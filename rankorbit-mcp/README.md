@@ -22,11 +22,46 @@ Internal PHP class names, option keys and the MCP tool names (`emcp-tools-*`) ke
 
 1. Download `rankorbit-mcp-<version>.zip` from this repository's **Releases**.
 2. In WordPress: Plugins > Add New > Upload Plugin, choose the zip, activate.
-3. Open **TST MCP > Connection** and follow the steps.
+3. Open **TST MCP > License**, enter the license key and click Activate.
+4. Open **TST MCP > Connection** and follow the steps.
 
 MCP endpoint: `https://your-site.com/wp-json/mcp/tst-mcp-server`
 
 Updates are manual: upload the newer zip and choose "Replace current with uploaded".
+
+## License (TST MCP license server)
+
+TST MCP runs only on sites with an active license from the TST MCP license server (`license-server/` in this repository, served at `https://mcp.trickysofttech.com/license`). The client lives in `includes/license/`:
+
+| File | What it does |
+| --- | --- |
+| `class-license.php` | `EMCP_Tools_License`: activate, validate, deactivate, signature checks, grace period, kill switch, daily cron |
+| `class-license-admin.php` | The **TST MCP > License** screen (key field, Activate, Check now, Deactivate) and admin notices |
+| `class-license-cli.php` | `wp tst-mcp license status | activate <key> | deactivate [--force] | check` |
+
+### Public key: put it in before building a release
+
+Every answer from the license server is signed with its Ed25519 private key. The plugin verifies each answer with the matching **public** key and ignores anything it cannot verify, so a fake license server cannot unlock the plugin.
+
+The public key is the class constant `EMCP_Tools_License::PUBLIC_KEY` in **`includes/license/class-license.php`**. The repository ships the placeholder `REPLACE_WITH_TST_MCP_LICENSE_PUBLIC_KEY`. Before you build a release:
+
+1. Get the public key from `license-server/keys/public.key` on the server, or from the output of `php bin/generate-keypair.php` (a base64 string of 44 characters ending in `=`).
+2. Replace the placeholder with it:
+   ```php
+   const PUBLIC_KEY = 'your-44-character-public-key=';
+   ```
+3. Build the zip as usual.
+
+Only the public key goes in the plugin. `private.key` never leaves the license server. A build that still has the placeholder stays locked and says that no license public key is configured. If you ever generate a new key pair, every installed copy needs a build with the new public key.
+
+### How the client behaves
+
+- **Activate**: TST MCP > License, enter the `TST-XXXX-XXXX-XXXX` key. The plugin sends the key and the site's domain (the host of the WordPress address, lowercase, without `www.`) to `/activate`, verifies the signed answer and stores it. The screen shows the plan, expiry date and sites used / limit.
+- **Daily check**: a WP-Cron event (`emcp_tools_license_check`) calls `/validate` once a day. If WP-Cron does not run, the first admin page load after 24 hours does the check. **Check now** runs it at once.
+- **Offline grace**: if the license server cannot be reached (network error, timeout, 5xx, rate limit, an answer with a bad signature), the last verified "active" answer stays valid for **7 days** from the time the server signed it. Admins see a notice while the plugin runs on that grace.
+- **Kill switch**: when the server answers that the license is expired, suspended, cancelled, pending, unknown or not activated for this domain, or the grace period has run out, TST MCP pauses itself. Nothing of the plugin loads except the License screen: the MCP endpoint answers `403` with the reason, admin tools and all front-end features (Themer templates, redirects, schema, snippets, etc.) are off. Settings and data are kept and everything comes back as soon as the license is active again (Check now, or activate again). The plugin also locks itself when the site's address changes or the stored answer has been edited, because the stored answer is re-verified on every request.
+- **Deactivate**: calls `/deactivate`, which frees the site slot, then removes the key from the site. **Remove the key from this site only** forgets the key without calling the server (for example when the server is unreachable); free the slot in the license server's admin panel, or the server frees it after 30 days without checks. Deleting the plugin also releases its slot.
+- **Testing**: define `TST_MCP_LICENSE_API` in `wp-config.php` to point the client at a test license server, for example `define( 'TST_MCP_LICENSE_API', 'http://localhost:9090' );`. The answers must still be signed by the key whose public half is in the plugin.
 
 ## Build a release
 
@@ -40,7 +75,7 @@ npm run build
 bash scripts/build-release.sh
 ```
 
-The zip is written to `dist/` (git-ignored). `build-release.sh` packages the committed files, so commit first.
+Put the license public key in first (see [License](#public-key-put-it-in-before-building-a-release)). The zip is written to `dist/` (git-ignored). `build-release.sh` packages the committed files, so commit first.
 
 ## Tests
 

@@ -103,6 +103,17 @@ class EMCP_Tools_Bootstrap {
 		// legacy guard while the old plugin is still present). Idempotent.
 		EMCP_Tools_Migration::migrate();
 
+		// TST MCP license. Without an active license (or within the offline grace
+		// period) nothing else of the plugin loads: no MCP server, tools, admin
+		// screens or front-end features. Only the License screen and the daily
+		// check run (kill switch).
+		require_once EMCP_TOOLS_DIR . 'includes/license/class-license.php';
+		EMCP_Tools_License::init();
+		if ( ! EMCP_Tools_License::is_active() ) {
+			EMCP_Tools_License::register_locked_endpoint();
+			return;
+		}
+
 		// Boot the MCP Adapter: the official plugin when active, else EMCP's
 		// bundled fallback copy. The banner recommends the official plugin.
 		// Even with no adapter at all EMCP still loads; only the MCP server is

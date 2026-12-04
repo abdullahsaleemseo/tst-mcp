@@ -86,6 +86,8 @@ All of these are signed. The single unsigned answer is `500 server_misconfigured
 
 ### Verifying in the plugin (PHP)
 
+The TST MCP plugin does this in `rankorbit-mcp/includes/license/class-license.php` (`EMCP_Tools_License::verify()` and `payload_problem()`). The minimal version:
+
 ```php
 const TST_LICENSE_PUBLIC_KEY = 'paste keys/public.key here';
 
@@ -131,7 +133,7 @@ The paths below use Hostinger's usual layout, `/home/u000000000/domains/mcp.tric
    ```bash
    cd ~/domains/mcp.trickysofttech.com/license-server && php bin/generate-keypair.php
    ```
-   or on your own computer with PHP 8.1+ (`php bin/generate-keypair.php`), then upload `keys/private.key` and `keys/public.key` into `license-server/keys/`. In File Manager, set `private.key` permissions to `600`. Copy the printed public key into the plugin. **Back up `private.key` somewhere safe and offline**: if it is lost, every installed plugin needs a new public key; if it leaks, anyone can forge "active" answers.
+   or on your own computer with PHP 8.1+ (`php bin/generate-keypair.php`), then upload `keys/private.key` and `keys/public.key` into `license-server/keys/`. In File Manager, set `private.key` permissions to `600`. Copy the printed public key into the plugin: it is the constant `EMCP_Tools_License::PUBLIC_KEY` in `rankorbit-mcp/includes/license/class-license.php` (see the plugin's README, section License). **Back up `private.key` somewhere safe and offline**: if it is lost, every installed plugin needs a new public key; if it leaks, anyone can forge "active" answers.
 9. **Daily cron.** hPanel > Advanced > Cron Jobs: add a custom job, once a day:
    ```
    /usr/bin/php /home/u000000000/domains/mcp.trickysofttech.com/license-server/bin/cron.php
