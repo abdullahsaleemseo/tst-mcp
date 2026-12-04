@@ -179,7 +179,7 @@ class EMCP_Tools_Themer_Elementor_Tags {
 			return;
 		}
 		if ( method_exists( $manager, 'register_group' ) ) {
-			$manager->register_group( self::GROUP, array( 'title' => __( 'Rank Orbit Themer', 'emcp-tools' ) ) );
+			$manager->register_group( self::GROUP, array( 'title' => __( 'TST MCP Themer', 'emcp-tools' ) ) );
 		}
 		require_once __DIR__ . '/class-themer-elementor-tag-classes.php';
 		if ( ! class_exists( 'EMCP_Tools_Themer_Elementor_Tag' ) ) {
@@ -195,7 +195,7 @@ class EMCP_Tools_Themer_Elementor_Tags {
 				// register something that cannot be rebuilt.
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-					error_log( '[Rank Orbit MCP] dynamic source "' . $key . '" has no Elementor tag class; not registered.' );
+					error_log( '[TST MCP] dynamic source "' . $key . '" has no Elementor tag class; not registered.' );
 				}
 				continue;
 			}

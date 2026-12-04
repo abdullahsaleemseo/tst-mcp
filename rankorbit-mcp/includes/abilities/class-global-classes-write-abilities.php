@@ -394,7 +394,7 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 	 * @return true|\WP_Error
 	 */
 	private function write_order( array $order ) {
-		// Rank Orbit MCP: snapshot for History.
+		// TST MCP: snapshot for History.
 		$before = class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ? RankOrbit_MCP_Global_Classes_History::state() : null;
 		$result = $this->write_order_inner( $order );
 		if ( true === $result && class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {
@@ -484,7 +484,7 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 	 * @return true|\WP_Error
 	 */
 	private function write_state( array $items, array $order, string $action = 'update-global-class', string $summary = 'Changed global classes' ) {
-		// Rank Orbit MCP: snapshot the class set so the write is in History.
+		// TST MCP: snapshot the class set so the write is in History.
 		$before = class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ? RankOrbit_MCP_Global_Classes_History::state() : null;
 		// Pages Elementor will strip deleted classes from, kept so undo restores them.
 		$pages = null === $before ? array() : RankOrbit_MCP_Global_Classes_History::pages_using( array_diff( array_keys( $before['items'] ), array_keys( $items ) ) );
@@ -502,7 +502,7 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 			// Preview mirror is best-effort; the frontend write is authoritative.
 			if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-				error_log( '[Rank Orbit MCP] global-class preview mirror failed: ' . $e->getMessage() );
+				error_log( '[TST MCP] global-class preview mirror failed: ' . $e->getMessage() );
 			}
 		}
 		if ( class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {

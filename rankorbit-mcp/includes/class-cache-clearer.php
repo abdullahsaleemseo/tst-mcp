@@ -61,7 +61,7 @@ final class EMCP_Tools_Cache_Clearer {
 				'label'  => 'LiteSpeed Cache',
 				'detect' => static fn() => defined( 'LSCWP_V' ) || has_action( 'litespeed_purge_all' ),
 				'purge'  => static function () {
-					do_action( 'litespeed_purge_all', 'Rank Orbit MCP' ); // Rank Orbit MCP: rebranded.
+					do_action( 'litespeed_purge_all', 'TST MCP' ); // TST MCP: rebranded.
 					return array( 'status' => self::QUEUED, 'detail' => 'LiteSpeed purges through a header on this response; pages update on their next request.' );
 				},
 			),

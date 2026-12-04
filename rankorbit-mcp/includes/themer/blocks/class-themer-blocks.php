@@ -45,7 +45,7 @@ class EMCP_Tools_Themer_Blocks {
 	}
 
 	/**
-	 * Add an "Rank Orbit Themer" block category.
+	 * Add an "TST MCP Themer" block category.
 	 *
 	 * @param array $categories Existing categories.
 	 * @return array
@@ -60,7 +60,7 @@ class EMCP_Tools_Themer_Blocks {
 			$categories,
 			array(
 				'slug'  => self::CATEGORY,
-				'title' => __( 'Rank Orbit Themer', 'emcp-tools' ),
+				'title' => __( 'TST MCP Themer', 'emcp-tools' ),
 				'icon'  => null,
 			)
 		);

@@ -225,7 +225,7 @@ final class EMCP_Tools_Admin_History_Data {
 				'id'          => 'stray',
 				'tone'        => 'warning',
 				'title'       => __( 'Reconnect your AI client', 'emcp-tools' ),
-				'body'        => __( "An AI connection is still running the previous version of Rank Orbit MCP. Its changes aren't being recorded in History and can't be undone. Reconnect your AI client (restart it, or reload its MCP server) to fix this.", 'emcp-tools' ),
+				'body'        => __( "An AI connection is still running the previous version of TST MCP. Its changes aren't being recorded in History and can't be undone. Reconnect your AI client (restart it, or reload its MCP server) to fix this.", 'emcp-tools' ),
 				'dismissible' => true,
 				'action'      => array(
 					'label' => __( 'Open MCP Log', 'emcp-tools' ),

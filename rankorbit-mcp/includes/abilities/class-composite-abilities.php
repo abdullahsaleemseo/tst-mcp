@@ -282,7 +282,7 @@ class EMCP_Tools_Composite_Abilities {
 			return $post_id;
 		}
 
-		// 3. Save the element data and page settings. Rank Orbit MCP: like
+		// 3. Save the element data and page settings. TST MCP: like
 		// create-page, this initialisation is part of the creation, so it is
 		// recorded once as a resource creation (undo removes the new page)
 		// instead of as a page edit whose undo would only empty it.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer PHP Template Store — source of truth + sandbox.
+ * TST MCP Themer PHP Template Store — source of truth + sandbox.
  *
  * A private emcp_theme_php CPT holds each template's raw PHP, region type, and
  * validation report. Modeled on EMCP_Tools_PHP_Snippet_Store but region-oriented:
@@ -53,7 +53,7 @@ class EMCP_Tools_Themer_PHP_Store {
 				'capability_type'     => 'page',
 				'map_meta_cap'        => true,
 				'supports'            => array( 'title', 'author' ),
-				'labels'              => array( 'name' => __( 'Rank Orbit MCP Theme PHP Templates', 'emcp-tools' ) ),
+				'labels'              => array( 'name' => __( 'TST MCP Theme PHP Templates', 'emcp-tools' ) ),
 			)
 		);
 	}

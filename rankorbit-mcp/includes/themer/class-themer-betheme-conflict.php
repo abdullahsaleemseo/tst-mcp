@@ -1,9 +1,9 @@
 <?php
 /**
- * Rank Orbit Themer / BeTheme (BeBuilder) conflict handling.
+ * TST MCP Themer / BeTheme (BeBuilder) conflict handling.
  *
  * BeTheme builds page content with BeBuilder, stored in the `mfn-page-items`
- * post meta and rendered by the theme's own page template. Rank Orbit Themer's body
+ * post meta and rendered by the theme's own page template. TST MCP Themer's body
  * templates take over `template_include` and render their own document
  * instead, so on any request a Themer body template claims, BeTheme's template
  * never runs and the page's BeBuilder content does not appear at all.
@@ -160,12 +160,12 @@ class EMCP_Tools_Themer_BeTheme_Conflict {
 		?>
 		<div class="notice notice-warning">
 			<p>
-				<strong><?php esc_html_e( 'Rank Orbit Themer is replacing BeTheme\'s page rendering.', 'emcp-tools' ); ?></strong>
+				<strong><?php esc_html_e( 'TST MCP Themer is replacing BeTheme\'s page rendering.', 'emcp-tools' ); ?></strong>
 			</p>
 			<p>
 				<?php
 				esc_html_e(
-					'You are running BeTheme, and Rank Orbit Themer has a body template published. Where that template matches, Rank Orbit Themer renders the page instead of BeTheme, so anything built with BeBuilder on those pages will not appear. Nothing errors and the page still loads, which is why this tends to look like a page going blank rather than two systems competing.',
+					'You are running BeTheme, and TST MCP Themer has a body template published. Where that template matches, TST MCP Themer renders the page instead of BeTheme, so anything built with BeBuilder on those pages will not appear. Nothing errors and the page still loads, which is why this tends to look like a page going blank rather than two systems competing.',
 					'emcp-tools'
 				);
 				?>
@@ -182,7 +182,7 @@ class EMCP_Tools_Themer_BeTheme_Conflict {
 			<p>
 				<?php
 				esc_html_e(
-					'Pick whichever suits the site. To use BeBuilder and BeTheme\'s own template system, unpublish those Themer body templates or turn the Rank Orbit Themer module off. To use Rank Orbit Themer, build the page content inside the Themer template instead of with BeBuilder. Header and footer templates are unaffected either way and can stay.',
+					'Pick whichever suits the site. To use BeBuilder and BeTheme\'s own template system, unpublish those Themer body templates or turn the TST MCP Themer module off. To use TST MCP Themer, build the page content inside the Themer template instead of with BeBuilder. Header and footer templates are unaffected either way and can stay.',
 					'emcp-tools'
 				);
 				?>
@@ -192,7 +192,7 @@ class EMCP_Tools_Themer_BeTheme_Conflict {
 					<?php esc_html_e( 'Review Themer Templates', 'emcp-tools' ); ?>
 				</a>
 				<a class="button" href="<?php echo esc_url( $modules_url ); ?>">
-					<?php esc_html_e( 'Manage Rank Orbit MCP Modules', 'emcp-tools' ); ?>
+					<?php esc_html_e( 'Manage TST MCP Modules', 'emcp-tools' ); ?>
 				</a>
 				<a class="button-link" href="<?php echo esc_url( $dismiss_url ); ?>">
 					<?php esc_html_e( 'Dismiss', 'emcp-tools' ); ?>

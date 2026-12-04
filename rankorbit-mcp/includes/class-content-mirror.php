@@ -50,7 +50,7 @@ class EMCP_Tools_Content_Mirror {
 	public static function dir(): string {
 		$uploads = wp_upload_dir();
 		$base    = trailingslashit( $uploads['basedir'] );
-		// Rank Orbit MCP: the mirror holds full page JSON, drafts included, and
+		// TST MCP: the mirror holds full page JSON, drafts included, and
 		// uploads/ is public. Web-server deny files do not work everywhere (nginx
 		// ignores .htaccess), so the folder name also carries a per-site secret
 		// (an HMAC of the site's salts) that cannot be guessed from outside.
@@ -63,14 +63,14 @@ class EMCP_Tools_Content_Mirror {
 	}
 
 	/**
-	 * Rank Orbit MCP: deny direct web access where the server honours it
+	 * TST MCP: deny direct web access where the server honours it
 	 * (Apache, LiteSpeed, IIS) and hide directory listings.
 	 *
 	 * @param string $dir Mirror directory.
 	 */
 	public static function protect( string $dir ): void {
 		$files = array(
-			'.htaccess'  => "# Rank Orbit MCP content mirror: not for the web.\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
+			'.htaccess'  => "# TST MCP content mirror: not for the web.\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n",
 			'web.config' => "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<configuration><system.webServer><authorization><deny users=\"*\" /></authorization></system.webServer></configuration>\n",
 			'index.php'  => "<?php\n// Silence is golden.\n",
 		);
@@ -157,7 +157,7 @@ class EMCP_Tools_Content_Mirror {
 		self::protect( $dir );
 		if ( ! is_file( $dir . '/README.txt' ) ) {
 			// Do NOT ignore json — this dir is meant to be committed. Keep a README hint.
-			@file_put_contents( $dir . '/README.txt', "Rank Orbit MCP content mirror, commit the .json files to version your page designs.\n" ); // phpcs:ignore
+			@file_put_contents( $dir . '/README.txt', "TST MCP content mirror, commit the .json files to version your page designs.\n" ); // phpcs:ignore
 		}
 
 		$path  = $dir . '/' . self::file_name( $type, $post_id, (string) $post->post_name );

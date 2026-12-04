@@ -204,7 +204,7 @@ class EMCP_Tools_PHP_Snippet_Abilities {
 			'emcp-tools/create-php-snippet',
 			array(
 				'label'               => __( 'Create PHP Snippet (draft)', 'emcp-tools' ),
-				'description'         => __( 'Creates a PHP snippet as an INACTIVE DRAFT. It does NOT run: a site administrator must review and activate it in Rank Orbit MCP → Sandbox before it executes. The code is validated first and rejected if it trips a critical security finding (the findings are returned so you can fix it).', 'emcp-tools' ),
+				'description'         => __( 'Creates a PHP snippet as an INACTIVE DRAFT. It does NOT run: a site administrator must review and activate it in TST MCP → Sandbox before it executes. The code is validated first and rejected if it trips a critical security finding (the findings are returned so you can fix it).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_create' ),
 				'permission_callback' => array( $this, 'check_edit_permission' ),
@@ -437,7 +437,7 @@ class EMCP_Tools_PHP_Snippet_Abilities {
 		}
 
 		$result['success'] = true;
-		$result['note']    = __( 'Saved as an INACTIVE draft. A site administrator must activate it in Rank Orbit MCP → Sandbox before it runs.', 'emcp-tools' );
+		$result['note']    = __( 'Saved as an INACTIVE draft. A site administrator must activate it in TST MCP → Sandbox before it runs.', 'emcp-tools' );
 		unset( $verb );
 		return $result;
 	}

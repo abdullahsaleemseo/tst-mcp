@@ -229,9 +229,9 @@ class EMCP_Tools_Bootstrap {
 		EMCP_Tools_Post_Authorization::register();
 		require_once EMCP_TOOLS_DIR . 'includes/class-context-sections.php';
 		require_once EMCP_TOOLS_DIR . 'includes/class-site-context.php';
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-cache-purge.php'; // Rank Orbit MCP.
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-repeater-ids.php'; // Rank Orbit MCP.
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-global-classes-history.php'; // Rank Orbit MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-cache-purge.php'; // TST MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-repeater-ids.php'; // TST MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-global-classes-history.php'; // TST MCP.
 		require_once EMCP_TOOLS_DIR . 'includes/class-elementor-data.php';
 		require_once EMCP_TOOLS_DIR . 'includes/class-element-factory.php';
 		require_once EMCP_TOOLS_DIR . 'includes/schemas/class-control-mapper.php';
@@ -394,7 +394,7 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/modules/svg-support/class-svg-sanitizer.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/svg-support/class-svg-support-module.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-cloud-module.php';
-		// Rank Orbit Themer (free): builder-agnostic theme builder engine + module + MCP tools.
+		// TST MCP Themer (free): builder-agnostic theme builder engine + module + MCP tools.
 		require_once EMCP_TOOLS_DIR . 'includes/themer/class-themer-matcher-registry.php';
 		require_once EMCP_TOOLS_DIR . 'includes/themer/class-themer-conditions.php';
 		require_once EMCP_TOOLS_DIR . 'includes/themer/class-themer-context.php';
@@ -443,7 +443,7 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/themer/php/class-themer-php-admin.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-themer-module.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-redirect-module.php';
-		// Rank Orbit MCP: Schema module (front-end JSON-LD output + MCP tools).
+		// TST MCP: Schema module (front-end JSON-LD output + MCP tools).
 		require_once EMCP_TOOLS_DIR . 'includes/schema/class-rankorbit-schema-types.php';
 		require_once EMCP_TOOLS_DIR . 'includes/schema/class-rankorbit-schema.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-rankorbit-schema-module.php';
@@ -552,7 +552,7 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/forms/class-cf7-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-slimseo-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-visibility-integration.php';
-		// Rank Orbit MCP: free Yoast SEO and Rank Math adapters written for this fork.
+		// TST MCP: free Yoast SEO and Rank Math adapters written for this fork.
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-seo-meta-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-yoast-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-rankmath-integration.php';
@@ -716,15 +716,15 @@ class EMCP_Tools_Bootstrap {
 		EMCP_Tools_OAuth_Server::init();
 		// Content mirror: auto-export-on-save (gated by its option) + delete cleanup.
 		EMCP_Tools_Content_Mirror::init();
-		// Rank Orbit MCP: clear page caches when MCP tools change the Elementor kit.
+		// TST MCP: clear page caches when MCP tools change the Elementor kit.
 		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
 			RankOrbit_MCP_Cache_Purge::boot();
 		}
-		// Rank Orbit MCP: undo for global class writes.
+		// TST MCP: undo for global class writes.
 		if ( class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {
 			RankOrbit_MCP_Global_Classes_History::boot();
 		}
-		// Rank Orbit MCP: refresh Yoast indexables when History restores Yoast data.
+		// TST MCP: refresh Yoast indexables when History restores Yoast data.
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-yoast-sync.php';
 		RankOrbit_MCP_Yoast_Sync::boot();
 		// Auto-repair flagged posts' AI-inserted blocks in the block editor.
@@ -757,12 +757,12 @@ class EMCP_Tools_Bootstrap {
 		$emcp_modules->register( new EMCP_Tools_Redirect_Module() );
 		$emcp_modules->register( new RankOrbit_MCP_Schema_Module() );
 		add_action( 'admin_init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults' ), 20 );
-		// Rank Orbit MCP: also on the first front-end / REST / MCP request after an update.
+		// TST MCP: also on the first front-end / REST / MCP request after an update.
 		add_action( 'init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults_early' ), 1 );
-		// Rank Orbit MCP: Static Site needs EMCP Cloud credits, so it is not registered.
+		// TST MCP: Static Site needs EMCP Cloud credits, so it is not registered.
 		$emcp_modules->register( new EMCP_Tools_Agent_Skills_Module() );
 		$emcp_modules->register( new EMCP_Tools_SVG_Support_Module() );
-		// Rank Orbit MCP: the EMCP Cloud module (emcptools.com) is not registered.
+		// TST MCP: the EMCP Cloud module (emcptools.com) is not registered.
 		EMCP_Tools_Pro_Loader::register_modules( $emcp_modules );
 		do_action( 'emcp_tools_register_modules', $emcp_modules );
 		$emcp_modules->apply_defaults();
@@ -776,7 +776,7 @@ class EMCP_Tools_Bootstrap {
 		( new EMCP_Tools_Admin_Bar() )->init();
 
 
-		// Rank Orbit MCP: the upstream GitHub updater is not started. It would
+		// TST MCP: the upstream GitHub updater is not started. It would
 		// replace this fork with the original plugin. Updates are installed
 		// manually from this fork's releases.
 	}
@@ -809,7 +809,7 @@ class EMCP_Tools_Bootstrap {
 		EMCP_Tools_Pro_Loader::load_admin();
 		EMCP_Tools_Pro_Loader::wire_admin_hooks();
 
-		// Rank Orbit MCP: the upstream "Upgrade to Pro" admin notice is not loaded.
+		// TST MCP: the upstream "Upgrade to Pro" admin notice is not loaded.
 
 	}
 
@@ -838,7 +838,7 @@ class EMCP_Tools_Bootstrap {
 						'<div class="notice notice-error"><p>%s</p></div>',
 						sprintf(
 							/* translators: %s: current PHP version */
-							esc_html__( 'Rank Orbit MCP requires PHP 8.1 or higher. Your server is running PHP %s, please upgrade PHP to avoid silent Elementor write failures.', 'emcp-tools' ),
+							esc_html__( 'TST MCP requires PHP 8.1 or higher. Your server is running PHP %s, please upgrade PHP to avoid silent Elementor write failures.', 'emcp-tools' ),
 							esc_html( PHP_VERSION )
 						)
 					);
@@ -867,7 +867,7 @@ class EMCP_Tools_Bootstrap {
 						'<div class="notice notice-error"><p>%s</p></div>',
 						sprintf(
 							/* translators: %s: comma-separated list of missing dependencies */
-							esc_html__( 'Rank Orbit MCP requires the following to be installed and active: %s', 'emcp-tools' ),
+							esc_html__( 'TST MCP requires the following to be installed and active: %s', 'emcp-tools' ),
 							'<strong>' . esc_html( $list ) . '</strong>'
 						)
 					);

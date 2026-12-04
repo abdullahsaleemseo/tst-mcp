@@ -69,7 +69,7 @@ class EMCP_Tools_Themer_CPT {
 				// search, and archives via the flags below.
 				'publicly_queryable'  => true,
 				'show_ui'             => true,
-				// Its own top-level dashboard menu (not buried in the Rank Orbit MCP page).
+				// Its own top-level dashboard menu (not buried in the TST MCP page).
 				'show_in_menu'        => true,
 				'menu_icon'           => 'dashicons-layout',
 				'menu_position'       => 21, // just below Pages, in the content cluster.
@@ -83,9 +83,9 @@ class EMCP_Tools_Themer_CPT {
 				'map_meta_cap'        => true,
 				'supports'            => array( 'title', 'editor', 'author', 'custom-fields' ),
 				'labels'              => array(
-					'name'               => __( 'Rank Orbit Themer', 'emcp-tools' ),
+					'name'               => __( 'TST MCP Themer', 'emcp-tools' ),
 					'singular_name'      => __( 'Theme Template', 'emcp-tools' ),
-					'menu_name'          => __( 'Rank Orbit Themer', 'emcp-tools' ),
+					'menu_name'          => __( 'TST MCP Themer', 'emcp-tools' ),
 					'all_items'          => __( 'All Templates', 'emcp-tools' ),
 					'add_new'            => __( 'Add New', 'emcp-tools' ),
 					'add_new_item'       => __( 'Add Theme Template', 'emcp-tools' ),
@@ -308,10 +308,10 @@ class EMCP_Tools_Themer_CPT {
 				. '</div>'
 			. '</div>',
 			$purple,
-			esc_html__( 'You\'re on Rank Orbit Themer Free', 'emcp-tools' ),
+			esc_html__( 'You\'re on TST MCP Themer Free', 'emcp-tools' ),
 			esc_html__( 'Free includes 1 template per type with site-wide / post-type / archive conditions. Upgrade to Pro for unlimited templates per type, granular display conditions (specific pages, terms, authors, dates), Exclude rules, and priority ordering.', 'emcp-tools' ),
 			$chips, // Already escaped above.
-			esc_url( function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://rankorbit.com' ),
+			esc_url( function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com' ),
 			esc_html__( 'Upgrade to Pro', 'emcp-tools' ),
 			esc_html__( 'Unlimited templates + conditions', 'emcp-tools' )
 		);
@@ -330,11 +330,11 @@ class EMCP_Tools_Themer_CPT {
 			$theme = function_exists( 'wp_get_theme' ) ? wp_get_theme()->get( 'Name' ) : '';
 			echo '<div class="notice notice-success"><p>' . sprintf(
 				/* translators: %s: theme name */
-				esc_html__( 'Rank Orbit Themer: your theme (%s) is directly supported, standalone headers & footers inject cleanly. Body templates (single/archive/search/404) work on every theme.', 'emcp-tools' ),
+				esc_html__( 'TST MCP Themer: your theme (%s) is directly supported, standalone headers & footers inject cleanly. Body templates (single/archive/search/404) work on every theme.', 'emcp-tools' ),
 				esc_html( (string) $theme )
 			) . '</p></div>';
 		} else {
-			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Rank Orbit Themer: body templates (single/archive/search/404) work on every theme. For standalone header/footer replacement your theme is not directly supported, add emcp_themer_location( \'header\' ) / emcp_themer_location( \'footer\' ) to your theme, or enable the full-page-takeover fallback (set the emcp_tools_module_themer_force_render option to 1).', 'emcp-tools' ) . '</p></div>';
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'TST MCP Themer: body templates (single/archive/search/404) work on every theme. For standalone header/footer replacement your theme is not directly supported, add emcp_themer_location( \'header\' ) / emcp_themer_location( \'footer\' ) to your theme, or enable the full-page-takeover fallback (set the emcp_tools_module_themer_force_render option to 1).', 'emcp-tools' ) . '</p></div>';
 		}
 	}
 
@@ -378,7 +378,7 @@ class EMCP_Tools_Themer_CPT {
 			return;
 		}
 
-		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Rank Orbit Themer: some templates may have the wrong type', 'emcp-tools' ) . '</strong></p><ul style="list-style:disc;margin-left:22px;">';
+		echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'TST MCP Themer: some templates may have the wrong type', 'emcp-tools' ) . '</strong></p><ul style="list-style:disc;margin-left:22px;">';
 		foreach ( $flagged as $id => $f ) {
 			printf(
 				'<li><a href="%1$s"><strong>%2$s</strong></a>, %3$s</li>',

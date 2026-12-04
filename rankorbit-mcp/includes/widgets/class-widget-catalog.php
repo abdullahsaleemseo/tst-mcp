@@ -127,7 +127,7 @@ class EMCP_Tools_Widget_Catalog {
 		if ( '' === $query ) {
 			return self::get();
 		}
-		// Rank Orbit MCP: a multi-word query matches the whole phrase or any of its
+		// TST MCP: a multi-word query matches the whole phrase or any of its
 		// words ("call to action testimonial" found nothing), and hyphens count as
 		// spaces so "call to action" also finds call-to-action.
 		$phrase = str_replace( '-', ' ', $query );

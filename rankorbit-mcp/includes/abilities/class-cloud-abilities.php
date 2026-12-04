@@ -71,7 +71,7 @@ class EMCP_Tools_Cloud_Abilities {
 		));
 		emcp_tools_register_ability( 'emcp-tools/cloud-config-inspect', array(
 			'label' => __( 'Inspect managed Cloud settings', 'emcp-tools' ),
-			'description' => __( 'Read a versioned, fixed allowlist of stored Rank Orbit MCP settings for configuration previews. No settings are changed; secrets and free-text context are excluded.', 'emcp-tools' ),
+			'description' => __( 'Read a versioned, fixed allowlist of stored TST MCP settings for configuration previews. No settings are changed; secrets and free-text context are excluded.', 'emcp-tools' ),
 			'category' => 'emcp-tools', 'execute_callback' => array( $this, 'execute_config_inspect' ),
 			'permission_callback' => array( $this, 'check_permission' ),
 			'input_schema' => array( 'type' => 'object', 'properties' => new stdClass(), 'additionalProperties' => false ),
@@ -82,7 +82,7 @@ class EMCP_Tools_Cloud_Abilities {
 			'emcp-tools/cloud-status',
 			array(
 				'label'               => __( 'Cloud Status', 'emcp-tools' ),
-				'description'         => __( 'Return the EMCP Cloud plan, limits, and usage for the connected account.', 'emcp-tools' ),
+				'description'         => __( 'Return the TST MCP Cloud plan, limits, and usage for the connected account.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_status' ),
 				'permission_callback' => array( $this, 'check_permission' ),
@@ -95,7 +95,7 @@ class EMCP_Tools_Cloud_Abilities {
 			'emcp-tools/cloud-backup',
 			array(
 				'label'               => __( 'Cloud Backup', 'emcp-tools' ),
-				'description'         => __( 'Back up a local sandbox artifact (block, widget, or PHP snippet) to your EMCP Cloud account.', 'emcp-tools' ),
+				'description'         => __( 'Back up a local sandbox artifact (block, widget, or PHP snippet) to your TST MCP Cloud account.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_backup' ),
 				'permission_callback' => array( $this, 'check_permission' ),
@@ -115,7 +115,7 @@ class EMCP_Tools_Cloud_Abilities {
 			'emcp-tools/cloud-list',
 			array(
 				'label'               => __( 'Cloud List', 'emcp-tools' ),
-				'description'         => __( 'List the artifacts backed up to your EMCP Cloud account (optionally filtered by kind).', 'emcp-tools' ),
+				'description'         => __( 'List the artifacts backed up to your TST MCP Cloud account (optionally filtered by kind).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_list' ),
 				'permission_callback' => array( $this, 'check_permission' ),
@@ -148,7 +148,7 @@ class EMCP_Tools_Cloud_Abilities {
 			'emcp-tools/cloud-config-sync',
 			array(
 				'label'               => __( 'Cloud Config Sync', 'emcp-tools' ),
-				'description'         => __( 'Push or pull a config blob (settings, brand_kit, tool_toggles) to/from EMCP Cloud. For settings, push sends this site\'s Rank Orbit MCP settings (data is ignored) and pull applies the stored settings to this site.', 'emcp-tools' ),
+				'description'         => __( 'Push or pull a config blob (settings, brand_kit, tool_toggles) to/from TST MCP Cloud. For settings, push sends this site\'s TST MCP settings (data is ignored) and pull applies the stored settings to this site.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_config_sync' ),
 				'permission_callback' => array( $this, 'check_permission' ),
@@ -169,7 +169,7 @@ class EMCP_Tools_Cloud_Abilities {
 			'emcp-tools/cloud-marketplace-list',
 			array(
 				'label'               => __( 'Cloud Marketplace List', 'emcp-tools' ),
-				'description'         => __( 'Browse published EMCP Cloud marketplace listings (blocks, widgets, snippets).', 'emcp-tools' ),
+				'description'         => __( 'Browse published TST MCP Cloud marketplace listings (blocks, widgets, snippets).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_marketplace_list' ),
 				'permission_callback' => array( $this, 'check_permission' ),

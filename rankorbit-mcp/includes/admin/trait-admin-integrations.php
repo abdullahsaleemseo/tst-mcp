@@ -65,7 +65,7 @@ trait EMCP_Tools_Admin_Integrations_Trait {
 			'gutenberg' => __( 'Gutenberg', 'emcp-tools' ),
 			// EMCP's own subsystems: features this plugin implements rather than
 			// WordPress APIs it drives. Keeps the WordPress tab to core management.
-			'modules'   => __( 'Rank Orbit MCP Modules', 'emcp-tools' ),
+			'modules'   => __( 'TST MCP Modules', 'emcp-tools' ),
 		);
 	}
 

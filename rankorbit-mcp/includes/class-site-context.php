@@ -84,7 +84,7 @@ class EMCP_Tools_Site_Context {
 	 * @return string
 	 */
 	public static function mcp_endpoint(): string {
-		return self::rest_endpoint( 'mcp/rankorbit-mcp-server' );
+		return self::rest_endpoint( 'mcp/tst-mcp-server' );
 	}
 
 	/**
@@ -353,11 +353,11 @@ class EMCP_Tools_Site_Context {
 		$lines = array( "## Elementor's own MCP server" );
 		if ( class_exists( 'EMCP_Tools_Page_Builders' ) && EMCP_Tools_Page_Builders::enabled( 'elementor' ) ) {
 			$lines[] = "Elementor's built-in MCP server (`elementor-mcp-server`, tools named `elementor-*`) is also enabled on this site. If you are connected to both, do each step on one server only, never the same step on both:";
-			$lines[] = '- This server: Elementor pages and widgets, global colors, fonts, classes and variables, Rank Orbit Themer templates and loops, WordPress content, media, settings, plugins, users, WooCommerce, other page builders, and History rollback.';
+			$lines[] = '- This server: Elementor pages and widgets, global colors, fonts, classes and variables, TST MCP Themer templates and loops, WordPress content, media, settings, plugins, users, WooCommerce, other page builders, and History rollback.';
 			$lines[] = "- Elementor's server: only what this server lacks, such as Elementor components, default element styles, interactions and shareable preview links, or when the user asks for it by name.";
 			$lines[] = "Both servers edit the same Elementor data, so re-read the page structure after switching servers.";
 		} else {
-			$lines[] = "Elementor's built-in MCP server (`elementor-mcp-server`) is also enabled, and this server's Elementor tools are off because Elementor is not the page builder selected in Rank Orbit MCP. Edit Elementor pages with Elementor's server; use this server for everything else it offers.";
+			$lines[] = "Elementor's built-in MCP server (`elementor-mcp-server`) is also enabled, and this server's Elementor tools are off because Elementor is not the page builder selected in TST MCP. Edit Elementor pages with Elementor's server; use this server for everything else it offers.";
 		}
 		return implode( "\n", $lines );
 	}

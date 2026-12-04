@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer PHP-Template MCP abilities — 5 tools.
+ * TST MCP Themer PHP-Template MCP abilities — 5 tools.
  *
  * AI authors + validates DRAFT PHP templates; there is intentionally no attach
  * tool — a human selects a template in the Themer metabox (the execution gate).

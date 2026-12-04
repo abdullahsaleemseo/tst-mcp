@@ -17,7 +17,7 @@ final class EMCP_Tools_MCP_Log_Recorder {
 
 	const OBSERVABILITY_INTERFACE = '\WP\MCP\Infrastructure\Observability\Contracts\McpObservabilityHandlerInterface';
 
-	const ROUTE = '/mcp/rankorbit-mcp-server';
+	const ROUTE = '/mcp/tst-mcp-server';
 
 	/** One row per client address per window for requests with no user (review item 3). */
 	const ANON_WINDOW = 30;

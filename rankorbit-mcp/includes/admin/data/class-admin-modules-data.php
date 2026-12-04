@@ -16,7 +16,7 @@ final class EMCP_Tools_Admin_Modules_Data {
 		$modules = array();
 		foreach ( EMCP_Tools_Modules_Registry::instance()->all() as $module ) {
 			$available = $module->is_available();
-			// Rank Orbit MCP: Pro modules cannot run in this fork, so they are not listed.
+			// TST MCP: Pro modules cannot run in this fork, so they are not listed.
 			if ( 'pro' === $module->tier() && ! $available ) {
 				continue;
 			}

@@ -55,7 +55,7 @@ class EMCP_Tools_WPCLI_Jobs {
 	public function dispatch( string $command, int $timeout = 900 ) {
 		$runner = new EMCP_Tools_WPCLI_Runner();
 		if ( ! $runner->shell_available() ) {
-			return new \WP_Error( 'wpcli_bg_unavailable', __( 'Background jobs require a configured wp base command and PHP proc_open. Set it on Rank Orbit MCP → Connection or via EMCP_TOOLS_WPCLI_COMMAND.', 'emcp-tools' ) );
+			return new \WP_Error( 'wpcli_bg_unavailable', __( 'Background jobs require a configured wp base command and PHP proc_open. Set it on TST MCP → Connection or via EMCP_TOOLS_WPCLI_COMMAND.', 'emcp-tools' ) );
 		}
 		$tokens = EMCP_Tools_WPCLI_Validator::validate( $command );
 		if ( is_wp_error( $tokens ) ) {

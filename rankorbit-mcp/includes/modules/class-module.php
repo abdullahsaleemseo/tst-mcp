@@ -1,6 +1,6 @@
 <?php
 /**
- * Base class for Rank Orbit MCP modules.
+ * Base class for TST MCP modules.
  *
  * A module is a substantial, self-contained feature an admin turns on/off from
  * the Modules tab. Active module IDs live in the single `emcp_tools_active_modules`

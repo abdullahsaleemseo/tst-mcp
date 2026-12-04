@@ -27,7 +27,7 @@ final class EMCP_Tools_Admin_Sandbox_Cloud_Data {
 	}
 
 	private static function not_connected(): WP_Error {
-		return new WP_Error( 'not_connected', __( 'Connect this site to EMCP Cloud first.', 'emcp-tools' ), array( 'status' => 409 ) );
+		return new WP_Error( 'not_connected', __( 'Connect this site to TST MCP Cloud first.', 'emcp-tools' ), array( 'status' => 409 ) );
 	}
 
 	/**

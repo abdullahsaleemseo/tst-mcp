@@ -551,7 +551,7 @@ final class EMCP_Tools_Pro_Loader {
 			EMCP_Tools_MailPoet_History::boot();
 		}
 
-		// Rank Orbit Themer Pro power-ups: attach granular matchers, priority ranking,
+		// TST MCP Themer Pro power-ups: attach granular matchers, priority ranking,
 		// unlimited quota, and granular selectors to the free seams (license-gated).
 		if ( class_exists( 'EMCP_Tools_Themer_Pro' ) ) {
 			EMCP_Tools_Themer_Pro::init();

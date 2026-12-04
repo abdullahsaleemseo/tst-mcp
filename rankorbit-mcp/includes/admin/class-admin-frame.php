@@ -76,21 +76,21 @@ final class EMCP_Tools_Admin_Frame {
 	 * @return array[]
 	 */
 	public static function announcements( bool $show_upgrade ): array {
-		// Rank Orbit MCP: no upstream promotions (Cloud, Pro, lifetime deal, community).
+		// TST MCP: no upstream promotions (Cloud, Pro, lifetime deal, community).
 		return array();
 		$list = array(
 			array(
 				'key'   => 'cloud',
 				'badge' => __( 'New', 'emcp-tools' ),
 				'icon'  => 'cloud',
-				'title' => __( 'EMCP Cloud is live.', 'emcp-tools' ),
+				'title' => __( 'TST MCP Cloud is live.', 'emcp-tools' ),
 				'text'  => __( 'Back up, sync and sell your blocks, widgets and snippets across every site you run.', 'emcp-tools' ),
 				'cta'   => __( 'Explore Cloud', 'emcp-tools' ),
-				'url'   => 'https://emcptools.com/cloud',
+				'url'   => 'https://mcp.trickysofttech.com',
 			),
 		);
 		if ( $show_upgrade ) {
-			$upgrade = function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://emcptools.com/pricing';
+			$upgrade = function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com';
 			$list[]  = array(
 				'key'   => 'pro',
 				'badge' => __( 'Pro', 'emcp-tools' ),
@@ -124,10 +124,10 @@ final class EMCP_Tools_Admin_Frame {
 			'key'   => 'community',
 			'badge' => __( 'Community', 'emcp-tools' ),
 			'icon'  => 'users',
-			'title' => __( 'Join the Rank Orbit MCP community.', 'emcp-tools' ),
+			'title' => __( 'Join the TST MCP community.', 'emcp-tools' ),
 			'text'  => __( 'Share builds, get help and hear about releases first in our Facebook group.', 'emcp-tools' ),
 			'cta'   => __( 'Join the group', 'emcp-tools' ),
-			'url'   => 'https://www.facebook.com/groups/emcptools',
+			'url'   => 'https://mcp.trickysofttech.com',
 		);
 		return $list;
 	}
@@ -196,7 +196,7 @@ final class EMCP_Tools_Admin_Frame {
 		// where a nested complementary landmark is an accessibility error.
 		$html  = '<div class="eui-frame__sidebar" id="emcp-frame-sidebar">';
 		$html .= '<div class="eui-frame-brand"><img class="eui-frame-brand__logo" src="' . esc_url( EMCP_TOOLS_URL . 'assets/img/icon-sm.png' ) . '" alt="" width="32" height="32">'
-			. '<span class="eui-frame-brand__text"><span class="eui-frame-brand__name">' . esc_html__( 'Rank Orbit MCP', 'emcp-tools' ) . '</span>'
+			. '<span class="eui-frame-brand__text"><span class="eui-frame-brand__name">' . esc_html__( 'TST MCP', 'emcp-tools' ) . '</span>'
 			. '<span class="eui-frame-brand__version eui-mono">v' . esc_html( $version ) . '</span></span></div>';
 		$html .= '<button type="button" class="eui-frame-search" data-emcp-palette-open>' . EMCP_Tools_Admin_Icons::svg( 'search', 16 )
 			. '<span class="eui-frame-search__label">' . esc_html__( 'Search...', 'emcp-tools' ) . '</span>'
@@ -320,7 +320,7 @@ final class EMCP_Tools_Admin_Frame {
 		if ( isset( $links['affiliate'] ) ) {
 			$html .= '<a class="eui-frame-iconlink" href="' . esc_url( $links['affiliate']['url'] ) . '" aria-label="' . esc_attr__( 'Affiliate', 'emcp-tools' ) . '" title="' . esc_attr__( 'Affiliate', 'emcp-tools' ) . '">' . EMCP_Tools_Admin_Icons::svg( 'dollar-sign', 18 ) . '</a>';
 		}
-		// Rank Orbit MCP: no changelog link (the upstream changelog screen is not
+		// TST MCP: no changelog link (the upstream changelog screen is not
 		// in this fork and the link answered 403) and no notifications bell (the
 		// upstream feed is not fetched, so it would always be empty).
 		$bell_label = $unread > 0
@@ -329,7 +329,7 @@ final class EMCP_Tools_Admin_Frame {
 			: __( 'Notifications', 'emcp-tools' );
 		$bell       = '<button type="button" class="eui-frame-iconlink eui-frame-bell" data-emcp-notifications-open aria-label="' . esc_attr( $bell_label ) . '" title="' . esc_attr( $bell_label ) . '">' . EMCP_Tools_Admin_Icons::svg( 'bell', 18 )
 			. '<span class="eui-frame-bell__dot" data-emcp-unread' . ( $unread > 0 ? '' : ' hidden' ) . '></span></button>';
-		unset( $bell ); // Rank Orbit MCP: kept for upstream merges, not output.
+		unset( $bell ); // TST MCP: kept for upstream merges, not output.
 		$avatar     = '' !== ( $user['avatar'] ?? '' )
 			? '<img class="eui-frame-avatar" src="' . esc_url( $user['avatar'] ) . '" alt="" width="32" height="32" />'
 			: '<span class="eui-frame-avatar" aria-hidden="true">' . esc_html( $user['initials'] ?? '' ) . '</span>';

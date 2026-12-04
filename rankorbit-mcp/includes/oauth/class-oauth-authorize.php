@@ -358,7 +358,7 @@ class EMCP_Tools_OAuth_Authorize {
 				'<b>' . esc_html( $user->display_name ) . '</b>',
 				esc_html( $user->user_login )
 			) . '</div>'
-			. '<p class="warn">' . esc_html__( 'Only approve connections you started yourself. You can revoke access anytime from Rank Orbit MCP → Connection.', 'emcp-tools' ) . '</p>'
+			. '<p class="warn">' . esc_html__( 'Only approve connections you started yourself. You can revoke access anytime from TST MCP → Connection.', 'emcp-tools' ) . '</p>'
 			. '<form method="post" action="' . $action . '">' . $hidden
 			. '<div class="row">'
 			. '<button class="deny" type="submit" name="action" value="deny">' . esc_html( $deny_label ) . '</button>'

@@ -77,7 +77,7 @@ class EMCP_Tools_MCP_Protocol_Header {
 			if ( null !== $result || ! $request instanceof WP_REST_Request ) {
 				return $result;
 			}
-			if ( 'POST' !== $request->get_method() || 0 !== strpos( (string) $request->get_route(), '/mcp/rankorbit-mcp-server' ) ) {
+			if ( 'POST' !== $request->get_method() || 0 !== strpos( (string) $request->get_route(), '/mcp/tst-mcp-server' ) ) {
 				return $result;
 			}
 			$header = $request->get_header( 'Mcp-Protocol-Version' );

@@ -18,7 +18,7 @@ class EMCP_Tools_Cloud_Sync {
 	}
 
 	private static function not_connected(): \WP_Error {
-		return new \WP_Error( 'not_connected', __( 'This site is not connected to EMCP Cloud.', 'emcp-tools' ) );
+		return new \WP_Error( 'not_connected', __( 'This site is not connected to TST MCP Cloud.', 'emcp-tools' ) );
 	}
 
 	/**

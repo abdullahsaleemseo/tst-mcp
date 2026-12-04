@@ -15,11 +15,11 @@ class EMCP_Tools_Cloud_Module extends EMCP_Tools_Module {
 	}
 
 	public function title(): string {
-		return __( 'EMCP Cloud', 'emcp-tools' );
+		return __( 'TST MCP Cloud', 'emcp-tools' );
 	}
 
 	public function description(): string {
-		return __( 'Connect this site to your EMCP Cloud account to back up and sync your work.', 'emcp-tools' );
+		return __( 'Connect this site to your TST MCP Cloud account to back up and sync your work.', 'emcp-tools' );
 	}
 
 	public function tier(): string {
@@ -62,7 +62,7 @@ class EMCP_Tools_Cloud_Module extends EMCP_Tools_Module {
 	 * @return bool
 	 */
 	public static function is_enabled(): bool {
-		// Rank Orbit MCP: EMCP Cloud is removed from this fork.
+		// TST MCP: EMCP Cloud is removed from this fork.
 		return false;
 	}
 }

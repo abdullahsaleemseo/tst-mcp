@@ -192,7 +192,7 @@ final class EMCP_Tools_Admin_Brand_Kits_Data {
 				'error'           => $lib['error'],
 				'licensed'        => self::licensed(),
 				'elementorActive' => self::elementor_active(),
-				'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://rankorbit.com',
+				'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com',
 			)
 		);
 	}

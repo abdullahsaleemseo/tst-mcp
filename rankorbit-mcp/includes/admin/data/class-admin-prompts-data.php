@@ -169,7 +169,7 @@ final class EMCP_Tools_Admin_Prompts_Data {
 				'noticeDismissed' => EMCP_Tools_Admin::prompts_notice_dismissed(),
 				'v1Url'           => ( $pro && EMCP_Tools_Pro_Prompts::v1_zip_available() ) ? EMCP_Tools_Pro_Prompts::v1_download_url() : '',
 				'aiChatUrl'       => self::pro_class() ? self::ai_chat_url() : '',
-				'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://rankorbit.com',
+				'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com',
 			)
 		);
 	}

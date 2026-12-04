@@ -2,7 +2,7 @@
 /**
  * Global dismissible "Upgrade to Pro" admin notice.
  *
- * Renders on every WP admin screen (except the Rank Orbit MCP own screens to
+ * Renders on every WP admin screen (except the TST MCP own screens to
  * avoid redundancy with the header CTA there). Dismissed-per-user via
  * user_meta — once dismissed, stays dismissed indefinitely.
  *
@@ -52,7 +52,7 @@ class EMCP_Tools_Upgrade_Notice {
 			return false;
 		}
 
-		// Hide on the Rank Orbit MCP own admin screens — the header already shows
+		// Hide on the TST MCP own admin screens — the header already shows
 		// an Upgrade button there, and we don't want two CTAs stacked.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
@@ -79,8 +79,8 @@ class EMCP_Tools_Upgrade_Notice {
 
 		$upgrade_url = function_exists( 'emcp_tools_upgrade_url' )
 			? emcp_tools_upgrade_url()
-			: 'https://emcptools.com/pricing';
-		$docs_url    = 'https://emcptools.com/pricing';
+			: 'https://mcp.trickysofttech.com';
+		$docs_url    = 'https://mcp.trickysofttech.com';
 		$nonce       = wp_create_nonce( self::NONCE_ACTION );
 		?>
 
@@ -103,7 +103,7 @@ class EMCP_Tools_Upgrade_Notice {
 
 			<div class="emcp-upgrade-banner__content">
 				<div class="emcp-upgrade-banner__lede">
-					<span class="emcp-upgrade-banner__eyebrow"><?php esc_html_e( 'Rank Orbit MCP Pro', 'emcp-tools' ); ?></span>
+					<span class="emcp-upgrade-banner__eyebrow"><?php esc_html_e( 'TST MCP Pro', 'emcp-tools' ); ?></span>
 					<h2 class="emcp-upgrade-banner__title">
 						<?php esc_html_e( 'Give your AI a copilot for all of WordPress, not just Elementor.', 'emcp-tools' ); ?>
 					</h2>

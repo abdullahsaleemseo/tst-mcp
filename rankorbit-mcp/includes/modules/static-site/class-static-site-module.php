@@ -28,7 +28,7 @@ class EMCP_Tools_Static_Site_Module extends EMCP_Tools_Module {
 	}
 
 	public function description(): string {
-		return __( 'Turn this site into plain HTML files: download them as a ZIP, keep them in a folder, or serve them to visitors. Each generation is checked against your EMCP Cloud account.', 'emcp-tools' );
+		return __( 'Turn this site into plain HTML files: download them as a ZIP, keep them in a folder, or serve them to visitors. Each generation is checked against your TST MCP Cloud account.', 'emcp-tools' );
 	}
 
 	public function tier(): string {
@@ -56,7 +56,7 @@ class EMCP_Tools_Static_Site_Module extends EMCP_Tools_Module {
 			return __( 'Not available on WordPress multisite.', 'emcp-tools' );
 		}
 		if ( ! ( class_exists( 'EMCP_Tools_Cloud_Module' ) && EMCP_Tools_Cloud_Module::is_enabled() ) ) {
-			return __( 'Switch on the EMCP Cloud module first.', 'emcp-tools' );
+			return __( 'Switch on the TST MCP Cloud module first.', 'emcp-tools' );
 		}
 		if ( defined( 'WP_CONTENT_DIR' ) && ! is_writable( WP_CONTENT_DIR ) && ! is_dir( self::base_dir() ) ) {
 			return __( 'WordPress cannot write to wp-content.', 'emcp-tools' );
@@ -71,7 +71,7 @@ class EMCP_Tools_Static_Site_Module extends EMCP_Tools_Module {
 	public function render_settings(): void {}
 
 	public static function is_enabled(): bool {
-		// Rank Orbit MCP: Static Site depends on EMCP Cloud, removed from this fork.
+		// TST MCP: Static Site depends on EMCP Cloud, removed from this fork.
 		return false;
 	}
 

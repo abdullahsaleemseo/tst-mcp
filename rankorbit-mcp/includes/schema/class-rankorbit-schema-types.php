@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: schema.org types the Schema module understands, and the
+ * TST MCP: schema.org types the Schema module understands, and the
  * validation and normalising of schema items.
  *
  * Written for this fork. A schema item is { type, data } where data is the

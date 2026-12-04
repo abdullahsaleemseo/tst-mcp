@@ -1,21 +1,21 @@
 <?php
 /**
- * Plugin Name:       Rank Orbit MCP
- * Plugin URI:        https://rankorbit.com
- * Description:       Connect AI agents (Claude, Cursor, ChatGPT and other MCP clients) to this WordPress site to build Elementor pages and manage content through the Model Context Protocol.
+ * Plugin Name:       TST MCP
+ * Plugin URI:        https://mcp.trickysofttech.com
+ * Description:       TST MCP (MCP by Tricky Soft Tech) connects AI agents (Claude, Cursor, ChatGPT and other MCP clients) to your WordPress site so they can build Elementor pages and manage content through the Model Context Protocol.
  * Version:           3.29.1
  * Requires at least: 6.9
  * Tested up to:      7.1
  * Requires PHP:      8.1
- * Author:            Rank Orbit
- * Author URI:        https://rankorbit.com
+ * Author:            Tricky Soft Tech
+ * Author URI:        https://trickysofttech.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       emcp-tools
  * Domain Path:       /languages
- * Update URI:        https://rankorbit.com/rankorbit-mcp
+ * Update URI:        https://mcp.trickysofttech.com
  *
- * Rank Orbit MCP is a rebranded fork of EMCP Tools by Mian Shahzad Raza
+ * TST MCP (MCP by Tricky Soft Tech) is a rebranded fork of EMCP Tools by Mian Shahzad Raza
  * (https://github.com/msrbuilds/elementor-mcp), used under the GNU GPL v2 or
  * later. Internal PHP symbols, option names and the MCP ability namespace keep
  * their upstream `emcp_tools` / `emcp-tools` names so upstream fixes can be
@@ -44,7 +44,7 @@ if ( defined( 'EMCP_TOOLS_VERSION' ) ) {
 			}
 			echo '<div class="notice notice-warning"><p>';
 			echo wp_kses(
-				__( '<strong>Rank Orbit MCP is paused.</strong> The original Rank Orbit MCP plugin is also active and uses the same internal code. Deactivate Rank Orbit MCP (or the Pro edition) to use Rank Orbit MCP.', 'emcp-tools' ),
+				__( '<strong>TST MCP is paused.</strong> The original EMCP Tools plugin is also active and uses the same internal code. Deactivate EMCP Tools (or its Pro edition) to use TST MCP.', 'emcp-tools' ),
 				array( 'strong' => array() )
 			);
 			echo '</p></div>';
@@ -81,7 +81,7 @@ if ( EMCP_Tools_Migration::is_legacy_plugin_active() ) {
 			}
 			echo '<div class="notice notice-warning"><p>';
 			echo wp_kses(
-				__( '<strong>Rank Orbit MCP:</strong> An older MCP plugin (folder <code>elementor-mcp</code>) is still active. Please <strong>deactivate and delete</strong> it. Rank Orbit MCP stays paused until then.', 'emcp-tools' ),
+				__( '<strong>TST MCP:</strong> An older MCP plugin (folder <code>elementor-mcp</code>) is still active. Please <strong>deactivate and delete</strong> it. TST MCP stays paused until then.', 'emcp-tools' ),
 				array(
 					'strong' => array(),
 					'code'   => array(),
@@ -155,7 +155,7 @@ register_deactivation_hook( __FILE__, array( 'EMCP_Tools_Deactivator', 'run' ) )
  */
 if ( ! function_exists( 'emcp_tools_upgrade_url' ) ) {
 	function emcp_tools_upgrade_url(): string {
-		return 'https://rankorbit.com';
+		return 'https://mcp.trickysofttech.com';
 	}
 }
 

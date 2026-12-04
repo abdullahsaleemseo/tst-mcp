@@ -246,7 +246,7 @@ class EMCP_Tools_Page_Abilities {
 							'enum'        => array( 'page', 'post' ),
 							'description' => __( 'Post type. Default: page.', 'emcp-tools' ),
 						),
-						// Rank Orbit MCP: set the URL slug at creation.
+						// TST MCP: set the URL slug at creation.
 						'slug'      => array(
 							'type'        => 'string',
 							'description' => __( 'Optional URL slug, e.g. "about-us". WordPress makes it unique if taken.', 'emcp-tools' ),

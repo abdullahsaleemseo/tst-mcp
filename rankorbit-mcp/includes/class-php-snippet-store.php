@@ -76,7 +76,7 @@ class EMCP_Tools_PHP_Snippet_Store {
 				'capability_type'     => 'page',
 				'map_meta_cap'        => true,
 				'supports'            => array( 'title', 'author' ),
-				'labels'              => array( 'name' => __( 'Rank Orbit MCP PHP Snippets', 'emcp-tools' ) ),
+				'labels'              => array( 'name' => __( 'TST MCP PHP Snippets', 'emcp-tools' ) ),
 			)
 		);
 	}

@@ -2,7 +2,7 @@
 /**
  * Themer dynamic Elementor widgets — loader.
  *
- * Registers a "Rank Orbit Themer" widget category and the dynamic widgets (Post Title,
+ * Registers a "TST MCP Themer" widget category and the dynamic widgets (Post Title,
  * Archive Title, Breadcrumbs, …) that mirror the Gutenberg blocks. The widget
  * classes extend \Elementor\Widget_Base, so they're defined in a separate file
  * required only inside the `elementor/widgets/register` callback (when Elementor
@@ -32,7 +32,7 @@ class EMCP_Tools_Themer_Widgets {
 	}
 
 	/**
-	 * Add the Rank Orbit Themer widget category.
+	 * Add the TST MCP Themer widget category.
 	 *
 	 * @param object $manager Elementor elements categories manager.
 	 */
@@ -41,7 +41,7 @@ class EMCP_Tools_Themer_Widgets {
 			$manager->add_category(
 				self::CATEGORY,
 				array(
-					'title' => __( 'Rank Orbit Themer', 'emcp-tools' ),
+					'title' => __( 'TST MCP Themer', 'emcp-tools' ),
 					'icon'  => 'eicon-theme-builder',
 				)
 			);
@@ -50,7 +50,7 @@ class EMCP_Tools_Themer_Widgets {
 	}
 
 	/**
-	 * Move the Rank Orbit Themer category to the top while a theme template is open.
+	 * Move the TST MCP Themer category to the top while a theme template is open.
 	 *
 	 * Elementor gives no supported way to do this. `add_category()` only ever
 	 * appends, and Elementor says so in its own source: "Not using the

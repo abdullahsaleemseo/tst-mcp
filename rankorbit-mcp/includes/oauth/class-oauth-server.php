@@ -32,7 +32,7 @@ class EMCP_Tools_OAuth_Server {
 	 */
 	public static function init(): void {
 		add_action( 'init', array( __CLASS__, 'on_init' ), 20 );
-		// Rank Orbit MCP: answer discovery for OUR scoped well-known paths before
+		// TST MCP: answer discovery for OUR scoped well-known paths before
 		// other OAuth plugins that claim every /.well-known/oauth-* path on init.
 		add_action( 'init', array( 'EMCP_Tools_OAuth_Metadata', 'maybe_serve_own_early' ), PHP_INT_MIN );
 	}

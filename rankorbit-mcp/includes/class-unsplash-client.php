@@ -6,7 +6,7 @@
  * Openverse client, Unsplash requires an Access Key (free — register an app at
  * https://unsplash.com/developers). The key is read from the
  * `EMCP_TOOLS_UNSPLASH_ACCESS_KEY` constant, else the `emcp_tools_unsplash_access_key`
- * option (set on Rank Orbit MCP → Connection).
+ * option (set on TST MCP → Connection).
  *
  * Results are normalized to the same shape the stock-image abilities consumed
  * from Openverse, so the tools' output stays stable.
@@ -72,7 +72,7 @@ class EMCP_Tools_Unsplash_Client {
 		if ( ! self::has_key() ) {
 			return new \WP_Error(
 				'no_api_key',
-				__( 'No Unsplash Access Key is configured. Add one on Rank Orbit MCP → Connection (get a free key at https://unsplash.com/developers).', 'emcp-tools' )
+				__( 'No Unsplash Access Key is configured. Add one on TST MCP → Connection (get a free key at https://unsplash.com/developers).', 'emcp-tools' )
 			);
 		}
 
@@ -156,7 +156,7 @@ class EMCP_Tools_Unsplash_Client {
 			return new \WP_Error( 'not_unsplash_api', __( 'Not an Unsplash API URL.', 'emcp-tools' ) );
 		}
 		if ( ! self::has_key() ) {
-			return new \WP_Error( 'no_api_key', __( 'The Unsplash download API needs an access key (Rank Orbit MCP → Connection). Use the direct image URL from search-images instead.', 'emcp-tools' ) );
+			return new \WP_Error( 'no_api_key', __( 'The Unsplash download API needs an access key (TST MCP → Connection). Use the direct image URL from search-images instead.', 'emcp-tools' ) );
 		}
 
 		$response = wp_remote_get(
@@ -284,7 +284,7 @@ class EMCP_Tools_Unsplash_Client {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( 401 === $code ) {
-			return new \WP_Error( 'invalid_key', __( 'Unsplash rejected the Access Key. Check it on Rank Orbit MCP → Connection.', 'emcp-tools' ) );
+			return new \WP_Error( 'invalid_key', __( 'Unsplash rejected the Access Key. Check it on TST MCP → Connection.', 'emcp-tools' ) );
 		}
 		if ( 403 === $code ) {
 			return new \WP_Error( 'rate_limited', __( 'Unsplash rate limit reached (demo apps allow 50 requests/hour). Try again later or request production access.', 'emcp-tools' ) );

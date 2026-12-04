@@ -37,7 +37,7 @@ class EMCP_Tools_Themer_Block_Bindings {
 		register_block_bindings_source(
 			self::SOURCE,
 			array(
-				'label'              => __( 'Rank Orbit Themer', 'emcp-tools' ),
+				'label'              => __( 'TST MCP Themer', 'emcp-tools' ),
 				'get_value_callback' => array( __CLASS__, 'resolve' ),
 				'uses_context'       => array( 'postId', 'postType' ),
 			)

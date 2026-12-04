@@ -62,7 +62,7 @@ class EMCP_Tools_Plugin_Abilities {
 			'emcp-tools/list-plugins',
 			array(
 				'label'               => __( 'List Plugins', 'emcp-tools' ),
-				'description'         => __( 'Lists installed WordPress plugins with status (active/inactive/network), version, whether an update is available, and whether the plugin is protected (Rank Orbit MCP / Elementor can never be disabled via MCP). Optional "status" filter.', 'emcp-tools' ),
+				'description'         => __( 'Lists installed WordPress plugins with status (active/inactive/network), version, whether an update is available, and whether the plugin is protected (TST MCP / Elementor can never be disabled via MCP). Optional "status" filter.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_list_plugins' ),
 				'permission_callback' => array( $this, 'can_list' ),
@@ -326,7 +326,7 @@ class EMCP_Tools_Plugin_Abilities {
 			'emcp-tools/deactivate-plugin',
 			array(
 				'label'               => __( 'Deactivate Plugin', 'emcp-tools' ),
-				'description'         => __( 'Deactivates an active plugin. Refuses to deactivate Rank Orbit MCP itself or Elementor (its hard dependency).', 'emcp-tools' ),
+				'description'         => __( 'Deactivates an active plugin. Refuses to deactivate TST MCP itself or Elementor (its hard dependency).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_deactivate_plugin' ),
 				'permission_callback' => array( $this, 'can_activate' ),
@@ -351,7 +351,7 @@ class EMCP_Tools_Plugin_Abilities {
 			return $file;
 		}
 		if ( EMCP_Tools_Package_Guard::is_protected_plugin( $file ) ) {
-			return new \WP_Error( 'protected_plugin', sprintf( /* translators: %s: plugin file */ __( '"%s" is protected and cannot be deactivated via MCP (it would break Rank Orbit MCP or Elementor).', 'emcp-tools' ), $file ) );
+			return new \WP_Error( 'protected_plugin', sprintf( /* translators: %s: plugin file */ __( '"%s" is protected and cannot be deactivated via MCP (it would break TST MCP or Elementor).', 'emcp-tools' ), $file ) );
 		}
 		deactivate_plugins( array( $file ) );
 		return array( 'success' => true, 'plugin' => $file, 'active' => EMCP_Tools_Package_Guard::is_active_plugin( $file ) );
@@ -395,7 +395,7 @@ class EMCP_Tools_Plugin_Abilities {
 		if ( is_wp_error( $file ) ) {
 			return $file;
 		}
-		// Protected packages (Rank Orbit MCP, Elementor, Elementor Pro) are never
+		// Protected packages (TST MCP, Elementor, Elementor Pro) are never
 		// mutated via MCP — including updates — matching deactivate/delete.
 		if ( EMCP_Tools_Package_Guard::is_protected_plugin( $file ) ) {
 			return new \WP_Error(
@@ -447,7 +447,7 @@ class EMCP_Tools_Plugin_Abilities {
 			'emcp-tools/delete-plugin',
 			array(
 				'label'               => __( 'Delete Plugin', 'emcp-tools' ),
-				'description'         => __( 'Permanently deletes an installed plugin. Destructive. Refuses protected plugins (Rank Orbit MCP / Elementor) and any active plugin (deactivate it first).', 'emcp-tools' ),
+				'description'         => __( 'Permanently deletes an installed plugin. Destructive. Refuses protected plugins (TST MCP / Elementor) and any active plugin (deactivate it first).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_delete_plugin' ),
 				'permission_callback' => array( $this, 'can_delete' ),

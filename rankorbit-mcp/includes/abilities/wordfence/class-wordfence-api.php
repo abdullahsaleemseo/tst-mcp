@@ -26,7 +26,7 @@ final class EMCP_Tools_Wordfence_Api {
 		try {
 			if ( 'status' === $operation ) {
 				$counts = ( new wfIssues() )->getIssueCounts(); if ( $wpdb->last_error ) { return self::error( 'read_failed', 'Native finding counts could not be read.' ); }
-				return array( 'version' => WORDFENCE_VERSION, 'license_configured' => (bool) wfConfig::get( 'apiKey', false, false ), 'premium' => (bool) wfConfig::get( 'isPaid', false, false ), 'application_passwords_disabled' => (bool) wfConfig::get( 'loginSec_disableApplicationPasswords', false, false ), 'finding_counts' => $counts, 'read_only' => true, 'note' => 'Existing findings are not a clean-scan verdict. Check scan-status separately. When application passwords are disabled, use Rank Orbit MCP OAuth sign-in.' );
+				return array( 'version' => WORDFENCE_VERSION, 'license_configured' => (bool) wfConfig::get( 'apiKey', false, false ), 'premium' => (bool) wfConfig::get( 'isPaid', false, false ), 'application_passwords_disabled' => (bool) wfConfig::get( 'loginSec_disableApplicationPasswords', false, false ), 'finding_counts' => $counts, 'read_only' => true, 'note' => 'Existing findings are not a clean-scan verdict. Check scan-status separately. When application passwords are disabled, use TST MCP OAuth sign-in.' );
 			}
 			if ( 'firewall' === $operation ) {
 				$firewall = new wfFirewall(); $stored = wfConfig::get( 'waf_status', '', false );

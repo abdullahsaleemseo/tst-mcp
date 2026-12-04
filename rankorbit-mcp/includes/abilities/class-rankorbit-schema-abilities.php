@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: schema (structured data) tools.
+ * TST MCP: schema (structured data) tools.
  *
  * Written for this fork. Two dispatcher tools on the upstream SEO
  * two-dispatcher base (which records post meta before-images in History):
@@ -189,7 +189,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 		$type    = isset( $args['post_type'] ) ? sanitize_key( (string) $args['post_type'] ) : 'any';
 		$status  = isset( $args['status'] ) ? sanitize_key( (string) $args['status'] ) : 'publish';
 		if ( 'any' === $status ) {
-			// Rank Orbit MCP: every editable status except the trash.
+			// TST MCP: every editable status except the trash.
 			$status = array( 'publish', 'draft', 'pending', 'future', 'private' );
 		}
 		$limit   = isset( $args['limit'] ) ? max( 1, min( 200, absint( $args['limit'] ) ) ) : 50;

@@ -64,7 +64,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 
 		$app_name = sprintf(
 			/* translators: %s: current date and time */
-			__( 'Rank Orbit MCP (MCP), %s', 'emcp-tools' ),
+			__( 'TST MCP (MCP), %s', 'emcp-tools' ),
 			gmdate( 'Y-m-d H:i' )
 		);
 
@@ -123,7 +123,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 	 * @return array|WP_Error
 	 */
 	public function run_mcp_handshake( string $username, string $password ) {
-		$endpoint = class_exists( 'EMCP_Tools_Site_Context' ) ? EMCP_Tools_Site_Context::mcp_endpoint() : rest_url( 'mcp/rankorbit-mcp-server' );
+		$endpoint = class_exists( 'EMCP_Tools_Site_Context' ) ? EMCP_Tools_Site_Context::mcp_endpoint() : rest_url( 'mcp/tst-mcp-server' );
 		$auth     = 'Basic ' . base64_encode( $username . ':' . $password );
 		$session  = '';
 
@@ -139,7 +139,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 					'protocolVersion' => '2025-11-25',
 					'capabilities'    => (object) array(),
 					'clientInfo'      => array(
-						'name'    => 'Rank Orbit MCP connection test',
+						'name'    => 'TST MCP connection test',
 						'version' => defined( 'EMCP_TOOLS_VERSION' ) ? EMCP_TOOLS_VERSION : 'unknown',
 					),
 				),
@@ -324,7 +324,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 			return array( 'ok' => true, 'message' => __( 'OAuth discovery is publicly reachable through both standard well-known URLs and REST aliases.', 'emcp-tools' ), 'checks' => $checks );
 		}
 		if ( ! $root_ok && $rest_ok ) {
-			return array( 'ok' => false, 'message' => __( 'Rank Orbit MCP OAuth routes work, but the public .well-known URLs do not return Rank Orbit MCP metadata. A CDN/host may be intercepting them, or another plugin may own the shared paths. Review the failed values, then bypass or rewrite those routes before reconnecting the client.', 'emcp-tools' ), 'checks' => $checks );
+			return array( 'ok' => false, 'message' => __( 'TST MCP OAuth routes work, but the public .well-known URLs do not return TST MCP metadata. A CDN/host may be intercepting them, or another plugin may own the shared paths. Review the failed values, then bypass or rewrite those routes before reconnecting the client.', 'emcp-tools' ), 'checks' => $checks );
 		}
 
 		return array( 'ok' => false, 'message' => __( 'OAuth discovery is not reachable. Review the failed checks and confirm the REST API, HTTPS, permalink routing, and CDN/WAF rules.', 'emcp-tools' ), 'checks' => $checks );
@@ -347,7 +347,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 		} elseif ( 200 === $status && '' !== $actual && ! $matches ) {
 			$message = sprintf(
 				/* translators: 1: metadata identifier returned, 2: EMCP identifier expected. */
-				__( 'Metadata identifies "%1$s", but Rank Orbit MCP expected "%2$s". Another plugin, CDN, or host may own this URL.', 'emcp-tools' ),
+				__( 'Metadata identifies "%1$s", but TST MCP expected "%2$s". Another plugin, CDN, or host may own this URL.', 'emcp-tools' ),
 				sanitize_text_field( $actual ),
 				sanitize_text_field( $expected_value )
 			);
@@ -548,7 +548,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 			. '<tr><th>' . esc_html__( 'Name', 'emcp-tools' ) . '</th><td><code>%NAME%</code></td></tr>'
 			. '<tr><th>' . esc_html__( 'Transport', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Streamable HTTP', 'emcp-tools' ) . '</td></tr>'
 			. '<tr><th>' . esc_html__( 'URL', 'emcp-tools' ) . '</th><td><code>%ENDPOINT%</code></td></tr>'
-			. '<tr><th>' . esc_html__( 'Bearer token env var', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Leave blank, Rank Orbit MCP uses a WordPress Application Password (HTTP Basic), not a bearer token.', 'emcp-tools' ) . '</td></tr>'
+			. '<tr><th>' . esc_html__( 'Bearer token env var', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Leave blank, TST MCP uses a WordPress Application Password (HTTP Basic), not a bearer token.', 'emcp-tools' ) . '</td></tr>'
 			. '<tr><th>' . esc_html__( 'Headers', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Key', 'emcp-tools' ) . ' <code>Authorization</code> &middot; ' . esc_html__( 'Value', 'emcp-tools' ) . ' <code>Basic %B64%</code></td></tr>'
 			. '</tbody></table>'
 			. '<p class="description">' . esc_html__( 'Then Save. The config blocks below do the same thing, “direct HTTP” for the URL + header approach, or the “Node proxy / npx” config if the HTTP transport gives you handshake trouble.', 'emcp-tools' ) . '</p>';

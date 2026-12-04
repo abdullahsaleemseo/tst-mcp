@@ -158,7 +158,7 @@ class EMCP_Tools_Stock_Image_Abilities {
 			'emcp-tools/search-images',
 			array(
 				'label'               => __( 'Search Images', 'emcp-tools' ),
-				'description'         => __( 'Searches a stock-photo provider (Unsplash, Pexels, or Pixabay) for high-quality images. Returns image URLs, thumbnails, dimensions, and attribution. Use the returned URLs with sideload-image or add-stock-image. Requires a free API key for at least one provider (set on Rank Orbit MCP → Connection).', 'emcp-tools' ),
+				'description'         => __( 'Searches a stock-photo provider (Unsplash, Pexels, or Pixabay) for high-quality images. Returns image URLs, thumbnails, dimensions, and attribution. Use the returned URLs with sideload-image or add-stock-image. Requires a free API key for at least one provider (set on TST MCP → Connection).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_search_images' ),
 				'permission_callback' => array( $this, 'check_read_permission' ),
@@ -586,7 +586,7 @@ class EMCP_Tools_Stock_Image_Abilities {
 
 		$local_url = wp_get_attachment_url( $attachment_id );
 
-		// Rank Orbit MCP: record the new attachment in History like upload-media,
+		// TST MCP: record the new attachment in History like upload-media,
 		// so undo can remove it (sideload-image and add-stock-image left no entry).
 		if ( class_exists( 'EMCP_Tools_Change_Recorder' ) ) {
 			EMCP_Tools_Change_Recorder::record_resource_create( (int) $attachment_id, 'media', 'sideload-image' );
@@ -608,7 +608,7 @@ class EMCP_Tools_Stock_Image_Abilities {
 			'emcp-tools/add-stock-image',
 			array(
 				'label'               => __( 'Add Stock Image', 'emcp-tools' ),
-				'description'         => __( 'Searches a stock provider (Unsplash, Pexels, or Pixabay) for a photo, downloads it to the Media Library, and adds it as an image widget to the page, all in one step. Defaults to landscape (wide) images for consistent layouts. Combines search-images + sideload-image + add-free-widget. Requires a free API key for at least one provider (Rank Orbit MCP → Connection).', 'emcp-tools' ),
+				'description'         => __( 'Searches a stock provider (Unsplash, Pexels, or Pixabay) for a photo, downloads it to the Media Library, and adds it as an image widget to the page, all in one step. Defaults to landscape (wide) images for consistent layouts. Combines search-images + sideload-image + add-free-widget. Requires a free API key for at least one provider (TST MCP → Connection).', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_add_stock_image' ),
 				'permission_callback' => array( $this, 'check_combined_permission' ),

@@ -205,7 +205,7 @@ class EMCP_Tools_Atomic_Widget_Map {
 			// text, so that is the only place setting it has any effect.
 			// `e-image` has no top-level `alt` prop.
 			if ( '' !== $alt ) {
-				// Rank Orbit MCP: record the media alt change in History, so an
+				// TST MCP: record the media alt change in History, so an
 				// undo also restores the media library alt text.
 				$prior = (string) get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 				if ( $prior !== $alt ) {

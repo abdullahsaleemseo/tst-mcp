@@ -5,7 +5,7 @@
  * One of the three stock-photo providers behind the stock-image tools (with
  * Unsplash + Pexels). Requires a free API key from https://pixabay.com/api/docs/,
  * read from the `EMCP_TOOLS_PIXABAY_API_KEY` constant else the
- * `emcp_tools_pixabay_api_key` option (Rank Orbit MCP → Connection).
+ * `emcp_tools_pixabay_api_key` option (TST MCP → Connection).
  *
  * Results are normalized to the shared stock-image field shape. Pixabay's terms
  * require downloading/caching images rather than hotlinking — the sideload step
@@ -61,7 +61,7 @@ class EMCP_Tools_Pixabay_Client {
 			return new \WP_Error( 'missing_query', __( 'The search query parameter is required.', 'emcp-tools' ) );
 		}
 		if ( ! self::has_key() ) {
-			return new \WP_Error( 'no_api_key', __( 'No Pixabay API key is configured. Add one on Rank Orbit MCP → Connection.', 'emcp-tools' ) );
+			return new \WP_Error( 'no_api_key', __( 'No Pixabay API key is configured. Add one on TST MCP → Connection.', 'emcp-tools' ) );
 		}
 
 		// Pixabay requires per_page between 3 and 200.
@@ -182,7 +182,7 @@ class EMCP_Tools_Pixabay_Client {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 400 === $code || 401 === $code ) {
 			// Pixabay returns 400 for a bad/missing key or invalid params.
-			return new \WP_Error( 'invalid_key', __( 'Pixabay rejected the request, check the API key on Rank Orbit MCP → Connection.', 'emcp-tools' ) );
+			return new \WP_Error( 'invalid_key', __( 'Pixabay rejected the request, check the API key on TST MCP → Connection.', 'emcp-tools' ) );
 		}
 		if ( 429 === $code ) {
 			return new \WP_Error( 'rate_limited', __( 'Pixabay rate limit reached (100 requests/minute). Try again shortly.', 'emcp-tools' ) );

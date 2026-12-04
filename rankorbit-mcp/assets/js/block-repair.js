@@ -93,8 +93,8 @@
 			sprintf(
 				/* translators: %d: number of repaired blocks */
 				_n(
-					'EMCP repaired %d AI-inserted block with the editor’s own recovery. Click Update to keep the repaired version.',
-					'EMCP repaired %d AI-inserted blocks with the editor’s own recovery. Click Update to keep the repaired version.',
+					'TST MCP repaired %d AI-inserted block with the editor’s own recovery. Click Update to keep the repaired version.',
+					'TST MCP repaired %d AI-inserted blocks with the editor’s own recovery. Click Update to keep the repaired version.',
 					totalRepaired,
 					'emcp-tools'
 				),

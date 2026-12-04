@@ -18,7 +18,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 
 	const RANGES     = array( 7, 14, 30 );
 	const CLIENT_TTL = 86400;
-	const TUTORIALS  = 'https://rankorbit.com';
+	const TUTORIALS  = 'https://mcp.trickysofttech.com';
 
 	/** @var EMCP_Tools_Admin|null */
 	private $admin;
@@ -289,7 +289,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 			array( 'blocks', __( 'Modules', 'emcp-tools' ), __( 'Turn big features on and off', 'emcp-tools' ), $page . '-modules', false, true ),
 			array( 'history', __( 'History', 'emcp-tools' ), __( 'One-click undo ledger', 'emcp-tools' ), $page . '-history', false, true ),
 			array( 'message-square', __( 'AI Chat', 'emcp-tools' ), __( 'Chat inside the editor', 'emcp-tools' ), $page . '-ai-chat', true, $admin ? $admin->ai_chat_tab_visible() : false ),
-			array( 'layout-template', __( 'Rank Orbit Themer', 'emcp-tools' ), __( 'Headers, footers, layouts', 'emcp-tools' ), admin_url( 'edit.php?post_type=emcp_theme_template' ), false, class_exists( 'EMCP_Tools_Themer_Module' ) && EMCP_Tools_Themer_Module::is_enabled() ),
+			array( 'layout-template', __( 'TST MCP Themer', 'emcp-tools' ), __( 'Headers, footers, layouts', 'emcp-tools' ), admin_url( 'edit.php?post_type=emcp_theme_template' ), false, class_exists( 'EMCP_Tools_Themer_Module' ) && EMCP_Tools_Themer_Module::is_enabled() ),
 			array( 'lightbulb', __( 'Prompts', 'emcp-tools' ), __( 'Ready-to-use prompts', 'emcp-tools' ), $page . '-prompts', false, $admin ? $admin->module_tab_visible( 'prompts' ) : false ),
 			array( 'layout-grid', __( 'Templates', 'emcp-tools' ), __( 'Premium page templates', 'emcp-tools' ), $page . '-templates', true, $admin ? $admin->module_tab_visible( 'templates' ) : false ),
 			array( 'sparkles', __( 'Skills', 'emcp-tools' ), __( 'Claude Code skills', 'emcp-tools' ), $page . '-skills', true, $admin ? $admin->skills_tab_visible() : false ),
@@ -297,7 +297,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 		);
 		$out = array();
 		foreach ( $list as $f ) {
-			// Rank Orbit MCP: no Pro features in this fork.
+			// TST MCP: no Pro features in this fork.
 			if ( $f[4] && ! $premium ) {
 				continue;
 			}
@@ -340,9 +340,9 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 		return array(
 			array(
 				'icon'  => 'life-buoy',
-				'title' => __( 'Rank Orbit support', 'emcp-tools' ),
-				'desc'  => __( 'Questions about this plugin? Contact Rank Orbit', 'emcp-tools' ),
-				'url'   => 'https://rankorbit.com',
+				'title' => __( 'TST MCP support', 'emcp-tools' ),
+				'desc'  => __( 'Questions about this plugin? Contact TST MCP', 'emcp-tools' ),
+				'url'   => 'https://mcp.trickysofttech.com',
 			),
 		);
 	}
@@ -377,7 +377,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 			'videos'     => self::videos(),
 			'tutorials'  => self::TUTORIALS,
 			'help'       => self::help(),
-			// Rank Orbit MCP: EMCP Cloud is removed, so the dashboard shows no Cloud panel.
+			// TST MCP: EMCP Cloud is removed, so the dashboard shows no Cloud panel.
 			'cloud'      => null,
 			'historyUrl' => $page . '-history',
 			'logUrl'     => $page . '-mcp-log',

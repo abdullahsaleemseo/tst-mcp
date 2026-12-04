@@ -78,7 +78,7 @@ class EMCP_Tools_WPCLI_Runner {
 		}
 		return new \WP_Error(
 			'wpcli_unavailable',
-			__( 'WP-CLI can only run in-process over the WP-CLI stdio transport. To enable it over HTTP, set a wp base command (Rank Orbit MCP → Connection, or the EMCP_TOOLS_WPCLI_COMMAND constant) and ensure PHP proc_open is available.', 'emcp-tools' )
+			__( 'WP-CLI can only run in-process over the WP-CLI stdio transport. To enable it over HTTP, set a wp base command (TST MCP → Connection, or the EMCP_TOOLS_WPCLI_COMMAND constant) and ensure PHP proc_open is available.', 'emcp-tools' )
 		);
 	}
 

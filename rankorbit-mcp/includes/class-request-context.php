@@ -136,7 +136,7 @@ final class EMCP_Tools_Request_Context {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only matched, never output.
 		$uri = isset( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$sid = isset( $_SERVER['HTTP_MCP_SESSION_ID'] ) ? EMCP_Tools_Change_Codec::text( sanitize_text_field( wp_unslash( $_SERVER['HTTP_MCP_SESSION_ID'] ) ), 100 ) : '';
-		if ( '' !== $sid || false !== strpos( $uri, '/mcp/rankorbit-mcp-server' ) ) {
+		if ( '' !== $sid || false !== strpos( $uri, '/mcp/tst-mcp-server' ) ) {
 			$cred = self::http_credential( self::http_auth() );
 			return array(
 				'client'  => EMCP_Tools_Change_Codec::text( $cred['client'], 100 ),

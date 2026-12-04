@@ -66,7 +66,7 @@ final class EMCP_Tools_Admin_Nav {
 			'id'       => 'help',
 			'label'    => __( 'Get help', 'emcp-tools' ),
 			'icon'     => 'life-buoy',
-			'url'      => 'https://rankorbit.com',
+			'url'      => 'https://mcp.trickysofttech.com',
 			'external' => true,
 			'badge'    => null,
 		);

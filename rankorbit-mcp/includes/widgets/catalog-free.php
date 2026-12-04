@@ -681,7 +681,7 @@ return array(
 		'title'    => 'Loop Grid',
 		'category' => 'themer',
 		'requires' => 'emcp-themer',
-		'use_case' => 'Repeats a published Rank Orbit Themer Loop Item card once per post in a responsive grid, with query filters, ordering, and pagination (numbers, previous/next, load more, infinite scroll). Needs the Rank Orbit Themer module and a published Loop Item (list-theme-templates, type loop).',
+		'use_case' => 'Repeats a published TST MCP Themer Loop Item card once per post in a responsive grid, with query filters, ordering, and pagination (numbers, previous/next, load more, infinite scroll). Needs the TST MCP Themer module and a published Loop Item (list-theme-templates, type loop).',
 		'keywords' => array( 'loop', 'grid', 'posts', 'query', 'archive', 'cards', 'blog', 'listing', 'pagination' ),
 		'params'   => array(
 			'emcp_template_id' => array( 'type' => 'string', 'description' => 'ID of a published Loop Item (emcp_theme_template of type loop), as a string. "0" renders nothing.' ),
@@ -703,7 +703,7 @@ return array(
 		'title'    => 'Loop Carousel',
 		'category' => 'themer',
 		'requires' => 'emcp-themer',
-		'use_case' => 'Repeats a published Rank Orbit Themer Loop Item card once per post in a Swiper carousel with arrows, dots, autoplay, and the same query filters as the Loop Grid. Needs the Rank Orbit Themer module and a published Loop Item (list-theme-templates, type loop).',
+		'use_case' => 'Repeats a published TST MCP Themer Loop Item card once per post in a Swiper carousel with arrows, dots, autoplay, and the same query filters as the Loop Grid. Needs the TST MCP Themer module and a published Loop Item (list-theme-templates, type loop).',
 		'keywords' => array( 'loop', 'carousel', 'slider', 'posts', 'query', 'cards', 'swiper', 'related' ),
 		'params'   => array(
 			'emcp_template_id' => array( 'type' => 'string', 'description' => 'ID of a published Loop Item (emcp_theme_template of type loop), as a string. "0" renders nothing.' ),

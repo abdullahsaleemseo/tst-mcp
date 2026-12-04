@@ -59,7 +59,7 @@ class EMCP_Tools_Kit_Backup_Store {
 				'map_meta_cap'        => true,
 				'supports'            => array( 'title', 'author' ),
 				'labels'              => array(
-					'name' => __( 'Rank Orbit MCP Brand Kit Backups', 'emcp-tools' ),
+					'name' => __( 'TST MCP Brand Kit Backups', 'emcp-tools' ),
 				),
 			)
 		);

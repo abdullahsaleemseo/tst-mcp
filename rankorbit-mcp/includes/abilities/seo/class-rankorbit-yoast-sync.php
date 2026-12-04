@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: keeps Yoast SEO indexables in step with MCP writes and undo.
+ * TST MCP: keeps Yoast SEO indexables in step with MCP writes and undo.
  *
  * Loaded on every request (it is tiny and has no dependencies) so that an undo
  * from the admin History screen, which does not load the MCP tool classes,

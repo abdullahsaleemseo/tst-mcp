@@ -200,7 +200,7 @@ class EMCP_Tools_Dispatcher_Abilities {
 			'emcp-tools/list-tools',
 			array(
 				'label'               => __( 'List Tools', 'emcp-tools' ),
-				'description'         => __( 'Compact catalog of the available Rank Orbit MCP tools (name, description, category). Filter with search or category. Step 1 of compact tool mode: list-tools -> get-tool-schema -> call-tool. Read-only.', 'emcp-tools' ),
+				'description'         => __( 'Compact catalog of the available TST MCP tools (name, description, category). Filter with search or category. Step 1 of compact tool mode: list-tools -> get-tool-schema -> call-tool. Read-only.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_list_tools' ),
 				'permission_callback' => array( $this, 'check_read_permission' ),

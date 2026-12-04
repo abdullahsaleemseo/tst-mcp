@@ -44,7 +44,7 @@ class EMCP_Tools_Cloud_Client {
 	private static function authed( string $method, string $path, ?array $body ) {
 		$token = self::valid_access_token();
 		if ( '' === $token ) {
-			return new \WP_Error( 'not_connected', __( 'This site is not connected to EMCP Cloud.', 'emcp-tools' ) );
+			return new \WP_Error( 'not_connected', __( 'This site is not connected to TST MCP Cloud.', 'emcp-tools' ) );
 		}
 		$args = array( 'headers' => array( 'Authorization' => 'Bearer ' . $token, 'Accept' => 'application/json' ) );
 		if ( null !== $body ) {

@@ -80,7 +80,7 @@ final class EMCP_Tools_Admin_REST_Marketplace extends EMCP_Tools_Admin_REST_Cont
 			$data   = $res->get_error_data();
 			$status = is_array( $data ) ? (int) ( $data['status'] ?? 0 ) : 0;
 			if ( 402 === $status || 'pro_required' === $res->get_error_message() ) {
-				return new WP_Error( 'emcp_pro_required', __( 'That item needs a paid EMCP Cloud plan. Upgrade your Cloud plan to install Pro items.', 'emcp-tools' ), array( 'status' => 402 ) );
+				return new WP_Error( 'emcp_pro_required', __( 'That item needs a paid TST MCP Cloud plan. Upgrade your Cloud plan to install Pro items.', 'emcp-tools' ), array( 'status' => 402 ) );
 			}
 			return new WP_Error( $res->get_error_code(), $res->get_error_message(), array( 'status' => 400 ) );
 		}

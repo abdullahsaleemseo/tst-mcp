@@ -143,9 +143,9 @@ class EMCP_Tools_OAuth_Metadata {
 		// issuer — otherwise a host that differs from rest_url() would produce an
 		// inconsistent discovery document.
 		if ( class_exists( 'EMCP_Tools_Site_Context' ) ) {
-			return EMCP_Tools_Site_Context::rest_endpoint( 'mcp/rankorbit-mcp-server' );
+			return EMCP_Tools_Site_Context::rest_endpoint( 'mcp/tst-mcp-server' );
 		}
-		return rest_url( 'mcp/rankorbit-mcp-server' );
+		return rest_url( 'mcp/tst-mcp-server' );
 	}
 
 	/**
@@ -209,7 +209,7 @@ class EMCP_Tools_OAuth_Metadata {
 			'authorization_servers'    => array( self::issuer() ),
 			'bearer_methods_supported' => array( 'header' ),
 			'scopes_supported'         => array( EMCP_Tools_OAuth_Server::SCOPE ),
-			'resource_documentation'   => 'https://rankorbit.com',
+			'resource_documentation'   => 'https://mcp.trickysofttech.com',
 		);
 	}
 
@@ -262,7 +262,7 @@ class EMCP_Tools_OAuth_Metadata {
 
 		// Match both the root well-known path and the resource-scoped variant
 		// clients build by appending OUR resource path, e.g.
-		// /.well-known/oauth-protected-resource/wp-json/mcp/rankorbit-mcp-server
+		// /.well-known/oauth-protected-resource/wp-json/mcp/tst-mcp-server
 		// (RFC 9728 §3.1). Exact-match-only 404s the request real MCP clients
 		// actually make, which silently breaks OAuth discovery. Any OTHER suffix
 		// belongs to another authorization server on this host (a second MCP
@@ -278,7 +278,7 @@ class EMCP_Tools_OAuth_Metadata {
 	}
 
 	/**
-	 * Rank Orbit MCP: serve the well-known documents for this plugin's OWN
+	 * TST MCP: serve the well-known documents for this plugin's OWN
 	 * resource and issuer paths at the very start of init.
 	 *
 	 * Some plugins (RTMKit for Elementor, for example) answer every

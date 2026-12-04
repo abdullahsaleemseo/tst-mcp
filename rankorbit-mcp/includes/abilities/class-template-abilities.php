@@ -246,7 +246,7 @@ class EMCP_Tools_Template_Abilities {
 		// Set the template type taxonomy.
 		wp_set_object_terms( $template_id, $template_type, 'elementor_library_type' );
 
-		// Save the element data to the template. Rank Orbit MCP: recorded once as
+		// Save the element data to the template. TST MCP: recorded once as
 		// a creation (undo removes the template), not as an edit of it.
 		$has_history    = class_exists( 'EMCP_Tools_Change_Recorder' );
 		$was_suppressed = $has_history && EMCP_Tools_Change_Log::$suppress;

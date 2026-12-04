@@ -135,7 +135,7 @@ class EMCP_Tools_Database_Abilities {
 		$query_error     = '';
 		try {
 			$rows = $wpdb->get_results( $bounded, ARRAY_A ); // phpcs:ignore WordPress.DB -- validated read-only; admin-authored.
-			// Rank Orbit MCP: read the error before the timeout restore below runs
+			// TST MCP: read the error before the timeout restore below runs
 			// another statement and clears it. get_results() answers an empty array,
 			// not null, when the SQL fails (unknown table, syntax error), so an
 			// error used to come back as "0 rows".

@@ -114,7 +114,7 @@ class EMCP_Tools_Block_Tree {
 	}
 
 	/**
-	 * Rank Orbit MCP: the index path where insert() puts the first new block,
+	 * TST MCP: the index path where insert() puts the first new block,
 	 * given the tree as it was before the insert.
 	 *
 	 * @param array $blocks   Tree before the insert.
@@ -238,7 +238,7 @@ class EMCP_Tools_Block_Tree {
 	 * @return array New tree.
 	 */
 	/**
-	 * Rank Orbit MCP: the index path the moved block ends up at, following the
+	 * TST MCP: the index path the moved block ends up at, following the
 	 * same no-op and index-shift rules as move().
 	 *
 	 * @param array $blocks   Tree before the move.

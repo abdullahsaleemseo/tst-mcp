@@ -1,5 +1,5 @@
-=== Rank Orbit MCP ===
-Contributors: rankorbit
+=== TST MCP ===
+Contributors: trickysofttech
 Tags: mcp, ai, elementor, page-builder, automation
 Requires at least: 6.9
 Tested up to: 7.1
@@ -8,13 +8,13 @@ Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Connect AI agents (Claude, Cursor, ChatGPT and other MCP clients) to this WordPress site to build Elementor pages and manage content.
+TST MCP (MCP by Tricky Soft Tech) connects AI agents (Claude, Cursor, ChatGPT and other MCP clients) to your WordPress site to build Elementor pages and manage content.
 
 == Description ==
 
-Rank Orbit MCP turns a WordPress site into an MCP (Model Context Protocol) server. An AI client connected to it can read and edit Elementor pages, WordPress content, media, menus, settings and more, with a History screen to review and undo changes.
+TST MCP (MCP by Tricky Soft Tech) turns a WordPress site into an MCP (Model Context Protocol) server. An AI client connected to it can read and edit Elementor pages, WordPress content, media, menus, settings and more, with a History screen to review and undo changes.
 
-Rank Orbit MCP is a fork of EMCP Tools by Mian Shahzad Raza (https://github.com/msrbuilds/elementor-mcp), distributed under the GNU GPL v2 or later. This fork removes the upstream licensing SDK, the EMCP Cloud connection and the upstream updater, and contains the free feature set only.
+TST MCP is a fork of EMCP Tools by Mian Shahzad Raza (https://github.com/msrbuilds/elementor-mcp), distributed under the GNU GPL v2 or later. This fork removes the upstream licensing SDK, the EMCP Cloud connection and the upstream updater, and contains the free feature set only.
 
 **Main features**
 
@@ -27,21 +27,23 @@ Rank Orbit MCP is a fork of EMCP Tools by Mian Shahzad Raza (https://github.com/
 * Stock images from Unsplash, Pexels and Pixabay (API keys required).
 * History with undo, MCP log, redirects, prompts and brand kits.
 
-SEO-safe preset: the SEO write tools (Yoast SEO, Rank Math, Schema, creating and updating redirects) are on, together with the Elementor, page, post and media tools. Plugin and theme installs, users, files and file reads, raw database queries, WP-CLI, deleting posts, page content, media, terms or redirects, WordPress settings, menu changes and custom code (including custom JavaScript) stay switched off. Site-wide SEO changes and noindexing a live page need confirm:true. Adjust any tool under Rank Orbit MCP > Tools.
+SEO-safe preset: the SEO write tools (Yoast SEO, Rank Math, Schema, creating and updating redirects) are on, together with the Elementor, page, post and media tools. Plugin and theme installs, users, files and file reads, raw database queries, WP-CLI, deleting posts, page content, media, terms or redirects, WordPress settings, menu changes and custom code (including custom JavaScript) stay switched off. Site-wide SEO changes and noindexing a live page need confirm:true. Adjust any tool under TST MCP > Tools.
 
 == Installation ==
 
 1. Upload the zip under Plugins > Add New > Upload Plugin and activate it.
-2. Open Rank Orbit MCP > Connection and follow the four steps to connect your AI client.
+2. Open TST MCP > Connection and follow the four steps to connect your AI client.
 3. Create a separate WordPress user and Application Password for the AI client where possible, and revoke it when you no longer need it.
 
-The MCP endpoint is `https://your-site.com/wp-json/mcp/rankorbit-mcp-server`.
+The MCP endpoint is `https://your-site.com/wp-json/mcp/tst-mcp-server`.
 
-Do not run Rank Orbit MCP and the original EMCP Tools plugin on the same site. They share internal code, so Rank Orbit MCP pauses itself when EMCP Tools is active.
+Do not run TST MCP and the original EMCP Tools plugin on the same site. They share internal code, so TST MCP pauses itself when EMCP Tools is active.
 
 == Updates ==
 
-This plugin does not update itself. Download the new zip from the GitHub releases of the Rank Orbit MCP repository and upload it under Plugins > Add New > Upload Plugin (choose "Replace current with uploaded").
+This plugin does not update itself. Download the new zip from the GitHub releases of the TST MCP repository and upload it under Plugins > Add New > Upload Plugin (choose "Replace current with uploaded").
+
+Product site: https://mcp.trickysofttech.com. Company: Tricky Soft Tech, https://trickysofttech.com.
 
 == External services ==
 
@@ -54,13 +56,14 @@ The plugin only contacts outside services for features you use:
 == Changelog ==
 
 = 3.29.1 =
-* Fix: connecting an MCP client (claude.ai connector, Claude Desktop) failed at the WordPress sign-in on sites where another plugin answers every /.well-known/oauth-* address itself, such as RTMKit for Elementor. Rank Orbit MCP now answers the discovery addresses that name its own MCP endpoint and sign-in server first; the shared addresses are left to the other plugin.
+* Rebrand: the plugin is now TST MCP (MCP by Tricky Soft Tech), https://mcp.trickysofttech.com. The MCP endpoint is now `/wp-json/mcp/tst-mcp-server`; AI clients connected to the old address must be reconnected with the new one. Settings, History and tool toggles are kept.
+* Fix: connecting an MCP client (claude.ai connector, Claude Desktop) failed at the WordPress sign-in on sites where another plugin answers every /.well-known/oauth-* address itself, such as RTMKit for Elementor. TST MCP now answers the discovery addresses that name its own MCP endpoint and sign-in server first; the shared addresses are left to the other plugin.
 
 = 3.29.0 =
 * Based on EMCP Tools 3.22.1 (was 3.22.0). Brings its fix that keeps backslashes in custom fields, ACF values and SEO fields, a clear-cache tool, protected backups before file edits (with a File backups panel under History), update-code-snippet, delete-code-snippet and background site backups. Tools that delete, purge or change code stay off by default.
 * Fix: changing only the page template with update-page-settings was not recorded in History; an undo of page settings now also restores the page template.
 Full sweep: every tool that is on by default was run on a test site, checked for History, undo (the database must match the state before the change exactly) and PHP warnings, and every admin screen was opened and checked.
-* Security: query (raw SQL reads), read-file, search-files and add-custom-js are switched off by default, also once when updating. query could read any plugin's stored secrets, such as SMTP passwords or payment keys. Switch them on under Rank Orbit MCP > Tools only on sites where you need them.
+* Security: query (raw SQL reads), read-file, search-files and add-custom-js are switched off by default, also once when updating. query could read any plugin's stored secrets, such as SMTP passwords or payment keys. Switch them on under TST MCP > Tools only on sites where you need them.
 * Fix: terms created for new names by set-post-terms, create-post and update-post are recorded in History, so an undo also removes them (it left empty terms behind). set-post-terms now reports the created names.
 * Fix: the media alt text set by add-atomic-image is recorded in History and restored by an undo.
 * Fix: the admin top bar no longer shows a Changelog icon that opened a "not allowed" page, or the empty notifications bell.
@@ -73,7 +76,7 @@ Full sweep: every tool that is on by default was run on a test site, checked for
 * Fix: creating, updating, deleting and reordering global classes is now recorded in History and can be undone. Undoing a delete also puts the class back on the pages Elementor removed it from.
 * Fix: the notifications panel in the admin no longer loads upstream EMCP news and Pro offers from emcptools.com. Nothing is fetched and the panel stays empty; a list cached by an earlier version is deleted.
 * Change: the confirm message for site-wide SEO changes no longer says the change is irreversible; it can be undone from History.
-* Change: delete-post, delete-page-content, WordPress update-settings and menu-write (menu changes have no undo) are switched off by default, also once when updating. Switch any of them on under Rank Orbit MCP > Tools; a tool you switch on afterwards stays on.
+* Change: delete-post, delete-page-content, WordPress update-settings and menu-write (menu changes have no undo) are switched off by default, also once when updating. Switch any of them on under TST MCP > Tools; a tool you switch on afterwards stays on.
 
 = 3.27.0 =
 * New: SEO-safe preset. Yoast SEO write, Rank Math write, Schema write, Create Redirect and Update Redirect are on by default (also switched on once when updating; a tool you switch off afterwards stays off). Delete Redirect and every risky tool stay off.
@@ -111,11 +114,11 @@ Full sweep: every tool that is on by default was run on a test site, checked for
 * New: audit operation for both plugins lists posts with missing SEO titles, descriptions or focus keywords.
 * New: update-settings for both plugins (title templates, separator, homepage, knowledge graph, social profiles, per post type and taxonomy templates), limited to an allowlist.
 * Every change is recorded in History and can be undone. Yoast indexables are rebuilt at once after a change or an undo.
-* Write tools ship switched off; turn them on under Rank Orbit MCP > Tools.
+* Write tools ship switched off; turn them on under TST MCP > Tools.
 
 = 3.22.0 =
-* First Rank Orbit MCP release, based on EMCP Tools 3.22.0.
-* Rebranded admin, admin bar and MCP server (`rankorbit-mcp-server`).
+* First TST MCP release, based on EMCP Tools 3.22.0.
+* Rebranded admin, admin bar and MCP server (`tst-mcp-server`).
 * Removed the Freemius SDK, EMCP Cloud, Static Site, the upstream updater and Pro upgrade prompts.
 
 The upstream EMCP Tools changelog is in CHANGELOG.md.

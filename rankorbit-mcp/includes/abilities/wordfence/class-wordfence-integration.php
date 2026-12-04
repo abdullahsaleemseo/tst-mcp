@@ -22,7 +22,7 @@ final class EMCP_Tools_Wordfence_Integration {
 	}
 	public function run_read( $input ) {
 		if ( ! $this->permission() ) { return EMCP_Tools_Wordfence_Api::error( 'forbidden', 'Native Wordfence administrator access is required.' ); }
-		if ( in_array( 'emcp-tools/wordfence-read', (array) get_option( 'emcp_tools_disabled_tools', array() ), true ) ) { return EMCP_Tools_Wordfence_Api::error( 'tool_disabled', 'Enable this tool in Rank Orbit MCP first.' ); }
+		if ( in_array( 'emcp-tools/wordfence-read', (array) get_option( 'emcp_tools_disabled_tools', array() ), true ) ) { return EMCP_Tools_Wordfence_Api::error( 'tool_disabled', 'Enable this tool in TST MCP first.' ); }
 		if ( ! is_array( $input ) || array_diff( array_keys( $input ), array( 'operation', 'arguments' ) ) || ( isset( $input['operation'] ) && ! is_string( $input['operation'] ) ) || ( isset( $input['arguments'] ) && ! is_array( $input['arguments'] ) ) ) { return EMCP_Tools_Wordfence_Api::error( 'invalid_input', 'Expected an operation and an arguments object.' ); }
 		$ready = EMCP_Tools_Wordfence_Api::ready(); if ( is_wp_error( $ready ) ) { return $ready; }
 		$name = $input['operation'] ?? '';

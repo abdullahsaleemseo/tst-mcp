@@ -60,7 +60,7 @@ class EMCP_Tools_Widget_Store {
 				'map_meta_cap'        => true,
 				'supports'            => array( 'title', 'author' ),
 				'labels'              => array(
-					'name' => __( 'Rank Orbit MCP Custom Widgets', 'emcp-tools' ),
+					'name' => __( 'TST MCP Custom Widgets', 'emcp-tools' ),
 				),
 			)
 		);

@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin settings page for Rank Orbit MCP.
+ * Admin settings page for TST MCP.
  *
  * Provides a UI to toggle individual MCP tools on/off and view
  * connection information for various MCP clients.
@@ -145,7 +145,7 @@ class EMCP_Tools_Admin {
 	 * @return bool
 	 */
 	public function ai_chat_tab_visible(): bool {
-		// Rank Orbit MCP: AI Chat is a Pro feature this fork does not include.
+		// TST MCP: AI Chat is a Pro feature this fork does not include.
 		return false;
 	}
 
@@ -208,7 +208,7 @@ class EMCP_Tools_Admin {
 				self::PAGE_SLUG . '-history'    => __( 'History', 'emcp-tools' ),
 				self::PAGE_SLUG . '-changelog'  => __( 'Changelog', 'emcp-tools' ),
 			);
-			// Rank Orbit MCP: this fork has no Pro code, so tabs that only show a
+			// TST MCP: this fork has no Pro code, so tabs that only show a
 			// locked "upgrade" screen are left out of the menu.
 			foreach ( array( 'ai-chat', 'memory', 'migrate', 'marketplace', 'static-site', 'templates', 'skills', 'changelog' ) as $emcp_pro_tab ) {
 				unset( $this->submenus[ self::PAGE_SLUG . '-' . $emcp_pro_tab ] );
@@ -426,7 +426,7 @@ class EMCP_Tools_Admin {
 	 * @return string[]
 	 */
 	/**
-	 * The Rank Orbit Themer tool slugs.
+	 * The TST MCP Themer tool slugs.
 	 *
 	 * Module-gated: they only register while the Themer module is active, so the
 	 * drift guard has to treat their absence as expected rather than as a
@@ -462,8 +462,8 @@ class EMCP_Tools_Admin {
 	public function add_settings_page(): void {
 		if ( ! current_user_can( EMCP_Tools_Management_Access::CAPABILITY ) ) { return; }
 		$this->hook_suffixes[] = add_menu_page(
-			__( 'Rank Orbit MCP', 'emcp-tools' ),
-			__( 'Rank Orbit MCP', 'emcp-tools' ),
+			__( 'TST MCP', 'emcp-tools' ),
+			__( 'TST MCP', 'emcp-tools' ),
 			EMCP_Tools_Management_Access::CAPABILITY,
 			self::PAGE_SLUG,
 			array( $this, 'render_page' ),
@@ -555,7 +555,7 @@ class EMCP_Tools_Admin {
 	 * @return string[] Optional 'account' and 'upgrade' URLs.
 	 */
 	private function nav_links(): array {
-		// Rank Orbit MCP: no licence account or upgrade links.
+		// TST MCP: no licence account or upgrade links.
 		return array();
 	}
 
@@ -994,7 +994,7 @@ class EMCP_Tools_Admin {
 					if ( ! $emcp_registry->is_registered( $emcp_slug )
 						&& ! in_array( $emcp_slug, $emcp_conditional, true ) ) {
 						// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-						error_log( '[Rank Orbit MCP] get_all_tools: catalog tool "' . $emcp_slug . '" is not in the ability registry (drift or environment-gated).' );
+						error_log( '[TST MCP] get_all_tools: catalog tool "' . $emcp_slug . '" is not in the ability registry (drift or environment-gated).' );
 					}
 				}
 			}

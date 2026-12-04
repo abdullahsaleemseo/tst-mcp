@@ -239,7 +239,7 @@ class EMCP_Tools_Redirect_Store {
 		);
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( sprintf( 'Rank Orbit MCP: redirects upgraded to schema 2; %d rule(s) set to match regardless of query string, as they already behaved.', $changed ) );
+			error_log( sprintf( 'TST MCP: redirects upgraded to schema 2; %d rule(s) set to match regardless of query string, as they already behaved.', $changed ) );
 		}
 		return true;
 	}

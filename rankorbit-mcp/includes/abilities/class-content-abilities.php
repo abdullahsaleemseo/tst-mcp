@@ -352,7 +352,7 @@ class EMCP_Tools_Content_Abilities {
 	}
 
 	/**
-	 * Rank Orbit MCP: create the terms named in $terms that do not exist yet
+	 * TST MCP: create the terms named in $terms that do not exist yet
 	 * and record each creation in History, then return $terms with those names
 	 * replaced by the new ids. wp_set_object_terms used to create them itself,
 	 * unrecorded, so an undo left empty terms behind.
@@ -395,7 +395,7 @@ class EMCP_Tools_Content_Abilities {
 		if ( isset( $input['terms'] ) && is_array( $input['terms'] ) ) {
 			foreach ( $input['terms'] as $taxonomy => $terms ) {
 				$taxonomy = sanitize_key( $taxonomy );
-				// Rank Orbit MCP: create missing names first, recorded in History.
+				// TST MCP: create missing names first, recorded in History.
 				$created = array();
 				$terms   = $this->create_missing_terms( array_values( (array) $terms ), $taxonomy, $created );
 				$res     = wp_set_object_terms( $post_id, $terms, $taxonomy, $append_terms );
@@ -1201,11 +1201,11 @@ class EMCP_Tools_Content_Abilities {
 			$terms = $resolved;
 		}
 
-		// Rank Orbit MCP: before-image of this taxonomy's terms so the change is
+		// TST MCP: before-image of this taxonomy's terms so the change is
 		// recorded in History and can be undone (it was not recorded at all).
 		$before_ids = wp_get_object_terms( $post_id, $taxonomy, array( 'fields' => 'ids' ) );
 		$before_ids = is_wp_error( $before_ids ) ? array() : array_map( 'intval', $before_ids );
-		// Rank Orbit MCP: create missing terms first, recorded in History.
+		// TST MCP: create missing terms first, recorded in History.
 		$created = array();
 		if ( 'remove' !== $mode ) {
 			$terms = $this->create_missing_terms( $terms, $taxonomy, $created );
@@ -1245,7 +1245,7 @@ class EMCP_Tools_Content_Abilities {
 			'post_id'  => $post_id,
 			'taxonomy' => $taxonomy,
 			'terms'    => $current,
-			// Rank Orbit MCP: names of the terms created for missing names.
+			// TST MCP: names of the terms created for missing names.
 			'created'  => array_values( array_unique( $created ) ),
 		);
 	}

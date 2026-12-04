@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: clear page caches after MCP writes.
+ * TST MCP: clear page caches after MCP writes.
  *
  * Written for this fork. Some MCP writes change a page without going through
  * wp_update_post() (Elementor data written straight to post meta, Yoast /
@@ -115,7 +115,7 @@ final class RankOrbit_MCP_Cache_Purge {
 		);
 
 		/**
-		 * Fires after Rank Orbit MCP purged a post's page cache, for cache layers
+		 * Fires after TST MCP purged a post's page cache, for cache layers
 		 * it does not know (CDN, reverse proxy, host cache).
 		 *
 		 * @param int    $post_id Post id.
@@ -225,7 +225,7 @@ final class RankOrbit_MCP_Cache_Purge {
 		);
 
 		/**
-		 * Fires after Rank Orbit MCP purged all page caches.
+		 * Fires after TST MCP purged all page caches.
 		 */
 		do_action( 'rankorbit_mcp_purge_all' );
 	}

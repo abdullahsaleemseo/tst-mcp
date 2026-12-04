@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: Yoast SEO adapter (free in this fork).
+ * TST MCP: Yoast SEO adapter (free in this fork).
  *
  * Two dispatcher tools, `yoast-read` / `yoast-write`, over the data Yoast SEO
  * (free) stores:

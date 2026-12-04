@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: shared base for the Yoast SEO and Rank Math adapters.
+ * TST MCP: shared base for the Yoast SEO and Rank Math adapters.
  *
  * Written for this fork (not upstream code). It sits on the upstream
  * EMCP_Tools_SEO_Integration two-dispatcher base and adds what both adapters
@@ -598,7 +598,7 @@ abstract class RankOrbit_MCP_SEO_Meta_Integration extends EMCP_Tools_SEO_Integra
 	}
 
 	/**
-	 * Rank Orbit MCP: whether noindexing this post would hide a live page.
+	 * TST MCP: whether noindexing this post would hide a live page.
 	 *
 	 * @param WP_Post $post Post.
 	 * @return bool

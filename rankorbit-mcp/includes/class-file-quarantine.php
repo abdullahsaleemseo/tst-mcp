@@ -140,7 +140,7 @@ class EMCP_Tools_File_Quarantine {
 		}
 		$plugin = strtolower( trim( $plugin_rel, '/' ) );
 		if ( '' !== $plugin && self::is_within( $lower, $plugin ) ) {
-			return new \WP_Error( 'protected_plugin', __( 'Rank Orbit MCP cannot quarantine its own files, because it needs them to restore anything.', 'emcp-tools' ) );
+			return new \WP_Error( 'protected_plugin', __( 'TST MCP cannot quarantine its own files, because it needs them to restore anything.', 'emcp-tools' ) );
 		}
 		return null;
 	}
@@ -295,7 +295,7 @@ class EMCP_Tools_File_Quarantine {
 	 * Pure: deny-all rules for Apache 2.4 and 2.2.
 	 */
 	public static function htaccess_rules(): string {
-		return "# Rank Orbit MCP quarantine: never serve these files.\n"
+		return "# TST MCP quarantine: never serve these files.\n"
 			. "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n"
 			. "<IfModule !mod_authz_core.c>\n\tOrder allow,deny\n\tDeny from all\n</IfModule>\n";
 	}

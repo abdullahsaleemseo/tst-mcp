@@ -51,7 +51,7 @@ class EMCP_Tools_Notifications {
 	 * @return array[] Each item: id, title, body, icon, url, cta, level, created_at (all strings).
 	 */
 	public static function get(): array {
-		// Rank Orbit MCP: no upstream notification feed. The upstream list is
+		// TST MCP: no upstream notification feed. The upstream list is
 		// fetched from EMCP Cloud (emcptools.com) and advertises EMCP Pro and
 		// Cloud. Drop any list cached by an earlier version and show nothing.
 		if ( false !== get_transient( self::TRANSIENT ) ) {
@@ -90,7 +90,7 @@ class EMCP_Tools_Notifications {
 	 * @return array[]
 	 */
 	private static function fetch_remote(): array {
-		// Rank Orbit MCP: never contact emcptools.com.
+		// TST MCP: never contact emcptools.com.
 		if ( true ) {
 			return array();
 		}

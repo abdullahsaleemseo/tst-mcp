@@ -278,7 +278,7 @@ class EMCP_Tools_Sandbox_Cloud_Abilities {
 				'pro_required',
 				sprintf(
 					/* translators: %s: artifact kind (e.g. "block") */
-					__( 'The "%s" artifact kind requires Rank Orbit MCP Pro.', 'emcp-tools' ),
+					__( 'The "%s" artifact kind requires TST MCP Pro.', 'emcp-tools' ),
 					$kind
 				)
 			);

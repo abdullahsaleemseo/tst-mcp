@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer — PHP Templates review + edit page.
+ * TST MCP Themer — PHP Templates review + edit page.
  *
  * @package EMCP_Tools
  * @var array      $templates List of summaries.
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <div class="wrap emcp-themer-php-wrap">
-	<h1><?php esc_html_e( 'Rank Orbit Themer, PHP Templates', 'emcp-tools' ); ?></h1>
+	<h1><?php esc_html_e( 'TST MCP Themer, PHP Templates', 'emcp-tools' ); ?></h1>
 	<p class="description">
 		<?php esc_html_e( 'PHP templates authored via MCP. Review and edit the code, then attach one to a template on its edit screen (Display Conditions box → “Render with PHP template”). A template only runs once attached.', 'emcp-tools' ); ?>
 	</p>

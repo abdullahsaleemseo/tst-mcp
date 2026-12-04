@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: Rank Math SEO adapter (free in this fork).
+ * TST MCP: Rank Math SEO adapter (free in this fork).
  *
  * Two dispatcher tools, `rankmath-read` / `rankmath-write`, over the data Rank
  * Math (free) stores:

@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: schema storage and front-end output.
+ * TST MCP: schema storage and front-end output.
  *
  * Written for this fork. Storage:
  * - Site business profile: option `rankorbit_schema_profile` = { type, data, updated }.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer PHP Templates — review + edit admin page (submenu under Rank Orbit Themer).
+ * TST MCP Themer PHP Templates — review + edit admin page (submenu under TST MCP Themer).
  *
  * Lists draft PHP templates with type/compiled state/last error, and — when viewing
  * one — a full CodeMirror editor (the same `wp_enqueue_code_editor` machinery as the

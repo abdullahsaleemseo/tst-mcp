@@ -18,7 +18,7 @@ msgstr ""
 #: emcp-tools.php
 #: includes/admin/class-admin-frame.php:197
 #: includes/admin/class-admin.php:449
-msgid "EMCP Tools"
+msgid "TST MCP"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -42,15 +42,15 @@ msgid "https://msrbuilds.com"
 msgstr ""
 
 #: emcp-tools.php:96
-msgid "<strong>EMCP Tools Pro is active.</strong> The free version of EMCP Tools stays paused to avoid a conflict &mdash; you can safely <strong>deactivate and delete</strong> it. Everything is handled by Pro."
+msgid "<strong>TST MCP Pro is active.</strong> The free version of TST MCP stays paused to avoid a conflict &mdash; you can safely <strong>deactivate and delete</strong> it. Everything is handled by Pro."
 msgstr ""
 
 #: emcp-tools.php:115
-msgid "EMCP Tools: the free version was deactivated because the Pro version is active."
+msgid "TST MCP: the free version was deactivated because the Pro version is active."
 msgstr ""
 
 #: emcp-tools.php:150
-msgid "<strong>EMCP Tools:</strong> The previous plugin (folder <code>elementor-mcp</code>) is still active. EMCP Tools has replaced it &mdash; please <strong>deactivate and delete</strong> the old plugin to finish the upgrade. Your settings and license carry over automatically. EMCP Tools stays paused until then."
+msgid "<strong>TST MCP:</strong> The previous plugin (folder <code>elementor-mcp</code>) is still active. TST MCP has replaced it &mdash; please <strong>deactivate and delete</strong> the old plugin to finish the upgrade. Your settings and license carry over automatically. TST MCP stays paused until then."
 msgstr ""
 
 #: includes/abilities/class-acf-abilities.php:82
@@ -153,7 +153,7 @@ msgid "ACF Write"
 msgstr ""
 
 #: includes/abilities/class-acf-abilities.php:135
-msgid "Write Advanced Custom Fields data: field values, field groups, and (ACF 6.1+) ACF-managed post types and taxonomies. Individual write operations are disabled by default, enable them under EMCP Tools → Tools → Plugins → ACF. Call with no \"operation\" to list the available write operations and their arguments, then call again with { operation, arguments }."
+msgid "Write Advanced Custom Fields data: field values, field groups, and (ACF 6.1+) ACF-managed post types and taxonomies. Individual write operations are disabled by default, enable them under TST MCP → Tools → Plugins → ACF. Call with no \"operation\" to list the available write operations and their arguments, then call again with { operation, arguments }."
 msgstr ""
 
 #: includes/abilities/class-acf-abilities.php:142
@@ -808,7 +808,7 @@ msgid "Inspect managed Cloud settings"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:74
-msgid "Read a versioned, fixed allowlist of stored EMCP settings for configuration previews. No settings are changed; secrets and free-text context are excluded."
+msgid "Read a versioned, fixed allowlist of stored TST MCP settings for configuration previews. No settings are changed; secrets and free-text context are excluded."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:84
@@ -817,7 +817,7 @@ msgid "Cloud Status"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:85
-msgid "Return the EMCP Cloud plan, limits, and usage for the connected account."
+msgid "Return the TST MCP Cloud plan, limits, and usage for the connected account."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:97
@@ -826,7 +826,7 @@ msgid "Cloud Backup"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:98
-msgid "Back up a local sandbox artifact (block, widget, or PHP snippet) to your EMCP Cloud account."
+msgid "Back up a local sandbox artifact (block, widget, or PHP snippet) to your TST MCP Cloud account."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:117
@@ -835,7 +835,7 @@ msgid "Cloud List"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:118
-msgid "List the artifacts backed up to your EMCP Cloud account (optionally filtered by kind)."
+msgid "List the artifacts backed up to your TST MCP Cloud account (optionally filtered by kind)."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:130
@@ -853,7 +853,7 @@ msgid "Cloud Config Sync"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:151
-msgid "Push or pull a config blob (settings, brand_kit, tool_toggles) to/from EMCP Cloud."
+msgid "Push or pull a config blob (settings, brand_kit, tool_toggles) to/from TST MCP Cloud."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:171
@@ -861,7 +861,7 @@ msgid "Cloud Marketplace List"
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:172
-msgid "Browse published EMCP Cloud marketplace listings (blocks, widgets, snippets)."
+msgid "Browse published TST MCP Cloud marketplace listings (blocks, widgets, snippets)."
 msgstr ""
 
 #: includes/abilities/class-cloud-abilities.php:184
@@ -1198,7 +1198,7 @@ msgid "Export Content"
 msgstr ""
 
 #: includes/abilities/class-content-mirror-abilities.php:61
-msgid "Exports Elementor page/template content to git-trackable JSON files under uploads/emcp-content-mirror/, so an external version-control system can diff and version your designs. Pass post_id to export one page/template, or omit it to export all. (Enable auto-export-on-save in EMCP Tools → Tools to keep the mirror current automatically.)"
+msgid "Exports Elementor page/template content to git-trackable JSON files under uploads/emcp-content-mirror/, so an external version-control system can diff and version your designs. Pass post_id to export one page/template, or omit it to export all. (Enable auto-export-on-save in TST MCP → Tools to keep the mirror current automatically.)"
 msgstr ""
 
 #: includes/abilities/class-content-mirror-abilities.php:68
@@ -2917,7 +2917,7 @@ msgid "Meta Box Write"
 msgstr ""
 
 #: includes/abilities/class-metabox-abilities.php:108
-msgid "Write Meta Box (metabox.io) custom-field values. Disabled by default, enable under EMCP Tools → Tools → Plugins → Meta Box. Call with no \"operation\" to list the available write operations and their arguments, then call again with { operation, arguments }."
+msgid "Write Meta Box (metabox.io) custom-field values. Disabled by default, enable under TST MCP → Tools → Plugins → Meta Box. Call with no \"operation\" to list the available write operations and their arguments, then call again with { operation, arguments }."
 msgstr ""
 
 #: includes/abilities/class-metabox-abilities.php:115
@@ -3307,7 +3307,7 @@ msgid "Create PHP Snippet (draft)"
 msgstr ""
 
 #: includes/abilities/class-php-snippet-abilities.php:207
-msgid "Creates a PHP snippet as an INACTIVE DRAFT. It does NOT run: a site administrator must review and activate it in EMCP Tools → Sandbox before it executes. The code is validated first and rejected if it trips a critical security finding (the findings are returned so you can fix it)."
+msgid "Creates a PHP snippet as an INACTIVE DRAFT. It does NOT run: a site administrator must review and activate it in TST MCP → Sandbox before it executes. The code is validated first and rejected if it trips a critical security finding (the findings are returned so you can fix it)."
 msgstr ""
 
 #: includes/abilities/class-php-snippet-abilities.php:242
@@ -3363,7 +3363,7 @@ msgid "Permanently deletes a PHP snippet and removes its sandbox file."
 msgstr ""
 
 #: includes/abilities/class-php-snippet-abilities.php:440
-msgid "Saved as an INACTIVE draft. A site administrator must activate it in EMCP Tools → Sandbox before it runs."
+msgid "Saved as an INACTIVE draft. A site administrator must activate it in TST MCP → Sandbox before it runs."
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:64
@@ -3372,7 +3372,7 @@ msgid "List Plugins"
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:65
-msgid "Lists installed WordPress plugins with status (active/inactive/network), version, whether an update is available, and whether the plugin is protected (EMCP Tools / Elementor can never be disabled via MCP). Optional \"status\" filter."
+msgid "Lists installed WordPress plugins with status (active/inactive/network), version, whether an update is available, and whether the plugin is protected (TST MCP / Elementor can never be disabled via MCP). Optional \"status\" filter."
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:72
@@ -3483,7 +3483,7 @@ msgid "Deactivate Plugin"
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:329
-msgid "Deactivates an active plugin. Refuses to deactivate EMCP Tools itself or Elementor (its hard dependency)."
+msgid "Deactivates an active plugin. Refuses to deactivate TST MCP itself or Elementor (its hard dependency)."
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:335
@@ -3495,7 +3495,7 @@ msgstr ""
 #. translators: %s: plugin file
 #: includes/abilities/class-plugin-abilities.php:354
 #, php-format
-msgid "\"%s\" is protected and cannot be deactivated via MCP (it would break EMCP Tools or Elementor)."
+msgid "\"%s\" is protected and cannot be deactivated via MCP (it would break TST MCP or Elementor)."
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:369
@@ -3523,7 +3523,7 @@ msgid "Delete Plugin"
 msgstr ""
 
 #: includes/abilities/class-plugin-abilities.php:450
-msgid "Permanently deletes an installed plugin. Destructive. Refuses protected plugins (EMCP Tools / Elementor) and any active plugin (deactivate it first)."
+msgid "Permanently deletes an installed plugin. Destructive. Refuses protected plugins (TST MCP / Elementor) and any active plugin (deactivate it first)."
 msgstr ""
 
 #. translators: %s: plugin file
@@ -3887,7 +3887,7 @@ msgstr ""
 #. translators: %s: artifact kind (e.g. "block")
 #: includes/abilities/class-sandbox-cloud-abilities.php:281
 #, php-format
-msgid "The \"%s\" artifact kind requires EMCP Tools Pro."
+msgid "The \"%s\" artifact kind requires TST MCP Pro."
 msgstr ""
 
 #. translators: %s: artifact kind
@@ -4064,7 +4064,7 @@ msgid "Search Images"
 msgstr ""
 
 #: includes/abilities/class-stock-image-abilities.php:161
-msgid "Searches a stock-photo provider (Unsplash, Pexels, or Pixabay) for high-quality images. Returns image URLs, thumbnails, dimensions, and attribution. Use the returned URLs with sideload-image or add-stock-image. Requires a free API key for at least one provider (set on EMCP Tools → Connection)."
+msgid "Searches a stock-photo provider (Unsplash, Pexels, or Pixabay) for high-quality images. Returns image URLs, thumbnails, dimensions, and attribution. Use the returned URLs with sideload-image or add-stock-image. Requires a free API key for at least one provider (set on TST MCP → Connection)."
 msgstr ""
 
 #: includes/abilities/class-stock-image-abilities.php:170
@@ -4155,7 +4155,7 @@ msgid "Add Stock Image"
 msgstr ""
 
 #: includes/abilities/class-stock-image-abilities.php:538
-msgid "Searches a stock provider (Unsplash, Pexels, or Pixabay) for a photo, downloads it to the Media Library, and adds it as an image widget to the page, all in one step. Defaults to landscape (wide) images for consistent layouts. Combines search-images + sideload-image + add-free-widget. Requires a free API key for at least one provider (EMCP Tools → Connection)."
+msgid "Searches a stock provider (Unsplash, Pexels, or Pixabay) for a photo, downloads it to the Media Library, and adds it as an image widget to the page, all in one step. Defaults to landscape (wide) images for consistent layouts. Combines search-images + sideload-image + add-free-widget. Requires a free API key for at least one provider (TST MCP → Connection)."
 msgstr ""
 
 #: includes/abilities/class-stock-image-abilities.php:555
@@ -5202,7 +5202,7 @@ msgid "New"
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:84
-msgid "EMCP Cloud is live."
+msgid "TST MCP Cloud is live."
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:85
@@ -5560,7 +5560,7 @@ msgid "Nothing goes live until you switch it on"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:83
-msgid "Back up and share widgets through EMCP Cloud"
+msgid "Back up and share widgets through TST MCP Cloud"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:87
@@ -5597,11 +5597,11 @@ msgid "Package your active widgets, blocks and snippets as a standalone plugin."
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:99
-msgid "Keeps working after EMCP Tools is removed"
+msgid "Keeps working after TST MCP is removed"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:100
-msgid "Stays dormant while EMCP Tools is active"
+msgid "Stays dormant while TST MCP is active"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:101
@@ -5851,7 +5851,7 @@ msgid "Requires EMCP Pro."
 msgstr ""
 
 #: includes/admin/class-elementor-notice.php:84
-msgid "EMCP Tools is active. Install and activate Elementor to enable the Elementor page-building tools (widgets, layout, templates, brand kits). All other tools, WordPress content, plugins & themes, users, media, performance, security, filesystem, and database, work without it."
+msgid "TST MCP is active. Install and activate Elementor to enable the Elementor page-building tools (widgets, layout, templates, brand kits). All other tools, WordPress content, plugins & themes, users, media, performance, security, filesystem, and database, work without it."
 msgstr ""
 
 #: includes/admin/class-elementor-notice.php:86
@@ -5862,7 +5862,7 @@ msgstr ""
 #: includes/admin/rest/class-admin-rest-controller.php:81
 #: includes/class-management-access.php:72
 #: includes/class-management-access.php:82
-msgid "Your account cannot manage EMCP Tools on this site."
+msgid "Your account cannot manage TST MCP on this site."
 msgstr ""
 
 #: includes/admin/class-management-access-admin.php:34
@@ -5890,7 +5890,7 @@ msgid "Dismiss this notice"
 msgstr ""
 
 #: includes/admin/class-upgrade-notice.php:258
-msgid "EMCP Tools Pro"
+msgid "TST MCP Pro"
 msgstr ""
 
 #: includes/admin/class-upgrade-notice.php:260
@@ -6231,7 +6231,7 @@ msgstr ""
 
 #: includes/admin/data/class-admin-history-data.php:228
 #: includes/changes/class-change-notices.php:117
-msgid "An AI connection is still running the previous version of EMCP Tools. Its changes aren't being recorded in History and can't be undone. Reconnect your AI client (restart it, or reload its MCP server) to fix this."
+msgid "An AI connection is still running the previous version of TST MCP. Its changes aren't being recorded in History and can't be undone. Reconnect your AI client (restart it, or reload its MCP server) to fix this."
 msgstr ""
 
 #: includes/admin/data/class-admin-history-data.php:231
@@ -6280,7 +6280,7 @@ msgid "Template"
 msgstr ""
 
 #: includes/admin/data/class-admin-marketplace-data.php:70
-msgid "EMCP Cloud did not answer."
+msgid "TST MCP Cloud did not answer."
 msgstr ""
 
 #: includes/admin/data/class-admin-modules-data.php:36
@@ -6355,7 +6355,7 @@ msgstr ""
 #: includes/admin/data/class-admin-sandbox-cloud-data.php:30
 #: includes/cloud/class-cloud-connect.php:534
 #: includes/static-site/class-static-site-runner.php:98
-msgid "Connect this site to EMCP Cloud first."
+msgid "Connect this site to TST MCP Cloud first."
 msgstr ""
 
 #: includes/admin/data/class-admin-sandbox-cloud-data.php:89
@@ -6562,7 +6562,7 @@ msgid "Unknown banner."
 msgstr ""
 
 #: includes/admin/rest/class-admin-rest-marketplace.php:83
-msgid "That item needs a paid EMCP Cloud plan. Upgrade your Cloud plan to install Pro items."
+msgid "That item needs a paid TST MCP Cloud plan. Upgrade your Cloud plan to install Pro items."
 msgstr ""
 
 #: includes/admin/rest/class-admin-rest-marketplace.php:90
@@ -7030,7 +7030,7 @@ msgid "Activates an installed plugin."
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:394
-msgid "Deactivates a plugin (never EMCP Tools or Elementor)."
+msgid "Deactivates a plugin (never TST MCP or Elementor)."
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:399
@@ -8520,11 +8520,11 @@ msgstr ""
 #: includes/admin/trait-admin-catalog.php:2075
 #: includes/modules/class-cloud-module.php:18
 #: assets/admin/build/screen-dashboard.js:3
-msgid "EMCP Cloud"
+msgid "TST MCP Cloud"
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2076
-msgid "Back up and sync your sandbox artifacts and settings to your EMCP Cloud account. These tools appear once this site is connected."
+msgid "Back up and sync your sandbox artifacts and settings to your TST MCP Cloud account. These tools appear once this site is connected."
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2080
@@ -8544,7 +8544,7 @@ msgid "Pull a cloud artifact into this site by UUID. It lands as a new inactive 
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2100
-msgid "Push or pull a config blob (settings, brand kit, tool toggles) to or from EMCP Cloud."
+msgid "Push or pull a config blob (settings, brand kit, tool toggles) to or from TST MCP Cloud."
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2104
@@ -8572,7 +8572,7 @@ msgid "Apply an explicitly approved revision, read its receipt, or restore its b
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2124
-msgid "Browse and install published EMCP Cloud marketplace listings. An install always lands as a new inactive draft for you to review before it runs."
+msgid "Browse and install published TST MCP Cloud marketplace listings. An install always lands as a new inactive draft for you to review before it runs."
 msgstr ""
 
 #: includes/admin/trait-admin-catalog.php:2127
@@ -8932,7 +8932,7 @@ msgstr ""
 #. translators: %s: current date and time
 #: includes/admin/trait-admin-connection.php:67
 #, php-format
-msgid "EMCP Tools (MCP), %s"
+msgid "TST MCP (MCP), %s"
 msgstr ""
 
 #: includes/admin/trait-admin-connection.php:79
@@ -9384,7 +9384,7 @@ msgid "Spectra is set to generate separate CSS files. When an AI builds or edits
 msgstr ""
 
 #: includes/admin/views/management-access.php:7
-msgid "Choose which WordPress administrators can manage EMCP Tools, its settings and Cloud connection on this site."
+msgid "Choose which WordPress administrators can manage TST MCP, its settings and Cloud connection on this site."
 msgstr ""
 
 #. translators: 1: WordPress login, 2: user ID.
@@ -9413,7 +9413,7 @@ msgid "Management access saved."
 msgstr ""
 
 #: includes/admin/views/management-access.php:28
-msgid "Who can manage EMCP Tools?"
+msgid "Who can manage TST MCP?"
 msgstr ""
 
 #: includes/admin/views/management-access.php:29
@@ -9686,7 +9686,7 @@ msgid "Open Updates"
 msgstr ""
 
 #: includes/attention/class-attention-checks.php:191
-msgid "EMCP Cloud is disconnected"
+msgid "TST MCP Cloud is disconnected"
 msgstr ""
 
 #: includes/attention/class-attention-checks.php:191
@@ -9736,7 +9736,7 @@ msgid "Reconnect your AI clients."
 msgstr ""
 
 #: includes/changes/class-change-notices.php:120
-msgid "EMCP Tools 3.18.0 moved History to its own table. Reconnect every AI client (restart it, or reload its MCP server) so its changes keep being recorded."
+msgid "TST MCP 3.18.0 moved History to its own table. Reconnect every AI client (restart it, or reload its MCP server) so its changes keep being recorded."
 msgstr ""
 
 #: includes/changes/class-change-notices.php:138
@@ -9756,7 +9756,7 @@ msgid "EMCP"
 msgstr ""
 
 #: includes/class-admin-bar.php:152
-msgid "EMCP Tools, MCP status"
+msgid "TST MCP, MCP status"
 msgstr ""
 
 #: includes/class-admin-bar.php:158
@@ -9812,7 +9812,7 @@ msgstr ""
 #. translators: %s: current PHP version
 #: includes/class-bootstrap.php:706
 #, php-format
-msgid "EMCP Tools requires PHP 8.1 or higher. Your server is running PHP %s, please upgrade PHP to avoid silent Elementor write failures."
+msgid "TST MCP requires PHP 8.1 or higher. Your server is running PHP %s, please upgrade PHP to avoid silent Elementor write failures."
 msgstr ""
 
 #. translators: %s: comma-separated list of missing dependencies
@@ -10386,7 +10386,7 @@ msgid "offset must point to a UTF-8 character boundary. Use next_offset from the
 msgstr ""
 
 #: includes/class-github-updater.php:258
-msgid "Could not rename the downloaded EMCP Tools folder during the update."
+msgid "Could not rename the downloaded TST MCP folder during the update."
 msgstr ""
 
 #: includes/class-github-updater.php:415
@@ -10728,7 +10728,7 @@ msgid "The search query parameter is required."
 msgstr ""
 
 #: includes/class-pexels-client.php:62
-msgid "No Pexels API key is configured. Add one on EMCP Tools → Connection."
+msgid "No Pexels API key is configured. Add one on TST MCP → Connection."
 msgstr ""
 
 #. translators: %s: error message
@@ -10738,7 +10738,7 @@ msgid "Pexels API request failed: %s"
 msgstr ""
 
 #: includes/class-pexels-client.php:183
-msgid "Pexels rejected the API key. Check it on EMCP Tools → Connection."
+msgid "Pexels rejected the API key. Check it on TST MCP → Connection."
 msgstr ""
 
 #: includes/class-pexels-client.php:186
@@ -10937,7 +10937,7 @@ msgid "Declares the name %s. A snippet body runs again every time its hook fires
 msgstr ""
 
 #: includes/class-pixabay-client.php:64
-msgid "No Pixabay API key is configured. Add one on EMCP Tools → Connection."
+msgid "No Pixabay API key is configured. Add one on TST MCP → Connection."
 msgstr ""
 
 #. translators: %s: error message
@@ -10947,7 +10947,7 @@ msgid "Pixabay API request failed: %s"
 msgstr ""
 
 #: includes/class-pixabay-client.php:185
-msgid "Pixabay rejected the request, check the API key on EMCP Tools → Connection."
+msgid "Pixabay rejected the request, check the API key on TST MCP → Connection."
 msgstr ""
 
 #: includes/class-pixabay-client.php:188
@@ -11009,11 +11009,11 @@ msgstr ""
 #. translators: %s: provider label
 #: includes/class-stock-image-providers.php:122
 #, php-format
-msgid "No %s API key is configured. Add one on EMCP Tools → Connection, or use a provider you have connected."
+msgid "No %s API key is configured. Add one on TST MCP → Connection, or use a provider you have connected."
 msgstr ""
 
 #: includes/class-stock-image-providers.php:134
-msgid "No stock-image provider is configured. Add a free Unsplash, Pexels, or Pixabay API key on EMCP Tools → Connection."
+msgid "No stock-image provider is configured. Add a free Unsplash, Pexels, or Pixabay API key on TST MCP → Connection."
 msgstr ""
 
 #: includes/class-structured-import.php:22
@@ -11130,7 +11130,7 @@ msgid "Elementor is not available."
 msgstr ""
 
 #: includes/class-unsplash-client.php:75
-msgid "No Unsplash Access Key is configured. Add one on EMCP Tools → Connection (get a free key at https://unsplash.com/developers)."
+msgid "No Unsplash Access Key is configured. Add one on TST MCP → Connection (get a free key at https://unsplash.com/developers)."
 msgstr ""
 
 #: includes/class-unsplash-client.php:156
@@ -11138,7 +11138,7 @@ msgid "Not an Unsplash API URL."
 msgstr ""
 
 #: includes/class-unsplash-client.php:159
-msgid "The Unsplash download API needs an access key (EMCP Tools → Connection). Use the direct image URL from search-images instead."
+msgid "The Unsplash download API needs an access key (TST MCP → Connection). Use the direct image URL from search-images instead."
 msgstr ""
 
 #: includes/class-unsplash-client.php:175
@@ -11152,7 +11152,7 @@ msgid "Unsplash API request failed: %s"
 msgstr ""
 
 #: includes/class-unsplash-client.php:287
-msgid "Unsplash rejected the Access Key. Check it on EMCP Tools → Connection."
+msgid "Unsplash rejected the Access Key. Check it on TST MCP → Connection."
 msgstr ""
 
 #: includes/class-unsplash-client.php:290
@@ -11281,15 +11281,15 @@ msgstr ""
 
 #: includes/cloud/class-cloud-client.php:47
 #: includes/cloud/class-cloud-sync.php:21
-msgid "This site is not connected to EMCP Cloud."
+msgid "This site is not connected to TST MCP Cloud."
 msgstr ""
 
 #: includes/cloud/class-cloud-connect.php:78
-msgid "Could not register this site with EMCP Cloud."
+msgid "Could not register this site with TST MCP Cloud."
 msgstr ""
 
 #: includes/cloud/class-cloud-connect.php:152
-msgid "EMCP Cloud rejected the connection."
+msgid "TST MCP Cloud rejected the connection."
 msgstr ""
 
 #: includes/cloud/class-cloud-connect.php:537
@@ -11297,7 +11297,7 @@ msgid "The gateway credential helper is not loaded."
 msgstr ""
 
 #: includes/cloud/class-cloud-connect.php:540
-msgid "EMCP Cloud did not accept the new gateway credential."
+msgid "TST MCP Cloud did not accept the new gateway credential."
 msgstr ""
 
 #: includes/cloud/class-cloud-connect.php:629
@@ -11325,11 +11325,11 @@ msgid "Artifact has no cloud id yet."
 msgstr ""
 
 #: includes/cloud/class-settings-sync.php:178
-msgid "Connect to EMCP Cloud first."
+msgid "Connect to TST MCP Cloud first."
 msgstr ""
 
 #: includes/cloud/class-settings-sync.php:181
-msgid "Settings sync requires a paid EMCP Cloud plan."
+msgid "Settings sync requires a paid TST MCP Cloud plan."
 msgstr ""
 
 #: includes/modules/class-agent-skills-module.php:36
@@ -11346,7 +11346,7 @@ msgstr ""
 
 #: includes/modules/class-cloud-module.php:22
 #: assets/admin/build/screen-connection.js:10
-msgid "Connect this site to your EMCP Cloud account to back up and sync your work."
+msgid "Connect this site to your TST MCP Cloud account to back up and sync your work."
 msgstr ""
 
 #: includes/modules/class-cloud-module.php:52
@@ -11503,7 +11503,7 @@ msgid "Store an untouched copy of every file so optimization stays reversible."
 msgstr ""
 
 #: includes/modules/static-site/class-static-site-module.php:31
-msgid "Turn this site into plain HTML files: download them as a ZIP, keep them in a folder, or serve them to visitors. Each generation is checked against your EMCP Cloud account."
+msgid "Turn this site into plain HTML files: download them as a ZIP, keep them in a folder, or serve them to visitors. Each generation is checked against your TST MCP Cloud account."
 msgstr ""
 
 #: includes/modules/static-site/class-static-site-module.php:56
@@ -11511,7 +11511,7 @@ msgid "Not available on WordPress multisite."
 msgstr ""
 
 #: includes/modules/static-site/class-static-site-module.php:59
-msgid "Switch on the EMCP Cloud module first."
+msgid "Switch on the TST MCP Cloud module first."
 msgstr ""
 
 #: includes/modules/static-site/class-static-site-module.php:62
@@ -11619,7 +11619,7 @@ msgid "Signed in as %1$s (%2$s)"
 msgstr ""
 
 #: includes/oauth/class-oauth-authorize.php:361
-msgid "Only approve connections you started yourself. You can revoke access anytime from EMCP Tools → Connection."
+msgid "Only approve connections you started yourself. You can revoke access anytime from TST MCP → Connection."
 msgstr ""
 
 #: includes/oauth/class-oauth-authorize.php:365
@@ -11862,7 +11862,7 @@ msgid "Another generation for this site is still open in Cloud."
 msgstr ""
 
 #: includes/static-site/class-static-site-runner.php:102
-msgid "Update EMCP Tools to generate static sites."
+msgid "Update TST MCP to generate static sites."
 msgstr ""
 
 #: includes/static-site/class-static-site-runner.php:103
@@ -11870,11 +11870,11 @@ msgid "Static-site generation is not available on your Cloud account yet."
 msgstr ""
 
 #: includes/static-site/class-static-site-runner.php:104
-msgid "EMCP Cloud did not accept this site's connection. Reconnect it on the Connection screen."
+msgid "TST MCP Cloud did not accept this site's connection. Reconnect it on the Connection screen."
 msgstr ""
 
 #: includes/static-site/class-static-site-runner.php:106
-msgid "EMCP Cloud refused this generation."
+msgid "TST MCP Cloud refused this generation."
 msgstr ""
 
 #: includes/static-site/class-static-site-runner.php:880
@@ -13956,7 +13956,7 @@ msgid "Widget element is missing widgetType."
 msgstr ""
 
 #: includes/wpcli/class-wpcli-jobs.php:58
-msgid "Background jobs require a configured wp base command and PHP proc_open. Set it on EMCP Tools → Connection or via EMCP_TOOLS_WPCLI_COMMAND."
+msgid "Background jobs require a configured wp base command and PHP proc_open. Set it on TST MCP → Connection or via EMCP_TOOLS_WPCLI_COMMAND."
 msgstr ""
 
 #: includes/wpcli/class-wpcli-jobs.php:91
@@ -13968,7 +13968,7 @@ msgid "Job not found."
 msgstr ""
 
 #: includes/wpcli/class-wpcli-runner.php:81
-msgid "WP-CLI can only run in-process over the WP-CLI stdio transport. To enable it over HTTP, set a wp base command (EMCP Tools → Connection, or the EMCP_TOOLS_WPCLI_COMMAND constant) and ensure PHP proc_open is available."
+msgid "WP-CLI can only run in-process over the WP-CLI stdio transport. To enable it over HTTP, set a wp base command (TST MCP → Connection, or the EMCP_TOOLS_WPCLI_COMMAND constant) and ensure PHP proc_open is available."
 msgstr ""
 
 #: includes/wpcli/class-wpcli-runner.php:108
@@ -14257,7 +14257,7 @@ msgid "LATEST"
 msgstr ""
 
 #: assets/admin/build/screen-changelog.js:1
-msgid "What changed in each release of EMCP Tools."
+msgid "What changed in each release of TST MCP."
 msgstr ""
 
 #: assets/admin/build/screen-changelog.js:1
@@ -14872,7 +14872,7 @@ msgid "Connected %s"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:9
-msgid "EMCP Cloud account"
+msgid "TST MCP Cloud account"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:9
@@ -14880,16 +14880,16 @@ msgid "Reconnect to show the account email"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:9
-msgid "Turn on the EMCP Cloud module to connect this site."
+msgid "Turn on the TST MCP Cloud module to connect this site."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:9
-msgid "Let EMCP Cloud manage this site through the gateway"
+msgid "Let TST MCP Cloud manage this site through the gateway"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:9
 #: assets/admin/build/screen-marketplace.js:3
-msgid "Connect to EMCP Cloud"
+msgid "Connect to TST MCP Cloud"
 msgstr ""
 
 #. translators: 1: WordPress login, 2: user ID.
@@ -14919,7 +14919,7 @@ msgid "Reconnect needed"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Disconnect EMCP Cloud?"
+msgid "Disconnect TST MCP Cloud?"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -14935,7 +14935,7 @@ msgid "Gateway access"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Let AI clients reach this site through the EMCP Cloud gateway, with no site password to paste."
+msgid "Let AI clients reach this site through the TST MCP Cloud gateway, with no site password to paste."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -14947,7 +14947,7 @@ msgid "Turn off gateway access?"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "AI clients connected through the EMCP Cloud gateway lose access to this site until you turn it back on."
+msgid "AI clients connected through the TST MCP Cloud gateway lose access to this site until you turn it back on."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -14979,7 +14979,7 @@ msgid "Settings sync"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Copy your EMCP settings between connected sites: tool toggles, active modules, compact tool mode and behaviour preferences. Secrets and API keys are never synced."
+msgid "Copy your TST MCP settings between connected sites: tool toggles, active modules, compact tool mode and behaviour preferences. Secrets and API keys are never synced."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -14995,7 +14995,7 @@ msgid "Pull settings from cloud"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Sync your EMCP settings across all your sites. This is a paid EMCP Cloud feature."
+msgid "Sync your TST MCP settings across all your sites. This is a paid TST MCP Cloud feature."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -15061,15 +15061,15 @@ msgid "Keys are stored encrypted"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "This site is connected to EMCP Cloud."
+msgid "This site is connected to TST MCP Cloud."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "This site is disconnected from EMCP Cloud."
+msgid "This site is disconnected from TST MCP Cloud."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Connecting to EMCP Cloud failed. Please try again."
+msgid "Connecting to TST MCP Cloud failed. Please try again."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -15093,7 +15093,7 @@ msgid "Settings pulled from the cloud and applied."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
-msgid "Settings sync failed. Please try again or reconnect this site to EMCP Cloud."
+msgid "Settings sync failed. Please try again or reconnect this site to TST MCP Cloud."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:10
@@ -15361,11 +15361,11 @@ msgid "Back up your blocks, widgets and snippets, sync them across sites, and pu
 msgstr ""
 
 #: assets/admin/build/screen-dashboard.js:3
-msgid "Open EMCP Cloud"
+msgid "Open TST MCP Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-dashboard.js:3
-msgid "Explore EMCP Cloud"
+msgid "Explore TST MCP Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-dashboard.js:3
@@ -15854,7 +15854,7 @@ msgid "Verified author"
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:3
-msgid "Community and Pro blocks, widgets, snippets and templates from EMCP Cloud. Installs land as drafts for you to review."
+msgid "Community and Pro blocks, widgets, snippets and templates from TST MCP Cloud. Installs land as drafts for you to review."
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:3
@@ -15867,7 +15867,7 @@ msgid "Publish to Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:3
-msgid "Connect this site to EMCP Cloud"
+msgid "Connect this site to TST MCP Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:3
@@ -15951,7 +15951,7 @@ msgid "List view"
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:5
-msgid "EMCP Cloud could not be reached"
+msgid "TST MCP Cloud could not be reached"
 msgstr ""
 
 #: assets/admin/build/screen-marketplace.js:5
@@ -16539,7 +16539,7 @@ msgid "Imported"
 msgstr ""
 
 #: assets/admin/build/screen-snippets.js:1
-msgid "Connect this site to EMCP Cloud to see items from your other sites."
+msgid "Connect this site to TST MCP Cloud to see items from your other sites."
 msgstr ""
 
 #: assets/admin/build/screen-snippets.js:1
@@ -16548,7 +16548,7 @@ msgid "Connect Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-snippets.js:1
-msgid "Items saved to EMCP Cloud from any of your connected sites. Imports land here as new inactive drafts."
+msgid "Items saved to TST MCP Cloud from any of your connected sites. Imports land here as new inactive drafts."
 msgstr ""
 
 #: assets/admin/build/screen-snippets.js:1
@@ -16830,7 +16830,7 @@ msgid "Package"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:1
-msgid "Reserving a generation with EMCP Cloud…"
+msgid "Reserving a generation with TST MCP Cloud…"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:1
@@ -17002,7 +17002,7 @@ msgid "Used this month"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
-msgid "EMCP Cloud did not answer. Try again in a moment."
+msgid "TST MCP Cloud did not answer. Try again in a moment."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
@@ -17018,7 +17018,7 @@ msgid "Connect"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
-msgid "Connect this site to EMCP Cloud to generate static sites. A free Cloud account includes 3 generations."
+msgid "Connect this site to TST MCP Cloud to generate static sites. A free Cloud account includes 3 generations."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
@@ -17138,15 +17138,15 @@ msgid "Check again"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "Could not confirm the reservation with EMCP Cloud yet."
+msgid "Could not confirm the reservation with TST MCP Cloud yet."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "Waiting for EMCP Cloud to confirm the cancellation."
+msgid "Waiting for TST MCP Cloud to confirm the cancellation."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "The static site is ready. Reporting it to EMCP Cloud."
+msgid "The static site is ready. Reporting it to TST MCP Cloud."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
@@ -17201,7 +17201,7 @@ msgid "the site kept changing while it was being generated"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "EMCP Cloud could not confirm the cancellation, so it was closed on this site"
+msgid "TST MCP Cloud could not confirm the cancellation, so it was closed on this site"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
@@ -17209,15 +17209,15 @@ msgid "there were no static-site generations left"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "another generation for this site was still open in EMCP Cloud"
+msgid "another generation for this site was still open in TST MCP Cloud"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "this site is no longer connected to that EMCP Cloud account"
+msgid "this site is no longer connected to that TST MCP Cloud account"
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:10
-msgid "EMCP Cloud needs a newer version of EMCP Tools"
+msgid "TST MCP Cloud needs a newer version of TST MCP"
 msgstr ""
 
 #. translators: %s: error code.
@@ -17497,7 +17497,7 @@ msgid "Prompt"
 msgstr ""
 
 #: assets/admin/build/shell.js:1
-msgid "Search EMCP Tools"
+msgid "Search TST MCP"
 msgstr ""
 
 #: assets/admin/build/shell.js:1
@@ -17609,7 +17609,7 @@ msgstr ""
 #. translators: %d: number of repaired blocks
 #: assets/js/block-repair.js:95
 #, js-format
-msgid "EMCP repaired %d AI-inserted block with the editor’s own recovery. Click Update to keep the repaired version."
-msgid_plural "EMCP repaired %d AI-inserted blocks with the editor’s own recovery. Click Update to keep the repaired version."
+msgid "TST MCP repaired %d AI-inserted block with the editor’s own recovery. Click Update to keep the repaired version."
+msgid_plural "TST MCP repaired %d AI-inserted blocks with the editor’s own recovery. Click Update to keep the repaired version."
 msgstr[0] ""
 msgstr[1] ""

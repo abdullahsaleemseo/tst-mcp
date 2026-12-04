@@ -128,12 +128,12 @@ final class EMCP_Tools_Adapter_Installer {
 			'old'      => __( 'Update MCP Adapter', 'emcp-tools' ),
 		)[ $state ] ?? '';
 		if ( ! $loaded ) {
-			$message = __( 'Rank Orbit MCP needs the free MCP Adapter plugin from WordPress.org for its MCP server. Until it is active, AI clients cannot connect to this site.', 'emcp-tools' );
+			$message = __( 'TST MCP needs the free MCP Adapter plugin from WordPress.org for its MCP server. Until it is active, AI clients cannot connect to this site.', 'emcp-tools' );
 			return array( 'type' => 'error', 'message' => $message, 'button' => $button, 'dismissible' => false );
 		}
 		if ( 'old' === $state ) {
 			/* translators: 1: installed version, 2: minimum version. */
-			$message = sprintf( __( 'The MCP Adapter plugin is version %1$s; Rank Orbit MCP uses it from version %2$s. Until it is updated, Rank Orbit MCP keeps using its own copy, and your AI connections keep working.', 'emcp-tools' ), (string) $status['version'], EMCP_Tools_Adapter_Bootstrap::MIN_VERSION );
+			$message = sprintf( __( 'The MCP Adapter plugin is version %1$s; TST MCP uses it from version %2$s. Until it is updated, TST MCP keeps using its own copy, and your AI connections keep working.', 'emcp-tools' ), (string) $status['version'], EMCP_Tools_Adapter_Bootstrap::MIN_VERSION );
 			return array( 'type' => 'warning', 'message' => $message, 'button' => $button, 'dismissible' => true );
 		}
 		if ( '' === (string) ( $status['plugin'] ?? '' ) ) {

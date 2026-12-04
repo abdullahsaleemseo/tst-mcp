@@ -225,7 +225,7 @@ abstract class EMCP_Tools_SEO_Integration {
 		if ( ! empty( $op['confirm'] ) && ( ! isset( $args['confirm'] ) || true !== $args['confirm'] ) ) {
 			return new WP_Error(
 				'confirmation_required',
-				// Rank Orbit MCP: these operations are undoable from History; what
+				// TST MCP: these operations are undoable from History; what
 				// they share is a wide effect (site-wide settings, the business
 				// profile on every page), not irreversibility.
 				__( 'This operation needs explicit confirmation because of its wide effect (for example it changes the whole site). Pass confirm:true in arguments to proceed. It can be undone from History.', 'emcp-tools' ),
@@ -234,7 +234,7 @@ abstract class EMCP_Tools_SEO_Integration {
 		}
 		// Operations that check confirm themselves (only for some of their inputs, such as
 		// Rank Math's permanent delete) still receive it.
-		// Rank Orbit MCP: also pass whether the caller confirmed as _confirmed, so
+		// TST MCP: also pass whether the caller confirmed as _confirmed, so
 		// operations that need confirmation only in some cases (noindexing a live
 		// page) can ask.
 		$confirmed = isset( $args['confirm'] ) && true === $args['confirm'];
@@ -275,7 +275,7 @@ abstract class EMCP_Tools_SEO_Integration {
 					'action'   => 'update',
 					'target'   => $this->id() . ':' . $object . ':' . $obj_id,
 					'summary'  => sprintf(
-						// Rank Orbit MCP: "data" instead of "SEO", which doubled up with labels like "Yoast SEO".
+						// TST MCP: "data" instead of "SEO", which doubled up with labels like "Yoast SEO".
 						/* translators: 1: plugin label, 2: object type, 3: id */
 						__( 'Updated %1$s data for %2$s #%3$d', 'emcp-tools' ),
 						$this->label(),

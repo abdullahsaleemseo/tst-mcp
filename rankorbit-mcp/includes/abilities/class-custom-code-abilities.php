@@ -3,7 +3,7 @@
  * Custom code MCP abilities for Elementor.
  *
  * Registers tools for adding custom CSS, JavaScript, and site-wide
- * code snippets via the Rank Orbit MCP server.
+ * code snippets via the TST MCP server.
  *
  * @package EMCP_Tools
  * @since   1.3.0

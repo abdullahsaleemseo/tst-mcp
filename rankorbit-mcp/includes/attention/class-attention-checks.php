@@ -188,7 +188,7 @@ final class EMCP_Tools_Attention_Cloud extends EMCP_Tools_Attention_Base {
 		return 'off';
 	}
 	public function item(): array {
-		return $this->make( 'warning', 'cloud', __( 'EMCP Cloud is disconnected', 'emcp-tools' ), __( 'Your Marketplace items can\'t get updates until you reconnect.', 'emcp-tools' ), __( 'Reconnect', 'emcp-tools' ), self::url( '-connection&section=cloud' ) );
+		return $this->make( 'warning', 'cloud', __( 'TST MCP Cloud is disconnected', 'emcp-tools' ), __( 'Your Marketplace items can\'t get updates until you reconnect.', 'emcp-tools' ), __( 'Reconnect', 'emcp-tools' ), self::url( '-connection&section=cloud' ) );
 	}
 }
 

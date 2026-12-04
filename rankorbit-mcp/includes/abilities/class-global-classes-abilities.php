@@ -166,7 +166,7 @@ class EMCP_Tools_Global_Classes_Abilities {
 				}
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-					error_log( '[Rank Orbit MCP] list-global-classes: could not fully resolve class "' . $id . '": ' . $e->getMessage() );
+					error_log( '[TST MCP] list-global-classes: could not fully resolve class "' . $id . '": ' . $e->getMessage() );
 				}
 				// Still surface the class id so enumeration/discovery is complete.
 				$classes[] = array(

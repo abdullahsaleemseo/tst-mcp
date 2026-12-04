@@ -115,7 +115,7 @@ final class EMCP_Tools_FS_Backup_Store {
 			require_once EMCP_TOOLS_DIR . 'includes/class-file-quarantine.php'; // Its deny rules.
 		}
 		$files = array(
-			self::MARKER  => "Rank Orbit MCP filesystem backups.\n", // Rank Orbit MCP: rebranded.
+			self::MARKER  => "TST MCP filesystem backups.\n", // TST MCP: rebranded.
 			'.htaccess'   => EMCP_Tools_File_Quarantine::htaccess_rules(),
 			'web.config'  => EMCP_Tools_File_Quarantine::web_config_rules(),
 			'index.php'   => "<?php\n// Silence is golden.\n",

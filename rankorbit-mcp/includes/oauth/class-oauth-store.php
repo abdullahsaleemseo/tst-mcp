@@ -436,7 +436,7 @@ class EMCP_Tools_OAuth_Store {
 			// OAuth error instead of a 200 with an unusable token. Log the DB error so
 			// the real cause is visible.
 			if ( function_exists( 'error_log' ) ) {
-				error_log( '[Rank Orbit MCP] OAuth token was not persisted: ' . $wpdb->last_error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+				error_log( '[TST MCP] OAuth token was not persisted: ' . $wpdb->last_error ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 			}
 			return array( 'token' => '', 'id' => 0 );
 		}

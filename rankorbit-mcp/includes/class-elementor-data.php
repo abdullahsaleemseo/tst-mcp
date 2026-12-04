@@ -341,7 +341,7 @@ class EMCP_Tools_Data {
 		// the editor's Layout panel shows 0 for a value that renders fine (#146).
 		$data = EMCP_Tools_Element_Factory::normalize_dimension_tree( $data );
 
-		// Rank Orbit MCP: every repeater row needs an _id and every form field a
+		// TST MCP: every repeater row needs an _id and every form field a
 		// custom_id, or Elementor renders form inputs as name="form_fields[]".
 		if ( class_exists( 'RankOrbit_MCP_Repeater_Ids' ) ) {
 			$data = RankOrbit_MCP_Repeater_Ids::fix_tree( $data );
@@ -511,7 +511,7 @@ class EMCP_Tools_Data {
 	}
 
 	/**
-	 * Rank Orbit MCP: clear page caches after a write. Kit (global styles) and
+	 * TST MCP: clear page caches after a write. Kit (global styles) and
 	 * library templates (headers, footers, popups) show on many pages, so they
 	 * clear everything; other posts clear only themselves.
 	 *
@@ -565,7 +565,7 @@ class EMCP_Tools_Data {
 			$existing = array();
 		}
 		$merged = array_merge( $existing, $settings );
-		// Rank Orbit MCP: Elementor's save also writes _wp_page_template; keep its
+		// TST MCP: Elementor's save also writes _wp_page_template; keep its
 		// before-image so an undo removes it again.
 		$template_before = get_post_meta( $post_id, '_wp_page_template', false );
 

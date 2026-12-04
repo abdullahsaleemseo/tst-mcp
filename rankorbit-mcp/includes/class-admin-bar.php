@@ -147,9 +147,9 @@ class EMCP_Tools_Admin_Bar {
 
 		$wp_admin_bar->add_node( array(
 			'id'    => 'emcp-tools-mcp',
-			'title' => $dot . esc_html__( 'Rank Orbit MCP', 'emcp-tools' ),
+			'title' => $dot . esc_html__( 'TST MCP', 'emcp-tools' ),
 			'href'  => esc_url( $settings ),
-			'meta'  => array( 'title' => esc_attr__( 'Rank Orbit MCP, MCP status', 'emcp-tools' ) ),
+			'meta'  => array( 'title' => esc_attr__( 'TST MCP, MCP status', 'emcp-tools' ) ),
 		) );
 
 		$wp_admin_bar->add_node( array(
@@ -178,7 +178,7 @@ class EMCP_Tools_Admin_Bar {
 			$wp_admin_bar->add_node( array(
 				'parent' => 'emcp-tools-mcp',
 				'id'     => 'emcp-tools-mcp-toggle',
-				'title'  => $s['enabled'] ? esc_html__( 'Turn the Rank Orbit MCP server off', 'emcp-tools' ) : esc_html__( 'Turn the Rank Orbit MCP server on', 'emcp-tools' ),
+				'title'  => $s['enabled'] ? esc_html__( 'Turn the TST MCP server off', 'emcp-tools' ) : esc_html__( 'Turn the TST MCP server on', 'emcp-tools' ),
 				'href'   => esc_url( $toggle_url ),
 			) );
 		}

@@ -75,7 +75,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
-			// Rank Orbit MCP: Schema module tools.
+			// TST MCP: Schema module tools.
 			'rankorbit_schema' => array(
 				'platform' => 'modules',
 				'label'    => __( 'Schema', 'emcp-tools' ),
@@ -439,7 +439,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 				'tools' => array(
 					'emcp-tools/list-changes'    => array( 'label' => __( 'List Changes', 'emcp-tools' ),    'description' => __( 'List recent AI-made changes (Elementor/filesystem/database), newest first.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
 					'emcp-tools/get-change'      => array( 'label' => __( 'Get Change', 'emcp-tools' ),      'description' => __( 'Full detail of one change-ledger entry, including its rollback reference.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
-					'emcp-tools/rollback-change' => array( 'label' => __( 'Roll Back Change', 'emcp-tools' ), 'description' => __( 'Undo one recorded change by id (page/file/database). Only reverts changes Rank Orbit MCP recorded.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/rollback-change' => array( 'label' => __( 'Roll Back Change', 'emcp-tools' ), 'description' => __( 'Undo one recorded change by id (page/file/database). Only reverts changes TST MCP recorded.', 'emcp-tools' ), 'badges' => array() ),
 				),
 			),
 			'search'           => array(
@@ -485,7 +485,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 					'emcp-tools/deactivate-plugin' => array(
 						'label'       => __( 'Deactivate Plugin', 'emcp-tools' ),
-						'description' => __( 'Deactivates a plugin (never Rank Orbit MCP or Elementor).', 'emcp-tools' ),
+						'description' => __( 'Deactivates a plugin (never TST MCP or Elementor).', 'emcp-tools' ),
 						'badges'      => array(),
 					),
 					'emcp-tools/update-plugin'     => array(
@@ -714,7 +714,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 				'platform' => 'plugins',
 				'group' => 'seo',
 				'label' => __( 'Redirection', 'emcp-tools' ),
-				'note' => __( 'Manage the Redirection plugin separately from Rank Orbit MCP Redirect Manager. Exact URL redirects and WordPress-module groups only. Writes default off; redirect deletion and group creation are irreversible.', 'emcp-tools' ),
+				'note' => __( 'Manage the Redirection plugin separately from TST MCP Redirect Manager. Exact URL redirects and WordPress-module groups only. Writes default off; redirect deletion and group creation are irreversible.', 'emcp-tools' ),
 				'tools' => array(
 					'emcp-tools/redirection-read' => array(
 						'label' => __( 'Redirection Read', 'emcp-tools' ),
@@ -1448,7 +1448,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
-			// Rank Orbit MCP: free in this fork (own adapter, not the upstream Pro one).
+			// TST MCP: free in this fork (own adapter, not the upstream Pro one).
 			'wp_yoast'         => array(
 				'platform' => 'plugins',
 				'group'    => 'seo',
@@ -1473,7 +1473,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
-			// Rank Orbit MCP: free in this fork (own adapter, not the upstream Pro one).
+			// TST MCP: free in this fork (own adapter, not the upstream Pro one).
 			'wp_rankmath'      => array(
 				'platform' => 'plugins',
 				'group'    => 'seo',
@@ -1739,7 +1739,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 				'platform' => 'bebuilder',
 				'pro'      => true,
 				'label'    => __( 'BeTheme + BeBuilder', 'emcp-tools' ),
-				'note'     => __( 'BeTheme (Muffin Group) and its BeBuilder page builder, as one pack. Read and write a curated set of the theme\'s 830 settings, and build page content as BeBuilder sections. Enabled only when BeTheme is the active theme. BeTheme\'s own template system is not covered here: use Rank Orbit Themer, or BeTheme\'s Templates screen directly.', 'emcp-tools' ),
+				'note'     => __( 'BeTheme (Muffin Group) and its BeBuilder page builder, as one pack. Read and write a curated set of the theme\'s 830 settings, and build page content as BeBuilder sections. Enabled only when BeTheme is the active theme. BeTheme\'s own template system is not covered here: use TST MCP Themer, or BeTheme\'s Templates screen directly.', 'emcp-tools' ),
 				'tools'    => array(
 					'emcp-tools/betheme-read'  => array(
 						'label'            => __( 'BeTheme Read', 'emcp-tools' ),
@@ -1956,7 +1956,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 					'emcp-tools/create-elementor-theme-template' => array(
 						'label'       => __( 'Create Elementor Theme Template', 'emcp-tools' ),
-						'description' => __( 'Creates a native Elementor Pro theme builder template (header, footer, single, archive, etc). For the builder-agnostic Rank Orbit Themer, use create-theme-template.', 'emcp-tools' ),
+						'description' => __( 'Creates a native Elementor Pro theme builder template (header, footer, single, archive, etc). For the builder-agnostic TST MCP Themer, use create-theme-template.', 'emcp-tools' ),
 						'badges'      => array( 'elementor-pro' ),
 					),
 					'emcp-tools/set-elementor-template-conditions' => array(
@@ -2378,8 +2378,8 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 			&& class_exists( 'EMCP_Tools_Cloud' ) && EMCP_Tools_Cloud::is_connected() ) {
 			$tools['cloud'] = array(
 				'platform' => 'modules',
-				'label'    => __( 'EMCP Cloud', 'emcp-tools' ),
-				'note'     => __( 'Back up and sync your sandbox artifacts and settings to your EMCP Cloud account. These tools appear once this site is connected.', 'emcp-tools' ),
+				'label'    => __( 'TST MCP Cloud', 'emcp-tools' ),
+				'note'     => __( 'Back up and sync your sandbox artifacts and settings to your TST MCP Cloud account. These tools appear once this site is connected.', 'emcp-tools' ),
 				'tools'    => array(
 					'emcp-tools/cloud-status'      => array(
 						'label'       => __( 'Cloud Status', 'emcp-tools' ),
@@ -2403,7 +2403,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 					'emcp-tools/cloud-config-sync' => array(
 						'label'       => __( 'Cloud Config Sync', 'emcp-tools' ),
-						'description' => __( 'Push or pull a config blob (settings, brand kit, tool toggles) to or from EMCP Cloud.', 'emcp-tools' ),
+						'description' => __( 'Push or pull a config blob (settings, brand kit, tool toggles) to or from TST MCP Cloud.', 'emcp-tools' ),
 						'badges'      => array(),
 					),
 					'emcp-tools/cloud-config-inspect' => array(
@@ -2427,7 +2427,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 			$tools['marketplace'] = array(
 				'platform' => 'modules',
 				'label'    => __( 'Marketplace', 'emcp-tools' ),
-				'note'     => __( 'Browse and install published EMCP Cloud marketplace listings. An install always lands as a new inactive draft for you to review before it runs.', 'emcp-tools' ),
+				'note'     => __( 'Browse and install published TST MCP Cloud marketplace listings. An install always lands as a new inactive draft for you to review before it runs.', 'emcp-tools' ),
 				'tools'    => array(
 					'emcp-tools/cloud-marketplace-list'    => array(
 						'label'       => __( 'Marketplace List', 'emcp-tools' ),
@@ -2460,7 +2460,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 			);
 		}
 
-		// Rank Orbit Themer — free, module-gated. The template CPT lives under its own
+		// TST MCP Themer — free, module-gated. The template CPT lives under its own
 		// top-level menu, but the tools belong on this grid like every other
 		// domain, so an admin can see and toggle them individually. All nine are
 		// on by default; the module toggle on the Modules tab remains the single
@@ -2468,7 +2468,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 		if ( class_exists( 'EMCP_Tools_Themer_Module' ) && EMCP_Tools_Themer_Module::is_enabled() ) {
 			$tools['themer'] = array(
 				'platform' => 'modules',
-				'label'    => __( 'Rank Orbit Themer (theme builder)', 'emcp-tools' ),
+				'label'    => __( 'TST MCP Themer (theme builder)', 'emcp-tools' ),
 				'note'     => __( 'Build headers, footers, and single/archive/search/404 layouts with any page builder, then decide where each one applies. Template CONTENT is built with the Gutenberg or Elementor tools against the returned template_id; these tools create and route the templates.', 'emcp-tools' ),
 				'tools'    => array(
 					'emcp-tools/create-theme-template'   => array(

@@ -92,7 +92,7 @@ class EMCP_Tools_Cloud_Connect {
 		$proof = (string) ( $res['json']['emcp_site_registration_proof'] ?? '' );
 		$code = (int) $res['code'];
 		if ( ( 200 !== $code && 201 !== $code ) || '' === $id ) {
-			return new \WP_Error( 'dcr_failed', __( 'Could not register this site with EMCP Cloud.', 'emcp-tools' ) );
+			return new \WP_Error( 'dcr_failed', __( 'Could not register this site with TST MCP Cloud.', 'emcp-tools' ) );
 		}
 		return array(
 			'client_id'         => $id,
@@ -166,7 +166,7 @@ class EMCP_Tools_Cloud_Connect {
 		}
 		$j = $res['json'];
 		if ( 200 !== (int) $res['code'] || empty( $j['access_token'] ) ) {
-			return new \WP_Error( 'token_failed', __( 'EMCP Cloud rejected the connection.', 'emcp-tools' ) );
+			return new \WP_Error( 'token_failed', __( 'TST MCP Cloud rejected the connection.', 'emcp-tools' ) );
 		}
 		$bundle = array(
 			'access_token'      => (string) $j['access_token'],
@@ -626,13 +626,13 @@ class EMCP_Tools_Cloud_Connect {
 	 */
 	public static function reissue_gateway( int $user_id ) {
 		if ( ! EMCP_Tools_Cloud::is_connected() ) {
-			return new \WP_Error( 'not_connected', __( 'Connect this site to EMCP Cloud first.', 'emcp-tools' ) );
+			return new \WP_Error( 'not_connected', __( 'Connect this site to TST MCP Cloud first.', 'emcp-tools' ) );
 		}
 		if ( ! class_exists( 'EMCP_Tools_Gateway_Credential' ) ) {
 			return new \WP_Error( 'gateway_unavailable', __( 'The gateway credential helper is not loaded.', 'emcp-tools' ) );
 		}
 		if ( ! EMCP_Tools_Gateway_Credential::provision( $user_id ) ) {
-			return new \WP_Error( 'provision_failed', __( 'EMCP Cloud did not accept the new gateway credential.', 'emcp-tools' ) );
+			return new \WP_Error( 'provision_failed', __( 'TST MCP Cloud did not accept the new gateway credential.', 'emcp-tools' ) );
 		}
 		return true;
 	}

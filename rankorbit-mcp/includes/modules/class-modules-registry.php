@@ -1,6 +1,6 @@
 <?php
 /**
- * Registry + lifecycle for Rank Orbit MCP modules.
+ * Registry + lifecycle for TST MCP modules.
  *
  * Holds every registered module, seeds the default active-set once (marker
  * option), and boots active+available modules on `init`.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Registers all Rank Orbit MCP abilities with the WordPress Abilities API.
+ * Registers all TST MCP abilities with the WordPress Abilities API.
  *
  * @package EMCP_Tools
  * @since   1.0.0
@@ -104,14 +104,14 @@ class EMCP_Tools_Ability_Registrar {
 			// Keep whatever registered before the failure and carry on; the tools
 			// from the failed group are simply absent.
 			if ( function_exists( 'error_log' ) ) {
-				error_log( 'Rank Orbit MCP: ability registration stopped early: ' . $e->getMessage() );
+				error_log( 'TST MCP: ability registration stopped early: ' . $e->getMessage() );
 			}
 		} finally {
 			EMCP_Tools_Page_Builders::$registering = '';
 		}
 
 		if ( $profile && function_exists( 'error_log' ) ) {
-			error_log( sprintf( 'Rank Orbit MCP: ability registration took %.1f ms (%d tools).', ( microtime( true ) - $started ) * 1000, count( $this->ability_names ) ) );
+			error_log( sprintf( 'TST MCP: ability registration took %.1f ms (%d tools).', ( microtime( true ) - $started ) * 1000, count( $this->ability_names ) ) );
 		}
 
 		/**
@@ -208,7 +208,7 @@ class EMCP_Tools_Ability_Registrar {
 		$dispatcher = new EMCP_Tools_Dispatcher_Abilities();
 		$dispatcher->register();
 
-		// Rank Orbit Themer MCP tools — only when the (free) Themer module is active.
+		// TST MCP Themer MCP tools — only when the (free) Themer module is active.
 		// The module boots on init:5, after this runs, so gate on the option directly.
 		if ( class_exists( 'EMCP_Tools_Themer_Abilities' )
 			&& class_exists( 'EMCP_Tools_Themer_Module' )
@@ -228,7 +228,7 @@ class EMCP_Tools_Ability_Registrar {
 			$this->ability_names = array_merge( $this->ability_names, $themer_dynamic->get_ability_names() );
 		}
 
-		// Rank Orbit Themer PHP-Template MCP tools — only when the feature toggle is on
+		// TST MCP Themer PHP-Template MCP tools — only when the feature toggle is on
 		// (its own option, independent of the base Themer tools above).
 		if ( class_exists( 'EMCP_Tools_Themer_PHP_Abilities' )
 			&& class_exists( 'EMCP_Tools_Themer_PHP' )
@@ -449,14 +449,14 @@ class EMCP_Tools_Ability_Registrar {
 		if ( class_exists( 'EMCP_Tools_Visibility_Integration' ) ) {
 			$seo_integrations[] = new EMCP_Tools_Visibility_Integration();
 		}
-		// Rank Orbit MCP: Yoast SEO and Rank Math adapters are free in this fork.
+		// TST MCP: Yoast SEO and Rank Math adapters are free in this fork.
 		if ( class_exists( 'RankOrbit_MCP_Yoast_Integration' ) ) {
 			$seo_integrations[] = new RankOrbit_MCP_Yoast_Integration();
 		}
 		if ( class_exists( 'RankOrbit_MCP_RankMath_Integration' ) ) {
 			$seo_integrations[] = new RankOrbit_MCP_RankMath_Integration();
 		}
-		// Rank Orbit MCP: schema tools (registered while the Schema module is on).
+		// TST MCP: schema tools (registered while the Schema module is on).
 		if ( class_exists( 'RankOrbit_MCP_Schema_Abilities' ) ) {
 			$seo_integrations[] = new RankOrbit_MCP_Schema_Abilities();
 		}

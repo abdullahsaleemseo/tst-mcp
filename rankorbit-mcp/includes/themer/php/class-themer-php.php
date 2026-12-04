@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer PHP Templates — coordinator + feature flag.
+ * TST MCP Themer PHP Templates — coordinator + feature flag.
  *
  * Thin owner wired by the Themer module's register(): registers the emcp_theme_php
  * CPT and (when enabled) the review-list admin page. The MCP abilities are gated

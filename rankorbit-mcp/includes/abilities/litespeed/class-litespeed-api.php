@@ -32,7 +32,7 @@ final class EMCP_Tools_Litespeed_Api {
 	public static function write( string $operation, array $args ) {
 		if ( 'purge-path' === $operation && ! self::valid_path( $args['path'] ) ) { return self::error( 'invalid_path', 'Use one absolute site-relative path without an origin, query, fragment, controls or traversal.' ); }
 		$lease = new EMCP_Tools_Lease(); $owner = wp_generate_uuid4();
-		if ( ! $lease->acquire( 'litespeed_cache', $owner, 120 ) ) { return self::error( 'cache_busy', 'Another Rank Orbit MCP cache operation is running.' ); }
+		if ( ! $lease->acquire( 'litespeed_cache', $owner, 120 ) ) { return self::error( 'cache_busy', 'Another TST MCP cache operation is running.' ); }
 		try {
 			if ( ! self::allowed() ) { return self::error( 'forbidden', 'Administrator access is required.' ); }
 			$ready = self::ready(); if ( is_wp_error( $ready ) ) { return $ready; }
@@ -43,7 +43,7 @@ final class EMCP_Tools_Litespeed_Api {
 			if ( ! $id ) { return self::error( 'history_failed', 'Nothing purged because the audit record could not be saved.' ); }
 			try {
 				if ( 'purge-path' === $operation ) { $ok = LiteSpeed\Purge::cls()->purge_url( $args['path'], false, true ); if ( ! $ok ) { return new WP_Error( 'purge_failed', 'The native purge was refused.', array( 'change_id' => $id ) ); } }
-				else { LiteSpeed\Purge::purge_all_lscache( 'Rank Orbit MCP confirmed page-cache purge' ); }
+				else { LiteSpeed\Purge::purge_all_lscache( 'TST MCP confirmed page-cache purge' ); }
 			} catch ( Throwable $error ) { return new WP_Error( 'partial_write', 'Purge outcome is uncertain after a native hook failure. Inspect cache headers before retrying.', array( 'change_id' => $id ) ); }
 			return array( 'state' => 'purge_requested', 'scope' => 'purge-path' === $operation ? 'path_and_query_variants' : 'page_cache', 'change_id' => $id, 'undoable' => false );
 		} finally { $lease->release( 'litespeed_cache', $owner ); }

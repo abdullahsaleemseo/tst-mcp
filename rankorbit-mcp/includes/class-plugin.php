@@ -211,7 +211,7 @@ class EMCP_Tools_Plugin {
 		wp_register_ability_category(
 			'emcp-tools',
 			array(
-				'label'       => __( 'Rank Orbit MCP', 'emcp-tools' ),
+				'label'       => __( 'TST MCP', 'emcp-tools' ),
 				'description' => __( 'Tools for reading and manipulating Elementor page designs via MCP.', 'emcp-tools' ),
 			)
 		);
@@ -300,10 +300,10 @@ class EMCP_Tools_Plugin {
 		}
 
 		$mcp_adapter->create_server(
-			'rankorbit-mcp-server',                                   // server_id
+			'tst-mcp-server',                                         // server_id
 			'mcp',                                                    // route_namespace
-			'rankorbit-mcp-server',                                   // route
-			__( 'Rank Orbit MCP Server', 'emcp-tools' ),            // server_name
+			'tst-mcp-server',                                         // route
+			__( 'TST MCP Server', 'emcp-tools' ),                     // server_name
 			EMCP_Tools_Site_Context::server_instructions(),         // description (base + env + profile + site context)
 			'v' . EMCP_TOOLS_VERSION,                              // version
 			array( \WP\MCP\Transport\HttpTransport::class ),          // transports

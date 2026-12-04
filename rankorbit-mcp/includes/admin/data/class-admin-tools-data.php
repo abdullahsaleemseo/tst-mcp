@@ -118,7 +118,7 @@ final class EMCP_Tools_Admin_Tools_Data {
 				continue;
 			}
 			$pro_locked         = ! empty( $category['pro'] ) && ! $licensed;
-			// Rank Orbit MCP: this fork has no Pro code, so Pro-only categories are hidden.
+			// TST MCP: this fork has no Pro code, so Pro-only categories are hidden.
 			if ( $pro_locked ) {
 				continue;
 			}
@@ -179,7 +179,7 @@ final class EMCP_Tools_Admin_Tools_Data {
 			'defaults'        => array_values( array_intersect( $this->admin->default_disabled_tool_slugs(), array_keys( $enabled ) ) ),
 			'elementorActive' => $elementor,
 			'licensed'        => $licensed,
-			'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://rankorbit.com',
+			'upgradeUrl'      => function_exists( 'emcp_tools_upgrade_url' ) ? emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com',
 		);
 	}
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: Schema module (free, on by default).
+ * TST MCP: Schema module (free, on by default).
  *
  * Written for this fork. Outputs the site business profile and per-page
  * schema items as JSON-LD (joining the Yoast SEO or Rank Math graph when one
@@ -27,7 +27,7 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 	/**
 	 * Preset v3: tools that delete content, change site-wide WordPress
 	 * settings, or have no undo, switched off for client sites (found in the
-	 * rankorbit.com release audit). Each can be switched on per site.
+	 * mcp.trickysofttech.com release audit). Each can be switched on per site.
 	 */
 	const PRESET_OFF_V3 = array(
 		'emcp-tools/delete-post',

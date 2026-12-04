@@ -54,7 +54,7 @@ class EMCP_Tools_MCP_Host_Guard {
 
 	/** Whether a REST route is (under) the EMCP MCP server route. */
 	public static function is_mcp_route( string $route ): bool {
-		return 0 === strpos( $route, '/mcp/rankorbit-mcp-server' );
+		return 0 === strpos( $route, '/mcp/tst-mcp-server' );
 	}
 
 	/** Whether a REST route is (under) the EMCP OAuth namespace. */
@@ -142,7 +142,7 @@ class EMCP_Tools_MCP_Host_Guard {
 		}
 		$endpoint = class_exists( 'EMCP_Tools_Site_Context' )
 			? EMCP_Tools_Site_Context::mcp_endpoint()
-			: home_url( '/wp-json/mcp/rankorbit-mcp-server' );
+			: home_url( '/wp-json/mcp/tst-mcp-server' );
 
 		return new WP_Error(
 			'emcp_host_mismatch',

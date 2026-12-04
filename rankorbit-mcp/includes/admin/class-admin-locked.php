@@ -80,7 +80,7 @@ final class EMCP_Tools_Admin_Locked {
 				'bullets'     => array(
 					__( 'The plugin compiles each widget from a spec; the AI never writes raw PHP', 'emcp-tools' ),
 					__( 'Nothing goes live until you switch it on', 'emcp-tools' ),
-					__( 'Back up and share widgets through EMCP Cloud', 'emcp-tools' ),
+					__( 'Back up and share widgets through TST MCP Cloud', 'emcp-tools' ),
 				),
 			),
 			'widgets:blocks'  => array(
@@ -89,15 +89,15 @@ final class EMCP_Tools_Admin_Locked {
 				'bullets'     => array(
 					__( 'Compiled from a spec; the AI never writes raw PHP or JS', 'emcp-tools' ),
 					__( 'Preview a block before you switch it on', 'emcp-tools' ),
-					__( 'Blocks appear in the inserter under Rank Orbit MCP', 'emcp-tools' ),
+					__( 'Blocks appear in the inserter under TST MCP', 'emcp-tools' ),
 				),
 			),
 			'widgets:export'  => array(
 				'title'       => __( 'Export as plugin', 'emcp-tools' ),
 				'description' => __( 'Package your active widgets, blocks and snippets as a standalone plugin.', 'emcp-tools' ),
 				'bullets'     => array(
-					__( 'Keeps working after Rank Orbit MCP is removed', 'emcp-tools' ),
-					__( 'Stays dormant while Rank Orbit MCP is active', 'emcp-tools' ),
+					__( 'Keeps working after TST MCP is removed', 'emcp-tools' ),
+					__( 'Stays dormant while TST MCP is active', 'emcp-tools' ),
 					__( 'API keys stay out of the ZIP unless you choose otherwise', 'emcp-tools' ),
 				),
 			),
@@ -124,8 +124,8 @@ final class EMCP_Tools_Admin_Locked {
 		return array_merge(
 			$card,
 			array(
-				'upgrade_url' => function_exists( 'emcp_tools_upgrade_url' ) ? (string) emcp_tools_upgrade_url() : 'https://rankorbit.com',
-				'compare_url' => 'https://rankorbit.com',
+				'upgrade_url' => function_exists( 'emcp_tools_upgrade_url' ) ? (string) emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com',
+				'compare_url' => 'https://mcp.trickysofttech.com',
 			)
 		);
 	}

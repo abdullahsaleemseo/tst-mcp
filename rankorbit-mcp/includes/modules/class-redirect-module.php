@@ -11,7 +11,7 @@
  *
  * The abilities register on `wp_abilities_api_init` (before this module boots on
  * init:5), so the registrar gates the redirect group on the static is_enabled()
- * rather than on register() below — same pattern as Rank Orbit Themer.
+ * rather than on register() below — same pattern as TST MCP Themer.
  *
  * @package EMCP_Tools
  * @since   3.11.0

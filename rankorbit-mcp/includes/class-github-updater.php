@@ -202,7 +202,7 @@ class EMCP_Tools_GitHub_Updater {
 		}
 
 		$info                = new stdClass();
-		$info->name          = 'EMCP Tools';
+		$info->name          = 'TST MCP';
 		$info->slug          = $this->slug;
 		$info->version       = $release['version'];
 		$info->author        = '<a href="https://msrbuilds.com">Mian Shahzad Raza</a>';
@@ -255,7 +255,7 @@ class EMCP_Tools_GitHub_Updater {
 
 		return new WP_Error(
 			'emcp_tools_rename_failed',
-			__( 'Could not rename the downloaded Rank Orbit MCP folder during the update.', 'emcp-tools' )
+			__( 'Could not rename the downloaded TST MCP folder during the update.', 'emcp-tools' )
 		);
 	}
 

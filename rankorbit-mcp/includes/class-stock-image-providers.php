@@ -119,7 +119,7 @@ class EMCP_Tools_Stock_Image_Providers {
 					'no_api_key',
 					sprintf(
 						/* translators: %s: provider label */
-						__( 'No %s API key is configured. Add one on Rank Orbit MCP → Connection, or use a provider you have connected.', 'emcp-tools' ),
+						__( 'No %s API key is configured. Add one on TST MCP → Connection, or use a provider you have connected.', 'emcp-tools' ),
 						self::label( $requested )
 					)
 				);
@@ -131,7 +131,7 @@ class EMCP_Tools_Stock_Image_Providers {
 		if ( empty( $available ) ) {
 			return new \WP_Error(
 				'no_api_key',
-				__( 'No stock-image provider is configured. Add a free Unsplash, Pexels, or Pixabay API key on Rank Orbit MCP → Connection.', 'emcp-tools' )
+				__( 'No stock-image provider is configured. Add a free Unsplash, Pexels, or Pixabay API key on TST MCP → Connection.', 'emcp-tools' )
 			);
 		}
 		$id = $available[0];

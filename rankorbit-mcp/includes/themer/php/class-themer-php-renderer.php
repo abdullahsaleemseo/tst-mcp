@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer PHP Template Renderer — runs one compiled template to a string.
+ * TST MCP Themer PHP Template Renderer — runs one compiled template to a string.
  *
  * Manifest-only, hash-verified include (never a directory scan): the file must live
  * inside the sandbox and match its recorded sha256 before it is loaded. Defining the

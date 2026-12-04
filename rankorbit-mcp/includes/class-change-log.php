@@ -161,7 +161,7 @@ class EMCP_Tools_Change_Log {
 			} catch ( \Throwable $e ) {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-					error_log( 'Rank Orbit MCP: a callback after a History commit failed: ' . get_class( $e ) . ': ' . $e->getMessage() );
+					error_log( 'TST MCP: a callback after a History commit failed: ' . get_class( $e ) . ': ' . $e->getMessage() );
 				}
 				if ( is_array( $result ) && ! isset( $result['hook_error'] ) ) {
 					$result['hook_error'] = array(
@@ -257,7 +257,7 @@ class EMCP_Tools_Change_Log {
 		);
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( sprintf( 'Rank Orbit MCP: a change to %s (%s) was made but could not be added to History.', (string) ( $entry['target'] ?? '' ), (string) ( $entry['action'] ?? '' ) ) );
+			error_log( sprintf( 'TST MCP: a change to %s (%s) was made but could not be added to History.', (string) ( $entry['target'] ?? '' ), (string) ( $entry['action'] ?? '' ) ) );
 		}
 	}
 
@@ -855,7 +855,7 @@ class EMCP_Tools_Change_Log {
 	 * @return true|WP_Error
 	 */
 	/**
-	 * Rank Orbit MCP: name the newer, not yet undone changes to the same object,
+	 * TST MCP: name the newer, not yet undone changes to the same object,
 	 * so the caller knows what to undo first (newest first) instead of only
 	 * being told to use force.
 	 *
@@ -923,7 +923,7 @@ class EMCP_Tools_Change_Log {
 	}
 
 	/**
-	 * Rank Orbit MCP: which object a rollback ref points at ("post:12",
+	 * TST MCP: which object a rollback ref points at ("post:12",
 	 * "term:5", "option:a,b"), or '' when it cannot be told.
 	 *
 	 * @param array $rb Rollback ref.
@@ -937,7 +937,7 @@ class EMCP_Tools_Change_Log {
 		if ( ! empty( $rb['post_id'] ) ) {
 			return 'post:' . (int) $rb['post_id'];
 		}
-		// Rank Orbit MCP: every global class write touches the one class set.
+		// TST MCP: every global class write touches the one class set.
 		if ( 'rankorbit-global-classes' === $type ) {
 			return 'global-classes';
 		}
@@ -1014,7 +1014,7 @@ class EMCP_Tools_Change_Log {
 	 * @return true|WP_Error
 	 */
 	/**
-	 * Rank Orbit MCP: clear page caches for what an undo restored, so visitors
+	 * TST MCP: clear page caches for what an undo restored, so visitors
 	 * see the restored version (undo writes meta and options directly).
 	 *
 	 * @param array $rb Rollback ref.

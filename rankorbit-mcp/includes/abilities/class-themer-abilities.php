@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer MCP abilities — 8 tools to build + wire theme templates.
+ * TST MCP Themer MCP abilities — 8 tools to build + wire theme templates.
  *
  * Reads (list/get/list-condition-targets/resolve) need edit_posts; writes
  * (create/update/set-conditions/delete) need edit_post on the template. Granular
@@ -127,7 +127,7 @@ class EMCP_Tools_Themer_Abilities {
 			'emcp-tools/list-theme-templates',
 			array(
 				'label'               => __( 'List Theme Templates', 'emcp-tools' ),
-				'description'         => __( 'Lists Rank Orbit Themer templates (header/footer/single/archive/search/404, plus loop = Loop Item parts) with their type, display conditions and, for Loop Items, preview settings. Filter with type.', 'emcp-tools' ),
+				'description'         => __( 'Lists TST MCP Themer templates (header/footer/single/archive/search/404, plus loop = Loop Item parts) with their type, display conditions and, for Loop Items, preview settings. Filter with type.', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_list' ),
 				'permission_callback' => array( $this, 'check_read_permission' ),

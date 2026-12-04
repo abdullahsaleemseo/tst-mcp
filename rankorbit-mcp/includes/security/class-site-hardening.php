@@ -463,7 +463,7 @@ class EMCP_Tools_Site_Hardening {
 		if ( ! self::should_block_author_request( $query_vars, is_user_logged_in() ) ) {
 			return;
 		}
-		if ( wp_safe_redirect( home_url( '/' ), self::AUTHOR_REDIRECT_STATUS, 'Rank Orbit MCP' ) ) {
+		if ( wp_safe_redirect( home_url( '/' ), self::AUTHOR_REDIRECT_STATUS, 'TST MCP' ) ) {
 			exit;
 		}
 	}

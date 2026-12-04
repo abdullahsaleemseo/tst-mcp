@@ -140,7 +140,7 @@ class EMCP_Tools_OAuth_Bearer {
 		if ( 401 !== $status && 403 !== $status ) {
 			return $response;
 		}
-		if ( false === strpos( (string) $request->get_route(), 'mcp/rankorbit-mcp-server' ) ) {
+		if ( false === strpos( (string) $request->get_route(), 'mcp/tst-mcp-server' ) ) {
 			return $response;
 		}
 		$response->header( 'WWW-Authenticate', self::challenge_value() );

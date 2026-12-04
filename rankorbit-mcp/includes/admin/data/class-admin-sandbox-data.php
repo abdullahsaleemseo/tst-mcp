@@ -307,7 +307,7 @@ final class EMCP_Tools_Admin_Sandbox_Data {
 		foreach ( array( 'widgets', 'snippets', 'blocks' ) as $type ) {
 			$rows    = $this->all_rows( $type );
 			$active  = count( array_filter( array_column( $rows, 'active' ) ) );
-			// Rank Orbit MCP: Widgets and Blocks are Pro features this fork does not include.
+			// TST MCP: Widgets and Blocks are Pro features this fork does not include.
 			if ( true !== self::can( $type ) && ! $rows ) {
 				continue;
 			}
@@ -354,7 +354,7 @@ final class EMCP_Tools_Admin_Sandbox_Data {
 		$premium = function_exists( 'emcp_tools_fs' ) && emcp_tools_fs()->can_use_premium_code();
 		$locked  = ! $pro || ! $premium;
 		return array(
-			// Rank Orbit MCP: no locked Export button; it shows only when the Pro module exists.
+			// TST MCP: no locked Export button; it shows only when the Pro module exists.
 			'show'   => ! $locked && EMCP_Tools_Plugin_Export_Module::is_enabled(),
 			'locked' => $locked,
 			'url'    => self::view_url( 'export' ),

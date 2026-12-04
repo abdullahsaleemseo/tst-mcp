@@ -180,7 +180,7 @@ class EMCP_Tools_Uninstaller {
 	 * Removes everything else EMCP keeps in the database, after the stores above
 	 * have run: its own tables, every emcp_tools_* option, transient and user
 	 * meta row, the config-deployment journals, the builder lock options, and
-	 * every emcp_tools_* cron event. User content stays: pages, Rank Orbit Themer
+	 * every emcp_tools_* cron event. User content stays: pages, TST MCP Themer
 	 * templates, Brand Kit backups and backup archives on disk.
 	 *
 	 * @since 3.19.1

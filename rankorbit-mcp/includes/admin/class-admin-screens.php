@@ -215,7 +215,7 @@ final class EMCP_Tools_Admin_Screens {
 		$json = wp_json_encode( $payload, JSON_HEX_TAG | JSON_HEX_AMP );
 		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && is_string( $json ) && strlen( $json ) > self::MAX_PAYLOAD_BYTES ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( sprintf( 'Rank Orbit MCP: boot payload for "%s" is %d bytes; fetch large data after mount.', $payload['screen'] ?? '?', strlen( $json ) ) );
+			error_log( sprintf( 'TST MCP: boot payload for "%s" is %d bytes; fetch large data after mount.', $payload['screen'] ?? '?', strlen( $json ) ) );
 		}
 		return 'window.emcpBoot = ' . ( is_string( $json ) ? $json : '{}' ) . ';';
 	}

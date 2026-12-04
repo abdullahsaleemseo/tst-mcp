@@ -1188,7 +1188,7 @@ class EMCP_Tools_Query_Abilities {
 
 		$settings = $kit->get_settings();
 
-		// Extract commonly useful global settings. Rank Orbit MCP: system AND
+		// Extract commonly useful global settings. TST MCP: system AND
 		// custom entries (the ?? chain returned only the system ones, so custom
 		// colors and fonts never appeared in the top-level lists).
 		$colors     = array_merge( (array) ( $settings['system_colors'] ?? array() ), (array) ( $settings['custom_colors'] ?? array() ) );

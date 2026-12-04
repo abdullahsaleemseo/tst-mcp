@@ -141,8 +141,8 @@ class EMCP_Tools_Settings_Sync {
 			EMCP_Tools_Change_Recorder::record_options(
 				$before,
 				/* translators: %d: number of settings. */
-				sprintf( _n( 'Pulled %d EMCP setting from EMCP Cloud', 'Pulled %d EMCP settings from EMCP Cloud', $n, 'emcp-tools' ), $n ),
-				'' !== $source ? $source : 'EMCP Cloud',
+				sprintf( _n( 'Pulled %d TST MCP setting from TST MCP Cloud', 'Pulled %d TST MCP settings from TST MCP Cloud', $n, 'emcp-tools' ), $n ),
+				'' !== $source ? $source : 'TST MCP Cloud',
 				'settings',
 				'settings-pull'
 			);
@@ -243,17 +243,17 @@ class EMCP_Tools_Settings_Sync {
 		if ( is_wp_error( $res ) ) {
 			// The Cloud answers 404 until a site in this workspace pushes.
 			if ( 'cloud_http_404' === $res->get_error_code() ) {
-				return new \WP_Error( 'nothing_pushed', __( 'No settings have been pushed to EMCP Cloud yet. Push from the site whose settings you want to copy, then pull here.', 'emcp-tools' ) );
+				return new \WP_Error( 'nothing_pushed', __( 'No settings have been pushed to TST MCP Cloud yet. Push from the site whose settings you want to copy, then pull here.', 'emcp-tools' ) );
 			}
 			return $res;
 		}
 		$data = isset( $res['data'] ) && is_string( $res['data'] ) ? json_decode( $res['data'], true ) : null;
 		if ( ! is_array( $data ) ) {
-			return new \WP_Error( 'invalid_blob', __( 'The settings stored in EMCP Cloud could not be read. Push them again from the source site.', 'emcp-tools' ) );
+			return new \WP_Error( 'invalid_blob', __( 'The settings stored in TST MCP Cloud could not be read. Push them again from the source site.', 'emcp-tools' ) );
 		}
 		$applied = self::apply( $data );
 		if ( 0 === $applied ) {
-			return new \WP_Error( 'nothing_applied', __( 'The settings stored in EMCP Cloud contain nothing this site can apply. Push them again from the source site.', 'emcp-tools' ) );
+			return new \WP_Error( 'nothing_applied', __( 'The settings stored in TST MCP Cloud contain nothing this site can apply. Push them again from the source site.', 'emcp-tools' ) );
 		}
 		$meta = isset( $data[ self::META_KEY ] ) && is_array( $data[ self::META_KEY ] ) ? $data[ self::META_KEY ] : array();
 		return array(
@@ -272,10 +272,10 @@ class EMCP_Tools_Settings_Sync {
 	 */
 	private static function gate() {
 		if ( ! class_exists( 'EMCP_Tools_Cloud' ) || ! EMCP_Tools_Cloud::is_connected() ) {
-			return new \WP_Error( 'not_connected', __( 'Connect to EMCP Cloud first.', 'emcp-tools' ) );
+			return new \WP_Error( 'not_connected', __( 'Connect to TST MCP Cloud first.', 'emcp-tools' ) );
 		}
 		if ( ! self::entitled() ) {
-			return new \WP_Error( 'not_entitled', __( 'Settings sync requires a paid EMCP Cloud plan.', 'emcp-tools' ) );
+			return new \WP_Error( 'not_entitled', __( 'Settings sync requires a paid TST MCP Cloud plan.', 'emcp-tools' ) );
 		}
 		return true;
 	}

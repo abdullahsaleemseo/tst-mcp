@@ -36,7 +36,7 @@ class EMCP_Tools_Themer_Metabox {
 	public function add(): void {
 		add_meta_box(
 			'emcp-themer-conditions',
-			__( 'Rank Orbit Themer, Display Conditions', 'emcp-tools' ),
+			__( 'TST MCP Themer, Display Conditions', 'emcp-tools' ),
 			array( $this, 'render' ),
 			EMCP_Tools_Themer_CPT::POST_TYPE,
 			'normal',
@@ -530,7 +530,7 @@ JS;
 	public static function apply_attachment( int $themer_id, int $new_php_id, int $prev_php_id ) {
 		$post = get_post( $themer_id );
 		if ( ! $post || EMCP_Tools_Themer_CPT::POST_TYPE !== $post->post_type ) {
-			return new WP_Error( 'invalid_themer_template', __( 'The target is not an Rank Orbit Themer template.', 'emcp-tools' ) );
+			return new WP_Error( 'invalid_themer_template', __( 'The target is not an TST MCP Themer template.', 'emcp-tools' ) );
 		}
 		$prev_php_id = (int) get_post_meta( $themer_id, '_emcp_themer_php_template', true );
 		if ( $new_php_id !== $prev_php_id && ! EMCP_Tools_Themer_PHP_Store::can_edit() ) {

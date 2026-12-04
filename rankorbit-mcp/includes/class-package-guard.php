@@ -3,7 +3,7 @@
  * Shared safety helper for the Plugins & Themes MCP tools.
  *
  * Centralizes the guardrails that protect a site from an AI agent (or a buggy
- * caller) breaking it: a protected-plugin list (never disable/delete Rank Orbit MCP,
+ * caller) breaking it: a protected-plugin list (never disable/delete TST MCP,
  * Elementor, or Elementor Pro), active-target checks, a direct-filesystem gate
  * (so a headless MCP request never hangs on an FTP-credential prompt), on-demand
  * loading of the wp-admin upgrader includes (absent on REST/WP-CLI requests),
@@ -31,7 +31,7 @@ class EMCP_Tools_Package_Guard {
 	/**
 	 * Plugin files that must never be deactivated or deleted via MCP.
 	 *
-	 * Rank Orbit MCP itself (disabling it kills the MCP server mid-session) and
+	 * TST MCP itself (disabling it kills the MCP server mid-session) and
 	 * Elementor / Elementor Pro (EMCP's hard dependency). The EMCP basename is
 	 * self-resolved from the constant, never hardcoded.
 	 *
@@ -41,7 +41,7 @@ class EMCP_Tools_Package_Guard {
 	public static function protected_plugin_files(): array {
 		// Hardcoded core list — ALWAYS enforced. The filter can only ADD to it,
 		// never remove an entry (a malicious plugin must not be able to empty the
-		// list and then deactivate/delete Elementor or Rank Orbit MCP itself).
+		// list and then deactivate/delete Elementor or TST MCP itself).
 		// The MCP Adapter carries the MCP server itself: an agent that switched
 		// it off would cut its own connection.
 		$core = array( 'elementor/elementor.php', 'elementor-pro/elementor-pro.php', 'mcp-adapter/mcp-adapter.php' );

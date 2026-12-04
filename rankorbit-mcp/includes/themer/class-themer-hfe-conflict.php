@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer / Ultimate Addons for Elementor conflict handling.
+ * TST MCP Themer / Ultimate Addons for Elementor conflict handling.
  *
  * UAE was formerly named Header Footer Elementor. Its hooks, class and CPT still
  * use the HFE names, so this class keeps them for the things it filters.
@@ -14,7 +14,7 @@
  *
  *  1. Warns. An admin notice explains the clash and asks the owner to pick one:
  *     turn off the Themer module, or stop using HFE for headers/footers.
- *  2. Resolves it deterministically in the meantime. Rank Orbit Themer takes
+ *  2. Resolves it deterministically in the meantime. TST MCP Themer takes
  *     priority: when Themer has a template for a slot on this request, HFE's
  *     own render gate for that slot is filtered off, so exactly one header and
  *     one footer render. HFE keeps rendering any slot Themer does not claim, so
@@ -162,12 +162,12 @@ class EMCP_Tools_Themer_HFE_Conflict {
 		?>
 		<div class="notice notice-warning">
 			<p>
-				<strong><?php esc_html_e( 'Rank Orbit Themer and Ultimate Addons for Elementor are both active.', 'emcp-tools' ); ?></strong>
+				<strong><?php esc_html_e( 'TST MCP Themer and Ultimate Addons for Elementor are both active.', 'emcp-tools' ); ?></strong>
 			</p>
 			<p>
 				<?php
 				esc_html_e(
-					'Both build headers and footers and inject them into the same place, so a page can end up with two headers. To avoid surprises, pick one system: turn off the Rank Orbit Themer module, or stop using Ultimate Addons for Elementor for headers and footers.',
+					'Both build headers and footers and inject them into the same place, so a page can end up with two headers. To avoid surprises, pick one system: turn off the TST MCP Themer module, or stop using Ultimate Addons for Elementor for headers and footers.',
 					'emcp-tools'
 				);
 				?>
@@ -175,14 +175,14 @@ class EMCP_Tools_Themer_HFE_Conflict {
 			<p>
 				<?php
 				esc_html_e(
-					'Until you choose, Rank Orbit Themer takes priority: where Themer has a matching template, its header or footer renders and the Ultimate Addons one is skipped. Any slot Themer does not claim still renders from Ultimate Addons for Elementor.',
+					'Until you choose, TST MCP Themer takes priority: where Themer has a matching template, its header or footer renders and the Ultimate Addons one is skipped. Any slot Themer does not claim still renders from Ultimate Addons for Elementor.',
 					'emcp-tools'
 				);
 				?>
 			</p>
 			<p>
 				<a class="button button-primary" href="<?php echo esc_url( $modules_url ); ?>">
-					<?php esc_html_e( 'Manage Rank Orbit MCP Modules', 'emcp-tools' ); ?>
+					<?php esc_html_e( 'Manage TST MCP Modules', 'emcp-tools' ); ?>
 				</a>
 				<a class="button" href="<?php echo esc_url( $plugins_url ); ?>">
 					<?php esc_html_e( 'Manage Plugins', 'emcp-tools' ); ?>

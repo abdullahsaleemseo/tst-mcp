@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: give every Elementor repeater row the ids Elementor expects.
+ * TST MCP: give every Elementor repeater row the ids Elementor expects.
  *
  * Written for this fork. Elementor's own editor adds an `_id` to every
  * repeater row (form fields, icon list items, price list items, slides, tabs)

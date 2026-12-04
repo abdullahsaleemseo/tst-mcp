@@ -95,15 +95,15 @@ final class EMCP_Tools_Static_Site_Runner {
 			'stale'                  => __( 'This generation has moved on in another tab.', 'emcp-tools' ),
 			'elsewhere'              => __( 'This generation is running in another tab.', 'emcp-tools' ),
 			'already_promoted'       => __( 'This generation is already live and can no longer be cancelled.', 'emcp-tools' ),
-			'not_connected'          => __( 'Connect this site to EMCP Cloud first.', 'emcp-tools' ),
+			'not_connected'          => __( 'Connect this site to TST MCP Cloud first.', 'emcp-tools' ),
 			'allowance_exhausted'    => __( 'You have no static-site generations left.', 'emcp-tools' ),
 			'site_not_registered'    => __( 'This site is not connected to your Cloud account any more. Reconnect it on the Connection screen.', 'emcp-tools' ),
 			'generation_active'      => __( 'Another generation for this site is still open in Cloud.', 'emcp-tools' ),
-			'plugin_outdated'        => __( 'Update EMCP Tools to generate static sites.', 'emcp-tools' ),
+			'plugin_outdated'        => __( 'Update TST MCP to generate static sites.', 'emcp-tools' ),
 			'static_sites_disabled'  => __( 'Static-site generation is not available on your Cloud account yet.', 'emcp-tools' ),
-			'unauthorized'           => __( 'EMCP Cloud did not accept this site\'s connection. Reconnect it on the Connection screen.', 'emcp-tools' ),
+			'unauthorized'           => __( 'TST MCP Cloud did not accept this site\'s connection. Reconnect it on the Connection screen.', 'emcp-tools' ),
 		);
-		return new WP_Error( $code, $messages[ $code ] ?? __( 'EMCP Cloud refused this generation.', 'emcp-tools' ), array( 'status' => $status ) );
+		return new WP_Error( $code, $messages[ $code ] ?? __( 'TST MCP Cloud refused this generation.', 'emcp-tools' ), array( 'status' => $status ) );
 	}
 
 	private function site_lock(): string {

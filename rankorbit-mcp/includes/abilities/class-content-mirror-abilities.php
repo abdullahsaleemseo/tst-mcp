@@ -58,7 +58,7 @@ class EMCP_Tools_Content_Mirror_Abilities {
 			'emcp-tools/export-content',
 			array(
 				'label'               => __( 'Export Content', 'emcp-tools' ),
-				'description'         => __( 'Exports Elementor page/template content to git-trackable JSON files under uploads/emcp-content-mirror/, so an external version-control system can diff and version your designs. Pass post_id to export one page/template, or omit it to export all. (Enable auto-export-on-save in Rank Orbit MCP → Tools to keep the mirror current automatically.)', 'emcp-tools' ),
+				'description'         => __( 'Exports Elementor page/template content to git-trackable JSON files under uploads/emcp-content-mirror/, so an external version-control system can diff and version your designs. Pass post_id to export one page/template, or omit it to export all. (Enable auto-export-on-save in TST MCP → Tools to keep the mirror current automatically.)', 'emcp-tools' ),
 				'category'            => 'emcp-tools',
 				'execute_callback'    => array( $this, 'execute_export' ),
 				'permission_callback' => array( $this, 'check_permission' ),

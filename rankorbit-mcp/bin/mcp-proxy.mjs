@@ -33,7 +33,7 @@ import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { appendFileSync, readFileSync } from 'node:fs';
 
-const MCP_REST_PATH = '/mcp/rankorbit-mcp-server';
+const MCP_REST_PATH = '/mcp/tst-mcp-server';
 // A named User-Agent so WAFs/CDNs (Cloudflare, etc.) that block requests with
 // a missing/empty UA don't reject the proxy as a bot. Aggressive bot-protection
 // modes may still block it — those need a host-side allow rule for the MCP path.

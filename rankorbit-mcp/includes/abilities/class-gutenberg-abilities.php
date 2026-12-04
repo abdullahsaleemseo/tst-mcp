@@ -440,7 +440,7 @@ class EMCP_Tools_Gutenberg_Abilities {
 		if ( in_array( $position['mode'], array( 'before', 'after', 'inside' ), true ) && null === EMCP_Tools_Block_Tree::at( $tree, $position['path'] ) ) {
 			return array( 'error' => __( 'position.path does not resolve to a block. Call get-post-blocks first.', 'emcp-tools' ) );
 		}
-		$where = EMCP_Tools_Block_Tree::inserted_path( $tree, $position ); // Rank Orbit MCP: report where it landed.
+		$where = EMCP_Tools_Block_Tree::inserted_path( $tree, $position ); // TST MCP: report where it landed.
 		$tree  = EMCP_Tools_Block_Tree::insert( $tree, $new, $position );
 		$this->save_tree( $post, $tree );
 		return array( 'post_id' => (int) $post->ID, 'added' => count( $new ), 'path' => $where );
@@ -590,7 +590,7 @@ class EMCP_Tools_Gutenberg_Abilities {
 		if ( in_array( $position['mode'], array( 'before', 'after', 'inside' ), true ) && null === EMCP_Tools_Block_Tree::at( $tree, $position['path'] ) ) {
 			return array( 'error' => __( 'target position.path does not resolve to a block.', 'emcp-tools' ) );
 		}
-		$where = EMCP_Tools_Block_Tree::moved_path( $tree, $from, $position ); // Rank Orbit MCP: report where it landed.
+		$where = EMCP_Tools_Block_Tree::moved_path( $tree, $from, $position ); // TST MCP: report where it landed.
 		$tree  = EMCP_Tools_Block_Tree::move( $tree, $from, $position );
 		$this->save_tree( $post, $tree );
 		return array( 'post_id' => (int) $post->ID, 'path' => $where );
@@ -693,7 +693,7 @@ class EMCP_Tools_Gutenberg_Abilities {
 		if ( in_array( $position['mode'], array( 'before', 'after', 'inside' ), true ) && null === EMCP_Tools_Block_Tree::at( $tree, $position['path'] ) ) {
 			return array( 'error' => __( 'position.path does not resolve to a block. Call get-post-blocks first.', 'emcp-tools' ) );
 		}
-		$where = EMCP_Tools_Block_Tree::inserted_path( $tree, $position ); // Rank Orbit MCP: report where it landed.
+		$where = EMCP_Tools_Block_Tree::inserted_path( $tree, $position ); // TST MCP: report where it landed.
 		$tree  = EMCP_Tools_Block_Tree::insert( $tree, $new, $position );
 		$this->save_tree( $post, $tree );
 		return array( 'post_id' => (int) $post->ID, 'added' => count( $new ), 'path' => $where );

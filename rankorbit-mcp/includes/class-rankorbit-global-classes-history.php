@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit MCP: History (undo) for Elementor global class writes.
+ * TST MCP: History (undo) for Elementor global class writes.
  *
  * Written for this fork. create-, update-, delete- and reorder-global-class
  * write through Elementor's Global_Classes_Repository and were not recorded

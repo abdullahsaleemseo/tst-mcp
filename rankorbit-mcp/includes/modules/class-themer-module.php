@@ -1,6 +1,6 @@
 <?php
 /**
- * Rank Orbit Themer as a free module.
+ * TST MCP Themer as a free module.
  *
  * On by default. register() owns ALL front-end wiring: the CPT, the condition-index
  * rebuild hooks, the render controller, and the metabox. The MCP ability group is

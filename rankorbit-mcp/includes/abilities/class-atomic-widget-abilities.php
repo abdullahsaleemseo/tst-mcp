@@ -216,7 +216,7 @@ class EMCP_Tools_Atomic_Widget_Abilities {
 			return $page_data;
 		}
 
-		// Rank Orbit MCP: wrap rich-text props the way the element's own type needs.
+		// TST MCP: wrap rich-text props the way the element's own type needs.
 		$existing = $this->data->find_element_by_id( $page_data, $element_id );
 		if ( is_array( $existing ) && is_array( $settings ) && ! empty( $existing['widgetType'] ) ) {
 			$settings = self::normalize_rich_text( (string) $existing['widgetType'], $settings );
@@ -238,7 +238,7 @@ class EMCP_Tools_Atomic_Widget_Abilities {
 	}
 
 	/**
-	 * Rank Orbit MCP: atomic widgets whose text props are rich text.
+	 * TST MCP: atomic widgets whose text props are rich text.
 	 */
 	const RICH_TEXT_PROPS = array(
 		'e-heading'   => array( 'title' ),
@@ -247,7 +247,7 @@ class EMCP_Tools_Atomic_Widget_Abilities {
 	);
 
 	/**
-	 * Rank Orbit MCP: re-wrap rich-text props in the envelope the installed
+	 * TST MCP: re-wrap rich-text props in the envelope the installed
 	 * Elementor declares (escaped-html on 4.3+, html-v3 before). The generic
 	 * add/update tools received whatever the agent sent, often
 	 * { "$$type": "string" } or a bare string; Elementor 4.4 then rendered an

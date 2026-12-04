@@ -169,7 +169,7 @@ class EMCP_Tools_Kadence_Blocks_Integration extends EMCP_Tools_Theme_Integration
 			'added'     => $name,
 			'unique_id' => $block['attrs']['uniqueID'],
 			'post_id'   => $post_id,
-			'note'      => __( 'Renders correctly on the front end. Kadence blocks use a static JS save(), so the stored markup differs from the editor\'s; Rank Orbit MCP auto-repairs the inserted blocks the next time the post is opened in the block editor (the human just clicks Update once).', 'emcp-tools' ),
+			'note'      => __( 'Renders correctly on the front end. Kadence blocks use a static JS save(), so the stored markup differs from the editor\'s; TST MCP auto-repairs the inserted blocks the next time the post is opened in the block editor (the human just clicks Update once).', 'emcp-tools' ),
 		);
 	}
 

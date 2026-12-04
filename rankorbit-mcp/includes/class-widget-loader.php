@@ -114,7 +114,7 @@ class EMCP_Tools_Widget_Loader {
 		$elements_manager->add_category(
 			self::CATEGORY,
 			array(
-				'title' => __( 'Custom (Rank Orbit MCP)', 'emcp-tools' ),
+				'title' => __( 'Custom (TST MCP)', 'emcp-tools' ),
 				'icon'  => 'eicon-code',
 			)
 		);

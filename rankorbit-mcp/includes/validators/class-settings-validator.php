@@ -176,7 +176,7 @@ class EMCP_Tools_Settings_Validator {
 		if ( ! empty( $unknown ) && defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 			error_log(
 				sprintf(
-					'[Rank Orbit MCP] Passing through %1$d unrecognised setting(s) for widget "%2$s" (absent from the headless control schema): %3$s',
+					'[TST MCP] Passing through %1$d unrecognised setting(s) for widget "%2$s" (absent from the headless control schema): %3$s',
 					count( $unknown ),
 					$widget_type,
 					implode( ', ', $unknown )

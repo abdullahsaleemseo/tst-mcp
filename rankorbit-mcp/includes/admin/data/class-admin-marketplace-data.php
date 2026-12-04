@@ -67,7 +67,7 @@ final class EMCP_Tools_Admin_Marketplace_Data {
 		$res = EMCP_Tools_Cloud_Sync::marketplace_list( $remote );
 		if ( is_wp_error( $res ) ) {
 			$message = $res->get_error_message();
-			set_transient( self::DOWN_KEY, '' !== $message ? $message : __( 'EMCP Cloud did not answer.', 'emcp-tools' ), self::ERROR_TTL );
+			set_transient( self::DOWN_KEY, '' !== $message ? $message : __( 'TST MCP Cloud did not answer.', 'emcp-tools' ), self::ERROR_TTL );
 			return array( 'rows' => array(), 'categories' => array(), 'error' => $message );
 		}
 		delete_transient( self::DOWN_KEY );

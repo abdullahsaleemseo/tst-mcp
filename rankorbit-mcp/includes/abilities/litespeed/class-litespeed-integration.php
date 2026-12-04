@@ -56,7 +56,7 @@ final class EMCP_Tools_Litespeed_Integration {
 	private function run( string $mode, $input ) {
 		if ( ! $this->permission() ) { return EMCP_Tools_Litespeed_Api::error( 'forbidden', __( 'Administrator access is required.', 'emcp-tools' ) ); }
 		if ( in_array( 'emcp-tools/litespeed-' . $mode, (array) get_option( 'emcp_tools_disabled_tools', array() ), true ) ) {
-			return EMCP_Tools_Litespeed_Api::error( 'tool_disabled', __( 'Enable this tool in Rank Orbit MCP first.', 'emcp-tools' ) );
+			return EMCP_Tools_Litespeed_Api::error( 'tool_disabled', __( 'Enable this tool in TST MCP first.', 'emcp-tools' ) );
 		}
 		if ( ! is_array( $input ) || array_diff( array_keys( $input ), array( 'operation', 'arguments' ) ) || ( isset( $input['operation'] ) && ! is_string( $input['operation'] ) ) || ( isset( $input['arguments'] ) && ! is_array( $input['arguments'] ) ) ) {
 			return EMCP_Tools_Litespeed_Api::error( 'invalid_input', __( 'Expected an operation and an arguments object.', 'emcp-tools' ) );
