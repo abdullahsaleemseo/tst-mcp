@@ -6,3 +6,8 @@ keys/*
 !keys/README.md
 logs/*
 !logs/.htaccess
+# Payment screenshots and admin sessions (private data).
+uploads/*
+!uploads/.htaccess
+sessions/*
+!sessions/.htaccess

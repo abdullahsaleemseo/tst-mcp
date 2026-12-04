@@ -47,6 +47,20 @@ return array(
 		// Private and loopback IPs (127.0.0.1, 10.x, 192.168.x, ::1) are always dev.
 	),
 
+	// Admin panel (public/admin/). Every key is optional; these are the defaults.
+	'admin'       => array(
+		'session_name'      => 'tst_admin',
+		'session_path'      => __DIR__ . '/../sessions',  // Outside public_html.
+		'idle_timeout'      => 1800,     // Seconds without a click before logging out.
+		'absolute_timeout'  => 43200,    // Max session length (12 h).
+		'max_attempts_ip'   => 5,        // Failed logins per IP ...
+		'max_attempts_user' => 20,       // ... or per username ...
+		'lockout_minutes'   => 15,       // ... within this window lock the login.
+		'upload_dir'        => __DIR__ . '/../uploads',   // Payment screenshots, outside public_html.
+		'max_upload_mb'     => 5,
+		'expiring_days'     => 14,       // Dashboard "expiring soon" window.
+	),
+
 	// Server-side error log (no details are ever sent to clients).
 	'log_file'    => __DIR__ . '/../logs/error.log',
 );

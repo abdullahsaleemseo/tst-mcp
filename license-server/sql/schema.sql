@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS licenses (
   plan           ENUM('basic','standard','premium','custom') NOT NULL,
   site_limit     INT UNSIGNED NOT NULL,                 -- basic=1, standard=5, premium=25, custom=manual
   expiry_date    DATE         NULL,                     -- NULL = never expires; valid through this day (UTC)
-  status         ENUM('pending','active','suspended','expired') NOT NULL DEFAULT 'pending',
+  status         ENUM('pending','active','suspended','expired','cancelled') NOT NULL DEFAULT 'pending',
   customer_name  VARCHAR(190) NOT NULL DEFAULT '',
   customer_email VARCHAR(190) NOT NULL DEFAULT '',
   created_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -37,7 +37,10 @@ CREATE TABLE IF NOT EXISTS payments (
   license_id  INT UNSIGNED NOT NULL,
   method      VARCHAR(50)  NOT NULL,                    -- e.g. bank, jazzcash, easypaisa, paypal
   proof_note  TEXT         NULL,                        -- transaction id / reference / notes
+  proof_file  VARCHAR(64)  NULL,                        -- screenshot in uploads/ (random name)
   status      ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  reviewed_by INT UNSIGNED NULL,                        -- admin_users.id
+  reviewed_at DATETIME     NULL,
   created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_license (license_id),
@@ -53,3 +56,41 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   PRIMARY KEY (ip_hash),
   KEY idx_window (window_start)
 ) ENGINE=InnoDB DEFAULT CHARSET=ascii COLLATE=ascii_bin;
+
+-- ---------------------------------------------------------------------------
+-- Admin panel (Phase 2)
+-- ---------------------------------------------------------------------------
+
+-- Admin accounts. Create them with bin/admin-user.php (never in SQL files you commit).
+CREATE TABLE IF NOT EXISTS admin_users (
+  id            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  username      VARCHAR(60)  NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,                  -- password_hash(): Argon2id, or bcrypt cost 12
+  created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_login_at DATETIME     NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Failed admin logins, for the brute-force lockout.
+CREATE TABLE IF NOT EXISTS admin_login_attempts (
+  id           INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ip_hash      CHAR(64)     NOT NULL,
+  username     VARCHAR(60)  NOT NULL,
+  attempted_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_ip_time (ip_hash, attempted_at),
+  KEY idx_user_time (username, attempted_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- What each admin changed, shown on the license page.
+CREATE TABLE IF NOT EXISTS admin_audit (
+  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  admin_id   INT UNSIGNED NULL,
+  license_id INT UNSIGNED NULL,
+  action     VARCHAR(40)  NOT NULL,
+  details    VARCHAR(500) NOT NULL DEFAULT '',
+  created_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_license (license_id, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

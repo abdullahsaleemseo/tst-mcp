@@ -5,7 +5,7 @@
  *   php bin/license-admin.php create --plan=standard --email=a@b.com [--name="Ali"] [--expiry=2027-12-31] [--limit=N] [--status=active]
  *   php bin/license-admin.php show TST-XXXX-XXXX-XXXX
  *   php bin/license-admin.php list [--status=active]
- *   php bin/license-admin.php status TST-XXXX-XXXX-XXXX active|suspended|pending|expired
+ *   php bin/license-admin.php status TST-XXXX-XXXX-XXXX active|suspended|pending|expired|cancelled
  *   php bin/license-admin.php expiry TST-XXXX-XXXX-XXXX 2027-12-31|never
  *   php bin/license-admin.php plan   TST-XXXX-XXXX-XXXX basic|standard|premium|custom [--limit=N]
  *   php bin/license-admin.php remove-site TST-XXXX-XXXX-XXXX example.com
@@ -174,8 +174,8 @@ function key_arg( array $args ): string {
 }
 
 function check_status( string $status ): void {
-	if ( ! in_array( $status, array( 'pending', 'active', 'suspended', 'expired' ), true ) ) {
-		fail( 'Status must be pending, active, suspended or expired.' );
+	if ( ! in_array( $status, array( 'pending', 'active', 'suspended', 'expired', 'cancelled' ), true ) ) {
+		fail( 'Status must be pending, active, suspended, expired or cancelled.' );
 	}
 }
 

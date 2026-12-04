@@ -178,6 +178,7 @@ final class LicenseService {
 			'pending'   => 'This license is waiting for payment approval.',
 			'suspended' => 'This license is suspended.',
 			'expired'   => 'This license has expired.',
+			'cancelled' => 'This license has been cancelled.',
 			default     => 'This license cannot be used.',
 		};
 	}

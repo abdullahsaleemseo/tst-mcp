@@ -9,15 +9,20 @@ Every API response is signed with the server's **Ed25519 private key**. The TST 
 ```
 license-server/
 ├── public/            the only folder that goes into public_html
-│   ├── index.php      front controller
+│   ├── index.php      API front controller
 │   ├── .htaccess      HTTPS redirect + routing to index.php
-│   └── app-root.sample.php
+│   ├── app-root.sample.php
+│   └── admin/         admin panel entry point + CSS/JS (code is in src/Admin)
 ├── src/               PHP classes (Api, LicenseService, Signer, Domain, LicenseKey, Db, RateLimiter)
+│   └── Admin/         admin panel: App (pages), Auth, Csrf, LicenseAdmin, Uploads, View, views/
 ├── config/            config.sample.php (copy to config.php; git-ignored)
 ├── keys/              private.key / public.key (git-ignored)
 ├── sql/schema.sql     MySQL tables
-├── bin/               generate-keypair.php, cron.php, license-admin.php
-├── tests/smoke-test.php
+├── sql/migrations/    upgrades for an existing database
+├── bin/               generate-keypair.php, cron.php, license-admin.php, admin-user.php
+├── tests/             smoke-test.php (API), admin-test.php (admin panel)
+├── uploads/           payment screenshots (git-ignored)
+├── sessions/          admin sessions (git-ignored)
 └── logs/              server-side error log (git-ignored)
 ```
 
@@ -70,7 +75,7 @@ The top-level fields are an unsigned copy for reading and logs. **The plugin mus
 |------|--------|---------|
 | 200 | `activated`, `already_active`, `valid`, `deactivated`, `not_activated` (deactivate) | Success (`ok: true`) |
 | 400 | `invalid_domain`, `invalid_json` | Bad input |
-| 403 | `license_pending`, `license_suspended`, `license_expired`, `not_activated` (validate), `https_required` | License cannot be used here |
+| 403 | `license_pending`, `license_suspended`, `license_expired`, `license_cancelled`, `not_activated` (validate), `https_required` | License cannot be used here |
 | 404 | `invalid_key`, `not_found` | Unknown key or endpoint |
 | 405 | `method_not_allowed` | Not POST |
 | 409 | `limit_reached` | No free slot |
@@ -144,7 +149,49 @@ The paths below use Hostinger's usual layout, `/home/u000000000/domains/mcp.tric
 
 Without SSH, run the admin commands on your computer against the same database only if Hostinger's Remote MySQL allows it (hPanel > Databases > Remote MySQL); otherwise use phpMyAdmin to insert licenses until the admin panel exists.
 
-## Managing licenses
+## Admin panel
+
+`https://mcp.trickysofttech.com/license/admin/`: sign in, check the payment screenshot a customer sent, and turn the subscription on.
+
+**What it does**
+
+- **Dashboard:** pending payments, active licenses, licenses expiring in the next 14 days (`expiring_days`), pending licenses, sites in use, newest licenses.
+- **New license:** customer name and email, plan (basic 1, standard 5, premium 25, or custom with your own site limit), expiry (1 month, 1 year, a custom date, or none). The `TST-XXXX-XXXX-XXXX` key is generated on save. You can attach the payment (method, screenshot, reference) in the same form and tick *Activate now*.
+- **Payments:** every screenshot is shown on its review page. *Approve & activate* marks the payment approved and the license active, optionally adding +1 month or +1 year in the same click. *Reject* leaves the license unchanged. A payment can only be reviewed once.
+- **License page, one click:** *Activate*, *+1 month*, *+1 year*. An extension counts from the current expiry, or from today if that has passed, and also re-activates an expired license. *Activate* refuses a license whose expiry date has passed, so it cannot flip back to expired at the next check; extend it instead.
+- **Activated sites:** every domain with its activation time and last check; *Free slot* removes one domain so another site can use the slot.
+- **Kill switch:** *Suspend* is reversible: sites stay listed and every check answers `license_suspended` until you activate again. *Cancel license* is final: status `cancelled`, every activated site removed, every check answers `license_cancelled`.
+- **Edit:** customer, plan, site limit, expiry date or lifetime. **History:** every admin change with who made it and when.
+
+**Security**
+
+| | |
+|---|---|
+| Passwords | `password_hash()` with Argon2id (bcrypt cost 12 where PHP lacks Argon2), rehashed on sign-in when that changes. At least 12 characters mixing three character types, or 20+. Created only through `bin/admin-user.php`; no password or hash is in the repository. |
+| Brute force | 5 failed sign-ins from one IP, or 20 for one username, within 15 minutes lock the sign-in (even with the right password) until the window passes. Unknown usernames take the same time and get the same message. Failures are logged in `logs/error.log`; `php bin/admin-user.php unlock` clears them. |
+| Session | Own cookie name, HttpOnly, Secure, SameSite=Strict, limited to the admin folder; strict mode; new session id at sign-in; ends after 30 minutes idle or 12 hours; stored in `sessions/` outside public_html. |
+| CSRF | A per-session token on every form, checked on every POST, plus an Origin/Referer same-host check. Every change is a POST followed by a redirect. |
+| Validation | Every field is checked on the server (plan, site limit 1–100000, email, dates, expiry not in the past, payment method from the list, lengths). All output is HTML-escaped. |
+| Screenshots | PNG, JPG, WebP or PDF up to 5 MB, recognised by their content (a PHP file named `.png` is refused), saved under a random name in `uploads/` outside public_html, and shown only to a signed-in admin with a sandboxing Content-Security-Policy. |
+| Headers | Strict CSP (no inline script or style), `X-Frame-Options: DENY`, `nosniff`, `noindex`, `no-store`. |
+
+**Set it up on Hostinger** (after the API deployment above)
+
+1. **Database.** A fresh install already has the admin tables in `sql/schema.sql`. If you imported the Phase 1 schema before, import `sql/migrations/002_admin_panel.sql` once in phpMyAdmin.
+2. **Files.** Upload the new `src/Admin/`, `bin/admin-user.php` and the updated files to `license-server/`, and upload `public/admin/` to `public_html/license/admin/` (with its `.htaccess` and `assets/`). Re-upload `public/.htaccess` too: it now leaves `admin/` alone.
+3. **Folders.** Create `license-server/uploads/` and `license-server/sessions/` (permissions 700). Add the `admin` block from `config.sample.php` to your `config.php` if you want to change any default; without it the defaults apply.
+4. **Your admin account.** Over SSH:
+   ```bash
+   cd ~/domains/mcp.trickysofttech.com/license-server && php bin/admin-user.php create yourname
+   ```
+   It asks for the password twice without showing it. Without SSH: run `php bin/admin-user.php hash` on your own computer (it needs only PHP, not the database), then in phpMyAdmin run the `INSERT` it prints.
+5. **Upload size.** hPanel > Advanced > PHP Configuration: make sure `upload_max_filesize` and `post_max_size` are at least 6M.
+6. **Sign in** at `https://mcp.trickysofttech.com/license/admin/`.
+7. **Optional, recommended:** if your IP is fixed, uncomment the `Require ip` lines in `public_html/license/admin/.htaccess` so nobody else even sees the sign-in page.
+
+Admin accounts: `php bin/admin-user.php create|password|delete|list|unlock|hash`.
+
+## Managing licenses (command line)
 
 ```bash
 php bin/license-admin.php create --plan=standard --email=a@b.com --name="Ali" --expiry=2027-12-31
@@ -170,11 +217,20 @@ TST_LICENSE_CONFIG=/path/test-config.php PHP_CLI_SERVER_WORKERS=8 php -S localho
 TST_LICENSE_CONFIG=/path/test-config.php php tests/smoke-test.php http://localhost:9090
 ```
 
+Admin panel test (needs an admin user in the test database):
+
+```bash
+TST_LICENSE_CONFIG=/path/test-config.php php bin/admin-user.php create testadmin
+TST_LICENSE_CONFIG=/path/test-config.php php tests/admin-test.php http://localhost:9090 testadmin 'the-password'
+```
+
+`php -S` does not read `.htaccess`, so for a local test use a small router that sends `/admin/…` to `public/admin/index.php` and everything else to `public/index.php`.
+
 The smoke test covers activation, the slot limit message, dev hosts, validate, deactivate, pending/suspended/expired licenses, signature tampering, the parallel last-slot race and the 30-day cleanup. It deletes its own rows, but never point it at the production database.
 
 ## Security notes
 
-- Never commit `config/config.php`, `keys/private.key` or `public/app-root.php` (all git-ignored).
+- Never commit `config/config.php`, `keys/private.key`, `public/app-root.php`, `uploads/` or `sessions/` (all git-ignored).
 - The private key is read only by the server; the plugin gets only `public.key`.
 - Keys are random from a 32-character alphabet (no 0/O/1/I), about 60 bits, and the API is rate-limited per IP.
 - The `staging.` / `dev.` exemption is a business choice: anyone can name a production site `dev.something.com` to skip the limit. Remove those prefixes from `dev_domains` if that becomes a problem.
