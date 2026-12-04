@@ -31,6 +31,15 @@ final class Signer {
 		return new self( $c['private_key_path'], $c['public_key_path'] );
 	}
 
+	/**
+	 * A server-only HMAC key derived from the signing secret, used to sign
+	 * short-lived plugin download links. Never leaves the server and needs no
+	 * extra config: it is bound to the same key pair the responses are signed with.
+	 */
+	public function download_token_key(): string {
+		return hash_hmac( 'sha256', 'tst-mcp-download-v1', $this->secret_key, true );
+	}
+
 	/** Short id of a public key, so keys can be rotated later. */
 	public static function key_id( string $public_key_raw ): string {
 		return substr( hash( 'sha256', $public_key_raw ), 0, 16 );

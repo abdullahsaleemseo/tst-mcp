@@ -210,6 +210,31 @@ php bin/license-admin.php remove-site TST-XXXX-XXXX-XXXX old-site.com
 
 Plans: `basic` = 1 site, `standard` = 5, `premium` = 25, `custom` = the `--limit` you give. New licenses start as `pending` unless `--status=active`. `expiry_date` is inclusive (a license expiring 2027-12-31 works all of that day, UTC); no expiry means lifetime.
 
+## Plugin auto-update
+
+Active, licensed sites can update from the dashboard — no manual zip upload.
+
+How it works:
+
+- The plugin calls `POST /update-check` (signed, like the other routes) with its
+  current version. Only an **active, activated** license is told about an update.
+- If a newer version exists, the response carries a **short-lived (2 h) signed
+  download link** bound to that license. WordPress downloads the zip from
+  `GET /?download=plugin&…`, which re-checks the license is active and streams the
+  zip. Suspending or cancelling a license stops downloads at once.
+
+Publish a new version:
+
+```bash
+php bin/publish-release.php /path/to/tst-mcp-3.30.0.zip 3.30.0 \
+    --requires=6.9 --tested=7.1 --requires-php=8.1 --changelog="What changed."
+```
+
+This copies the zip into `releases/` (kept **outside** `public_html`) and writes
+`releases/manifest.json`. The zip's top folder must be `rankorbit-mcp/`, like a
+normal plugin zip. Set `public_base_url` in `config.php` to this server's public
+URL so the download links are correct.
+
 ## Testing locally
 
 ```bash

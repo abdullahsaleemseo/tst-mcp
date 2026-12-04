@@ -16,9 +16,24 @@ namespace TstLicense;
  * checking its action, license_key_hash, domain, nonce and issued_at.
  */
 final class Api {
-	private const ROUTES = array( 'activate', 'validate', 'deactivate' );
+	private const ROUTES = array( 'activate', 'validate', 'deactivate', 'update-check' );
 
 	public static function handle(): void {
+		// Plugin zip download: returns bytes, not a signed JSON envelope, so it
+		// is handled before the normal flow and validates itself.
+		if ( isset( $_GET['download'] ) ) {
+			try {
+				$config = config();
+				( new Updater( Db::pdo(), $config, $config['dev_domains'] ?? array() ) )->download();
+			} catch ( \Throwable $e ) {
+				log_error( 'download bootstrap: ' . get_class( $e ) . ': ' . $e->getMessage() );
+				http_response_code( 500 );
+				header( 'Content-Type: text/plain; charset=utf-8' );
+				echo 'Server error.';
+			}
+			return;
+		}
+
 		$route   = self::route();
 		$input   = array();
 		$payload = array();
@@ -45,9 +60,11 @@ final class Api {
 				$key     = is_string( $input['license_key'] ?? null ) ? $input['license_key'] : '';
 				$domain  = is_string( $input['domain'] ?? null ) ? $input['domain'] : '';
 				$payload = match ( $route ) {
-					'activate'   => $service->activate( $key, $domain ),
-					'validate'   => $service->validate( $key, $domain ),
-					'deactivate' => $service->deactivate( $key, $domain ),
+					'activate'     => $service->activate( $key, $domain ),
+					'validate'     => $service->validate( $key, $domain ),
+					'deactivate'   => $service->deactivate( $key, $domain ),
+					'update-check' => ( new Updater( Db::pdo(), $config, $config['dev_domains'] ?? array() ) )
+						->check( $key, $domain, is_string( $input['version'] ?? null ) ? $input['version'] : '0.0.0' ),
 				};
 			} catch ( ApiException $e ) {
 				$status  = $e->httpStatus;
@@ -148,6 +165,9 @@ final class Api {
 		header( 'Content-Type: application/json; charset=utf-8' );
 		header( 'Cache-Control: no-store' );
 		header( 'X-Content-Type-Options: nosniff' );
+		if ( self::is_https() ) {
+			header( 'Strict-Transport-Security: max-age=31536000' );
+		}
 		echo json_encode( $body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
 	}
 }

@@ -342,5 +342,9 @@ final class App {
 		header( 'Referrer-Policy: same-origin' );
 		header( 'Cache-Control: no-store' );
 		header( 'X-Robots-Tag: noindex, nofollow' );
+		if ( ( ! empty( $_SERVER['HTTPS'] ) && 'off' !== strtolower( (string) $_SERVER['HTTPS'] ) )
+			|| 'https' === strtolower( (string) ( $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '' ) ) ) {
+			header( 'Strict-Transport-Security: max-age=31536000' );
+		}
 	}
 }

@@ -11,3 +11,7 @@ uploads/*
 !uploads/.htaccess
 sessions/*
 !sessions/.htaccess
+
+# Published plugin release zips and their manifest (binaries, not source).
+releases/*
+!releases/.htaccess

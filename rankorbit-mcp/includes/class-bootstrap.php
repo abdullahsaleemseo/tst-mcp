@@ -120,6 +120,11 @@ class EMCP_Tools_Bootstrap {
 		// Plan gating: tools outside the verified plan are hidden and refuse to run.
 		EMCP_Tools_Plan_Gate::init();
 
+		// Auto-update: active, licensed sites see updates in the dashboard and
+		// update in one click; the signed zip comes from the license server.
+		require_once EMCP_TOOLS_DIR . 'includes/license/class-updater.php';
+		EMCP_Tools_Updater::init();
+
 		// Boot the MCP Adapter: the official plugin when active, else EMCP's
 		// bundled fallback copy. The banner recommends the official plugin.
 		// Even with no adapter at all EMCP still loads; only the MCP server is

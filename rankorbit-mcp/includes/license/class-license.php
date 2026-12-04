@@ -231,6 +231,35 @@ final class EMCP_Tools_License {
 		return array( false, self::message_for( $p ) );
 	}
 
+	/**
+	 * Ask the license server whether a newer plugin version exists. Returns the
+	 * verified update payload (version, package, requires, tested, changelog...)
+	 * or null when there is no key, the site is not active, the server can't be
+	 * reached, or the answer fails signature/binding checks. Only an active,
+	 * activated license is ever offered an update (the server enforces this).
+	 *
+	 * @param string $version The plugin's current version.
+	 * @return array<string,mixed>|null
+	 */
+	public static function check_update( string $version ): ?array {
+		if ( ! self::is_active() ) {
+			return null;
+		}
+		$opt = self::option();
+		if ( '' === $opt['key'] ) {
+			return null;
+		}
+		$r = self::request( 'update-check', $opt['key'], array( 'version' => $version ) );
+		if ( null === $r['payload'] ) {
+			return null;
+		}
+		$p = $r['payload'];
+		if ( true !== ( $p['ok'] ?? false ) ) {
+			return null;
+		}
+		return $p;
+	}
+
 	/** Daily WP-Cron callback. */
 	public static function cron_check(): void {
 		self::validate();
@@ -286,7 +315,7 @@ final class EMCP_Tools_License {
 	 *
 	 * @return array{payload:?array, signed:?array, error:string}
 	 */
-	private static function request( string $action, string $key ): array {
+	private static function request( string $action, string $key, array $extra = array() ): array {
 		self::save( array( 'last_attempt' => time() ) );
 		$nonce    = wp_generate_password( 32, false, false );
 		$domain   = self::site_domain();
@@ -300,10 +329,13 @@ final class EMCP_Tools_License {
 					'Accept'       => 'application/json',
 				),
 				'body'        => wp_json_encode(
-					array(
-						'license_key' => $key,
-						'domain'      => $domain,
-						'nonce'       => $nonce,
+					array_merge(
+						$extra,
+						array(
+							'license_key' => $key,
+							'domain'      => $domain,
+							'nonce'       => $nonce,
+						)
 					)
 				),
 				'user-agent'  => 'TST-MCP/' . ( defined( 'EMCP_TOOLS_VERSION' ) ? EMCP_TOOLS_VERSION : '0' ) . '; ' . home_url( '/' ),

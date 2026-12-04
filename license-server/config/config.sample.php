@@ -25,6 +25,17 @@ return array(
 	// Goes into every signed response so the plugin can check who signed it.
 	'server_id'   => 'mcp.trickysofttech.com',
 
+	// Public base URL of this license server's public/ folder, as the plugin
+	// reaches it (no trailing slash). Used to build plugin download links.
+	'public_base_url' => 'https://mcp.trickysofttech.com/license',
+
+	// Plugin auto-update releases. Keep the dir OUTSIDE public_html. Publish a
+	// new version with bin/publish-release.php (it writes manifest.json here).
+	'releases'    => array(
+		'dir'      => __DIR__ . '/../releases',
+		'manifest' => __DIR__ . '/../releases/manifest.json',
+	),
+
 	// Refuse plain-HTTP API calls (keep true in production).
 	'require_https' => true,
 
