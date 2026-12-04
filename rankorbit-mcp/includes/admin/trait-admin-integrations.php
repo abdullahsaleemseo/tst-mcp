@@ -459,6 +459,10 @@ trait EMCP_Tools_Admin_Integrations_Trait {
 	 * @return string Badge text, or '' when the tool is available.
 	 */
 	public static function requirement_badge( array $tool ): string {
+		if ( ! empty( $tool['plan_required'] ) && class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+			/* translators: %s: plan name (Standard, Premium) */
+			return sprintf( __( '%s plan', 'emcp-tools' ), EMCP_Tools_Plan_Gate::plan_label( (string) $tool['plan_required'] ) );
+		}
 		$name = isset( $tool['requires']['name'] ) ? (string) $tool['requires']['name'] : '';
 		if ( '' !== $name ) {
 			/* translators: %s: the name of a required plugin or theme */

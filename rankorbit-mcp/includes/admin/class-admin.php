@@ -461,13 +461,14 @@ class EMCP_Tools_Admin {
 	 */
 	public function add_settings_page(): void {
 		if ( ! current_user_can( EMCP_Tools_Management_Access::CAPABILITY ) ) { return; }
+		$emcp_wl               = class_exists( 'EMCP_Tools_White_Label' );
 		$this->hook_suffixes[] = add_menu_page(
 			__( 'TST MCP', 'emcp-tools' ),
-			__( 'TST MCP', 'emcp-tools' ),
+			$emcp_wl ? EMCP_Tools_White_Label::menu_label() : __( 'TST MCP', 'emcp-tools' ),
 			EMCP_Tools_Management_Access::CAPABILITY,
 			self::PAGE_SLUG,
 			array( $this, 'render_page' ),
-			EMCP_TOOLS_URL . 'assets/img/icon-xs.png',
+			$emcp_wl ? EMCP_Tools_White_Label::menu_icon() : EMCP_TOOLS_URL . 'assets/img/icon-xs.png',
 			58
 		);
 
@@ -1027,6 +1028,24 @@ class EMCP_Tools_Admin {
 		}
 		unset( $emcp_pro_cat );
 
+		// TST MCP plan gating: a tool outside the verified plan is shown locked with
+		// the plan it needs. Its stored on/off choice is not touched, so it comes
+		// back as it was after an upgrade.
+		if ( class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+			foreach ( $catalog as &$emcp_plan_cat ) {
+				foreach ( (array) ( $emcp_plan_cat['tools'] ?? array() ) as $emcp_slug => $emcp_tool ) {
+					if ( EMCP_Tools_Plan_Gate::allows( (string) $emcp_slug ) ) {
+						continue;
+					}
+					$emcp_required = EMCP_Tools_Plan_Gate::required_plan( (string) $emcp_slug );
+					$emcp_plan_cat['tools'][ $emcp_slug ]['available']        = false;
+					$emcp_plan_cat['tools'][ $emcp_slug ]['plan_required']    = $emcp_required;
+					$emcp_plan_cat['tools'][ $emcp_slug ]['unavailable_note'] = EMCP_Tools_Plan_Gate::upgrade_message( $emcp_required );
+				}
+			}
+			unset( $emcp_plan_cat );
+		}
+
 		return $catalog;
 	}
 
@@ -1079,6 +1098,10 @@ class EMCP_Tools_Admin {
 	 */
 	public function get_enabled_tool_count(): int {
 		$all = $this->get_available_tool_slugs();
+		// Tools outside the plan cannot run, whatever their toggle says.
+		if ( class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+			$all = array_diff( $all, array_keys( EMCP_Tools_Plan_Gate::locked( $all ) ) );
+		}
 
 		$disabled = get_option( self::OPTION_DISABLED_TOOLS, array() );
 		if ( ! is_array( $disabled ) ) {
@@ -1096,6 +1119,11 @@ class EMCP_Tools_Admin {
 	 * @return int Total number of tools.
 	 */
 	public function get_total_tool_count(): int {
-		return count( $this->get_available_tool_slugs() );
+		$all = $this->get_available_tool_slugs();
+		// Counts the tools this plan includes (locked ones are not "disabled").
+		if ( class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+			$all = array_diff( $all, array_keys( EMCP_Tools_Plan_Gate::locked( $all ) ) );
+		}
+		return count( $all );
 	}
 }

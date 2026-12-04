@@ -109,10 +109,16 @@ class EMCP_Tools_Bootstrap {
 		// check run (kill switch).
 		require_once EMCP_TOOLS_DIR . 'includes/license/class-license.php';
 		EMCP_Tools_License::init();
+		// White-label (Premium / Custom plans) also brands the License screen while paused.
+		require_once EMCP_TOOLS_DIR . 'includes/license/class-plan-gate.php';
+		require_once EMCP_TOOLS_DIR . 'includes/license/class-white-label.php';
+		EMCP_Tools_White_Label::init();
 		if ( ! EMCP_Tools_License::is_active() ) {
 			EMCP_Tools_License::register_locked_endpoint();
 			return;
 		}
+		// Plan gating: tools outside the verified plan are hidden and refuse to run.
+		EMCP_Tools_Plan_Gate::init();
 
 		// Boot the MCP Adapter: the official plugin when active, else EMCP's
 		// bundled fallback copy. The banner recommends the official plugin.

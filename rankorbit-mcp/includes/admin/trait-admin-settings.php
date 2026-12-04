@@ -739,6 +739,10 @@ trait EMCP_Tools_Admin_Settings_Trait {
 			}
 			// Hidden builder tools keep their settings when another builder is selected.
 			$visible = $this->get_available_tool_slugs();
+			// Tools outside the plan have no checkbox to post: keep their stored state.
+			if ( class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+				$visible = array_values( array_diff( $visible, array_keys( EMCP_Tools_Plan_Gate::locked( $visible ) ) ) );
+			}
 			$hidden = array_diff( $all_tools, $visible );
 			$previous = (array) get_option( self::OPTION_DISABLED_TOOLS, array() );
 			return array_values( array_unique( array_merge(

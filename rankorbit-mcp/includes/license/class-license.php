@@ -446,7 +446,7 @@ final class EMCP_Tools_License {
 									'id'      => null,
 									'error'   => array(
 										'code'    => -32001,
-										'message' => 'TST MCP is paused on this site: ' . wp_strip_all_tags( self::state()['reason'] ) . ' A site administrator can fix this under TST MCP > License.',
+										'message' => self::brand_text( 'TST MCP is paused on this site: ' . wp_strip_all_tags( self::state()['reason'] ) . ' A site administrator can fix this under TST MCP > License.' ),
 									),
 								),
 								403
@@ -461,6 +461,11 @@ final class EMCP_Tools_License {
 	/**
 	 * Best-effort slot release when the plugin is deleted (called by the uninstaller).
 	 */
+	/** White-label name for plain (non-gettext) text. */
+	private static function brand_text( string $text ): string {
+		return class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::rebrand( $text ) : $text;
+	}
+
 	public static function release_on_uninstall(): void {
 		$opt = self::option();
 		if ( '' === $opt['key'] ) {

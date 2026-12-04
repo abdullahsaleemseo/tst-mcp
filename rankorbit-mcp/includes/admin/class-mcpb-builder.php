@@ -48,7 +48,7 @@ class EMCP_Tools_Mcpb_Builder {
 			// manifest `name`, so a fixed name makes each install silently
 			// overwrite the previous site's bundle. See #86.
 			'name'             => '' !== $slug ? 'emcp-tools-' . $slug : 'emcp-tools',
-			'display_name'     => sprintf( 'TST MCP - %s', $host ),
+			'display_name'     => sprintf( '%s - %s', class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::name() : 'TST MCP', $host ),
 			'version'          => $version,
 			'description'      => sprintf( 'Connect Claude Desktop to %s for Elementor and WordPress management via MCP.', $host ),
 			'author'           => array( 'name' => 'MSR Builds' ),

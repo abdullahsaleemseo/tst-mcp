@@ -304,7 +304,7 @@ class EMCP_Tools_Plugin {
 			'mcp',                                                    // route_namespace
 			'tst-mcp-server',                                         // route
 			__( 'TST MCP Server', 'emcp-tools' ),                     // server_name
-			EMCP_Tools_Site_Context::server_instructions(),         // description (base + env + profile + site context)
+			self::server_description(),                               // description (base + env + profile + site context + plan; white-label name)
 			'v' . EMCP_TOOLS_VERSION,                              // version
 			array( \WP\MCP\Transport\HttpTransport::class ),          // transports
 			null,                                                     // error_handler (use default)
@@ -317,6 +317,19 @@ class EMCP_Tools_Plugin {
 				? array( 'EMCP_Tools_OAuth_Bearer', 'permission_callback' )
 				: null                                                // transport_permission_callback
 		);
+	}
+
+	/**
+	 * MCP server instructions: the site context, plus the plan line (TST MCP
+	 * license), with the white-label name applied.
+	 */
+	private static function server_description(): string {
+		$text = EMCP_Tools_Site_Context::server_instructions();
+		$plan = class_exists( 'EMCP_Tools_Plan_Gate' ) ? EMCP_Tools_Plan_Gate::instructions() : '';
+		if ( '' !== $plan ) {
+			$text = rtrim( $text ) . "\n\n" . $plan;
+		}
+		return class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::rebrand( $text ) : $text;
 	}
 
 	/**

@@ -79,8 +79,8 @@ class EMCP_Tools_Upgrade_Notice {
 
 		$upgrade_url = function_exists( 'emcp_tools_upgrade_url' )
 			? emcp_tools_upgrade_url()
-			: 'https://mcp.trickysofttech.com';
-		$docs_url    = 'https://mcp.trickysofttech.com';
+			: ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' );
+		$docs_url    = ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' );
 		$nonce       = wp_create_nonce( self::NONCE_ACTION );
 		?>
 

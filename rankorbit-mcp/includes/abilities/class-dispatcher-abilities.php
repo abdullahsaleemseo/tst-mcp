@@ -168,6 +168,11 @@ class EMCP_Tools_Dispatcher_Abilities {
 		$name = (string) ( $input['name'] ?? '' );
 		$args = (array) ( $input['arguments'] ?? array() );
 
+		// TST MCP: a tool outside the plan says so instead of "unknown".
+		$plan_error = ( '' !== $name && class_exists( 'EMCP_Tools_Plan_Gate' ) ) ? EMCP_Tools_Plan_Gate::error( $name ) : null;
+		if ( null !== $plan_error ) {
+			return $plan_error;
+		}
 		if ( '' === $name || ! in_array( $name, $this->active_names(), true ) ) {
 			return new \WP_Error( 'tool_unavailable', __( 'Unknown or disabled tool.', 'emcp-tools' ) );
 		}

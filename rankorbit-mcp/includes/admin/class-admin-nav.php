@@ -62,14 +62,18 @@ final class EMCP_Tools_Admin_Nav {
 		}
 		$this->entries = array_values( (array) apply_filters( 'emcp_tools_admin_nav', $this->entries ) );
 
-		$this->footer[] = array(
-			'id'       => 'help',
-			'label'    => __( 'Get help', 'emcp-tools' ),
-			'icon'     => 'life-buoy',
-			'url'      => 'https://mcp.trickysofttech.com',
-			'external' => true,
-			'badge'    => null,
-		);
+		// White-label can point "Get help" at the agency, or leave it out.
+		$help = class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::help_url() : 'https://mcp.trickysofttech.com';
+		if ( '' !== $help ) {
+			$this->footer[] = array(
+				'id'       => 'help',
+				'label'    => __( 'Get help', 'emcp-tools' ),
+				'icon'     => 'life-buoy',
+				'url'      => $help,
+				'external' => true,
+				'badge'    => null,
+			);
+		}
 		if ( in_array( 'changelog', $visible_tabs, true ) ) {
 			$this->footer[] = array(
 				'id'       => 'changelog',

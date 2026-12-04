@@ -155,7 +155,7 @@ register_deactivation_hook( __FILE__, array( 'EMCP_Tools_Deactivator', 'run' ) )
  */
 if ( ! function_exists( 'emcp_tools_upgrade_url' ) ) {
 	function emcp_tools_upgrade_url(): string {
-		return 'https://mcp.trickysofttech.com';
+		return class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com';
 	}
 }
 

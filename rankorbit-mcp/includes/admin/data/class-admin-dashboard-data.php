@@ -342,7 +342,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 				'icon'  => 'life-buoy',
 				'title' => __( 'TST MCP support', 'emcp-tools' ),
 				'desc'  => __( 'Questions about this plugin? Contact TST MCP', 'emcp-tools' ),
-				'url'   => 'https://mcp.trickysofttech.com',
+				'url'   => ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' ),
 			),
 		);
 	}
@@ -375,7 +375,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 			'attention'  => self::attention(),
 			'features'   => $this->features(),
 			'videos'     => self::videos(),
-			'tutorials'  => self::TUTORIALS,
+			'tutorials'  => class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( self::TUTORIALS ) : self::TUTORIALS,
 			'help'       => self::help(),
 			// TST MCP: EMCP Cloud is removed, so the dashboard shows no Cloud panel.
 			'cloud'      => null,

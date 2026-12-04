@@ -69,6 +69,10 @@ class EMCP_Tools_Schema_Compat {
 			$readonly = ! empty( $args['meta']['annotations']['readonly'] );
 			$output   = ( isset( $args['output_schema'] ) && is_array( $args['output_schema'] ) ) ? $args['output_schema'] : null;
 			$args['execute_callback'] = self::wrap_execute_callback( $args['execute_callback'], $name, $readonly, $output );
+			// TST MCP plan gating: outermost, so a tool outside the verified plan never runs.
+			if ( class_exists( 'EMCP_Tools_Plan_Gate' ) ) {
+				$args['execute_callback'] = EMCP_Tools_Plan_Gate::wrap( $args['execute_callback'], $name );
+			}
 		}
 
 		return wp_register_ability( $name, $args );

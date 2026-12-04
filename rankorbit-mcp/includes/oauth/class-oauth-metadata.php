@@ -209,7 +209,7 @@ class EMCP_Tools_OAuth_Metadata {
 			'authorization_servers'    => array( self::issuer() ),
 			'bearer_methods_supported' => array( 'header' ),
 			'scopes_supported'         => array( EMCP_Tools_OAuth_Server::SCOPE ),
-			'resource_documentation'   => 'https://mcp.trickysofttech.com',
+			'resource_documentation'   => ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' ),
 		);
 	}
 

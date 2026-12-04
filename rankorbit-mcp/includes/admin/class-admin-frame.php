@@ -86,7 +86,7 @@ final class EMCP_Tools_Admin_Frame {
 				'title' => __( 'TST MCP Cloud is live.', 'emcp-tools' ),
 				'text'  => __( 'Back up, sync and sell your blocks, widgets and snippets across every site you run.', 'emcp-tools' ),
 				'cta'   => __( 'Explore Cloud', 'emcp-tools' ),
-				'url'   => 'https://mcp.trickysofttech.com',
+				'url'   => ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' ),
 			),
 		);
 		if ( $show_upgrade ) {
@@ -127,7 +127,7 @@ final class EMCP_Tools_Admin_Frame {
 			'title' => __( 'Join the TST MCP community.', 'emcp-tools' ),
 			'text'  => __( 'Share builds, get help and hear about releases first in our Facebook group.', 'emcp-tools' ),
 			'cta'   => __( 'Join the group', 'emcp-tools' ),
-			'url'   => 'https://mcp.trickysofttech.com',
+			'url'   => ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' ),
 		);
 		return $list;
 	}
@@ -195,7 +195,8 @@ final class EMCP_Tools_Admin_Frame {
 		// A div, not <aside>: the frame sits inside core's role="main" (#wpbody-content),
 		// where a nested complementary landmark is an accessibility error.
 		$html  = '<div class="eui-frame__sidebar" id="emcp-frame-sidebar">';
-		$html .= '<div class="eui-frame-brand"><img class="eui-frame-brand__logo" src="' . esc_url( EMCP_TOOLS_URL . 'assets/img/icon-sm.png' ) . '" alt="" width="32" height="32">'
+		$emcp_logo = class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::logo_url( 'sm' ) : EMCP_TOOLS_URL . 'assets/img/icon-sm.png';
+		$html     .= '<div class="eui-frame-brand">' . ( '' !== $emcp_logo ? '<img class="eui-frame-brand__logo" src="' . esc_url( $emcp_logo ) . '" alt="" width="32" height="32">' : '' )
 			. '<span class="eui-frame-brand__text"><span class="eui-frame-brand__name">' . esc_html__( 'TST MCP', 'emcp-tools' ) . '</span>'
 			. '<span class="eui-frame-brand__version eui-mono">v' . esc_html( $version ) . '</span></span></div>';
 		$html .= '<button type="button" class="eui-frame-search" data-emcp-palette-open>' . EMCP_Tools_Admin_Icons::svg( 'search', 16 )

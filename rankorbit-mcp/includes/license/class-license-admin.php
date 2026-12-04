@@ -39,7 +39,8 @@ final class EMCP_Tools_License_Admin {
 			return;
 		}
 		// Locked: the plugin's only page.
-		add_menu_page( __( 'TST MCP', 'emcp-tools' ), __( 'TST MCP', 'emcp-tools' ), self::CAPABILITY, self::PAGE, array( __CLASS__, 'render' ), EMCP_TOOLS_URL . 'assets/img/icon-xs.png', 58 );
+		$wl = class_exists( 'EMCP_Tools_White_Label' );
+		add_menu_page( __( 'TST MCP', 'emcp-tools' ), $wl ? EMCP_Tools_White_Label::menu_label() : __( 'TST MCP', 'emcp-tools' ), self::CAPABILITY, self::PAGE, array( __CLASS__, 'render' ), $wl ? EMCP_Tools_White_Label::menu_icon() : EMCP_TOOLS_URL . 'assets/img/icon-xs.png', 58 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'locked_menu_icon_style' ) );
 	}
 
@@ -62,6 +63,22 @@ final class EMCP_Tools_License_Admin {
 			'count' => null,
 		);
 		return $entries;
+	}
+
+	/** Server messages (not gettext) with the white-label name applied. */
+	private static function brand( string $text ): string {
+		return class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::rebrand( $text ) : $text;
+	}
+
+	/** What a plan includes, in one sentence. */
+	public static function plan_summary( string $plan ): string {
+		$summaries = array(
+			'basic'    => __( 'SEO (Yoast, Rank Math), Schema, Elementor and Gutenberg page building, content, media, History and undo. Upgrade to Standard for all plugin and theme integrations and SEO audits.', 'emcp-tools' ),
+			'standard' => __( 'Everything in Basic, plus all plugin and theme integrations (ACF, WooCommerce, Kadence, Astra and more), SEO and accessibility audits, backups, plugins, themes and users. Upgrade to Premium for advanced tools and white label.', 'emcp-tools' ),
+			'premium'  => __( 'Everything in Standard, plus advanced tools (filesystem, database / SQL, WP-CLI, custom code) and white label.', 'emcp-tools' ),
+			'custom'   => __( 'Every tool and feature.', 'emcp-tools' ),
+		);
+		return $summaries[ $plan ] ?? $summaries['basic'];
 	}
 
 	public static function action_link( $links ): array {
@@ -107,7 +124,7 @@ final class EMCP_Tools_License_Admin {
 			printf(
 				'<div class="notice notice-warning"><p><strong>%s</strong> %s <a href="%s">%s</a></p></div>',
 				esc_html__( 'TST MCP is paused.', 'emcp-tools' ),
-				esc_html( $s['reason'] ),
+				esc_html( self::brand( $s['reason'] ) ),
 				esc_url( self::url() ),
 				esc_html__( 'Open License', 'emcp-tools' )
 			);
@@ -168,18 +185,24 @@ final class EMCP_Tools_License_Admin {
 		?>
 		<div class="wrap tst-license">
 			<div class="tst-license__head">
-				<img src="<?php echo esc_url( EMCP_TOOLS_URL . 'assets/img/icon-sm.png' ); ?>" alt="" width="48" height="48">
+				<?php $logo = class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::logo_url( 'sm' ) : EMCP_TOOLS_URL . 'assets/img/icon-sm.png'; ?>
+				<?php if ( '' !== $logo ) : ?>
+					<img src="<?php echo esc_url( $logo ); ?>" alt="" width="48" height="48">
+				<?php endif; ?>
 				<div>
 					<h1><?php esc_html_e( 'TST MCP License', 'emcp-tools' ); ?></h1>
-					<p><?php esc_html_e( 'MCP by Tricky Soft Tech', 'emcp-tools' ); ?> · <a href="https://mcp.trickysofttech.com" target="_blank" rel="noopener">mcp.trickysofttech.com</a></p>
+					<?php if ( ! class_exists( 'EMCP_Tools_White_Label' ) || ! EMCP_Tools_White_Label::hide_branding() ) : ?>
+						<p><?php esc_html_e( 'MCP by Tricky Soft Tech', 'emcp-tools' ); ?> · <a href="https://mcp.trickysofttech.com" target="_blank" rel="noopener">mcp.trickysofttech.com</a></p>
+					<?php endif; ?>
 				</div>
 				<?php if ( $active && class_exists( 'EMCP_Tools_Admin' ) ) : ?>
 					<a class="button tst-license__back" href="<?php echo esc_url( admin_url( 'admin.php?page=' . EMCP_Tools_Admin::PAGE_SLUG ) ); ?>"><?php esc_html_e( 'Back to TST MCP', 'emcp-tools' ); ?></a>
 				<?php endif; ?>
 			</div>
+			<hr class="wp-header-end">
 
 			<?php if ( is_array( $notice ) ) : ?>
-				<div class="notice <?php echo $notice['ok'] ? 'notice-success' : 'notice-error'; ?>"><p><?php echo esc_html( (string) $notice['message'] ); ?></p></div>
+				<div class="notice <?php echo $notice['ok'] ? 'notice-success' : 'notice-error'; ?>"><p><?php echo esc_html( self::brand( (string) $notice['message'] ) ); ?></p></div>
 			<?php endif; ?>
 
 			<div class="tst-license__card">
@@ -193,9 +216,9 @@ final class EMCP_Tools_License_Admin {
 						echo esc_html( sprintf( __( 'The license server could not be reached recently. TST MCP keeps working until %s.', 'emcp-tools' ), wp_date( $fmt, $s['grace_until'] ) ) );
 						?>
 					<?php elseif ( $has_key ) : ?>
-						<strong><?php esc_html_e( 'Paused', 'emcp-tools' ); ?></strong> <?php echo esc_html( $s['reason'] ); ?> <?php esc_html_e( 'MCP tools and features are off until the license is active.', 'emcp-tools' ); ?>
+						<strong><?php esc_html_e( 'Paused', 'emcp-tools' ); ?></strong> <?php echo esc_html( self::brand( $s['reason'] ) ); ?> <?php esc_html_e( 'MCP tools and features are off until the license is active.', 'emcp-tools' ); ?>
 					<?php else : ?>
-						<strong><?php esc_html_e( 'Not activated', 'emcp-tools' ); ?></strong> <?php echo esc_html( $s['reason'] ); ?>
+						<strong><?php esc_html_e( 'Not activated', 'emcp-tools' ); ?></strong> <?php echo esc_html( self::brand( $s['reason'] ) ); ?>
 					<?php endif; ?>
 				</div>
 
@@ -205,13 +228,16 @@ final class EMCP_Tools_License_Admin {
 						<tr><th><?php esc_html_e( 'This site', 'emcp-tools' ); ?></th><td><code><?php echo esc_html( EMCP_Tools_License::site_domain() ); ?></code></td></tr>
 						<?php if ( $l ) : ?>
 							<tr><th><?php esc_html_e( 'Plan', 'emcp-tools' ); ?></th><td><?php echo esc_html( $plans[ $l['plan'] ?? '' ] ?? ucfirst( (string) ( $l['plan'] ?? '' ) ) ); ?></td></tr>
+							<?php if ( $active && class_exists( 'EMCP_Tools_Plan_Gate' ) ) : ?>
+								<tr><th><?php esc_html_e( 'Included', 'emcp-tools' ); ?></th><td><?php echo esc_html( self::plan_summary( EMCP_Tools_Plan_Gate::plan() ) ); ?></td></tr>
+							<?php endif; ?>
 							<tr><th><?php esc_html_e( 'Sites used', 'emcp-tools' ); ?></th><td><?php echo esc_html( (int) ( $l['sites_used'] ?? 0 ) . ' / ' . (int) ( $l['site_limit'] ?? 0 ) ); ?> <span class="description"><?php esc_html_e( '(staging, dev and local sites do not count)', 'emcp-tools' ); ?></span></td></tr>
 							<tr><th><?php esc_html_e( 'Expires', 'emcp-tools' ); ?></th><td><?php echo esc_html( empty( $l['expiry_date'] ) ? __( 'Never (lifetime)', 'emcp-tools' ) : wp_date( get_option( 'date_format' ), strtotime( $l['expiry_date'] . ' 23:59:59 UTC' ) ) ); ?></td></tr>
 							<tr><th><?php esc_html_e( 'License status', 'emcp-tools' ); ?></th><td><?php echo esc_html( ucfirst( (string) ( $l['status'] ?? '' ) ) ); ?></td></tr>
 						<?php endif; ?>
 						<tr><th><?php esc_html_e( 'Last verified check', 'emcp-tools' ); ?></th><td><?php echo $s['checked_at'] ? esc_html( wp_date( $fmt, $s['checked_at'] ) ) : '–'; ?></td></tr>
 						<?php if ( '' !== $s['last_error'] ) : ?>
-							<tr><th><?php esc_html_e( 'Last problem', 'emcp-tools' ); ?></th><td class="tst-license__error"><?php echo esc_html( $s['last_error'] ); ?></td></tr>
+							<tr><th><?php esc_html_e( 'Last problem', 'emcp-tools' ); ?></th><td class="tst-license__error"><?php echo esc_html( self::brand( $s['last_error'] ) ); ?></td></tr>
 						<?php endif; ?>
 					</table>
 				<?php endif; ?>

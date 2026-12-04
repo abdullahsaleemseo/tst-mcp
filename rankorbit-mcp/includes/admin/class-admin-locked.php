@@ -125,7 +125,7 @@ final class EMCP_Tools_Admin_Locked {
 			$card,
 			array(
 				'upgrade_url' => function_exists( 'emcp_tools_upgrade_url' ) ? (string) emcp_tools_upgrade_url() : 'https://mcp.trickysofttech.com',
-				'compare_url' => 'https://mcp.trickysofttech.com',
+				'compare_url' => ( class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( 'https://mcp.trickysofttech.com' ) : 'https://mcp.trickysofttech.com' ),
 			)
 		);
 	}
