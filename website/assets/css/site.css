@@ -125,7 +125,11 @@ code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .nav.is-scrolled { background: var(--glass); border-color: var(--border-subtle); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .nav__inner { display: flex; align-items: center; gap: 24px; height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-primary); text-decoration: none !important; }
-.brand img { border-radius: 10px; }
+.brand__logo { height: 36px; width: auto; display: block; border-radius: 0; }
+.brand__logo--dark { display: none; }
+:root[data-theme="dark"] .brand__logo--light { display: none; }
+:root[data-theme="dark"] .brand__logo--dark { display: block; }
+.footer .brand__logo { height: 34px; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand__name { font: 800 18px/1.1 'Sora', sans-serif; letter-spacing: -.02em; }
 .brand__sub { font: 500 11px/1.3 'JetBrains Mono', monospace; color: var(--text-muted); letter-spacing: .02em; }

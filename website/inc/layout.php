@@ -37,7 +37,8 @@ function page_header( string $title, string $description, string $active = '' ):
 	<meta property="og:description" content="<?php echo e( $description ); ?>">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="<?php echo e( site_url() ); ?>">
-	<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+	<link rel="icon" href="assets/img/tst-mcp-icon.png" type="image/png">
+	<link rel="apple-touch-icon" href="assets/img/tst-mcp-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -51,8 +52,8 @@ function page_header( string $title, string $description, string $active = '' ):
 <header class="nav" id="nav">
 	<div class="wrap nav__inner">
 		<a class="brand" href="index.php" aria-label="<?php echo e( $brand ); ?> home">
-			<img src="assets/img/logo-mark.svg" alt="" width="36" height="36">
-			<span class="brand__text"><span class="brand__name"><?php echo e( $brand ); ?></span><span class="brand__sub"><?php echo e( cfg( 'brand_full' ) ); ?></span></span>
+			<img class="brand__logo brand__logo--light" src="assets/img/tst-mcp-logo-light.png" alt="<?php echo e( $brand ); ?>" width="148" height="50">
+			<img class="brand__logo brand__logo--dark" src="assets/img/tst-mcp-logo-dark.png" alt="<?php echo e( $brand ); ?>" width="148" height="50">
 		</a>
 		<nav class="nav__links" id="nav-links" aria-label="Main">
 			<?php foreach ( $nav as $key => $item ) : ?>
@@ -83,8 +84,8 @@ function page_footer(): void {
 	<div class="wrap footer__grid">
 		<div class="footer__brand">
 			<a class="brand" href="index.php">
-				<img src="assets/img/logo-mark.svg" alt="" width="36" height="36">
-				<span class="brand__text"><span class="brand__name"><?php echo e( cfg( 'brand' ) ); ?></span><span class="brand__sub"><?php echo e( cfg( 'brand_full' ) ); ?></span></span>
+				<img class="brand__logo brand__logo--light" src="assets/img/tst-mcp-logo-light.png" alt="<?php echo e( cfg( 'brand' ) ); ?>" width="148" height="50">
+				<img class="brand__logo brand__logo--dark" src="assets/img/tst-mcp-logo-dark.png" alt="<?php echo e( cfg( 'brand' ) ); ?>" width="148" height="50">
 			</a>
 			<p>Let your AI build Elementor pages and handle WordPress SEO, safely, with every change undoable.</p>
 		</div>

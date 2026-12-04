@@ -43,7 +43,7 @@ Screenshot frames show a placeholder until you add the image. Put these files in
 - `history-undo`: the History screen with undo
 - `seo-panel`: Rank Math / Yoast fields filled in by the AI
 
-`assets/img/logo-mark.svg` is the TST MCP mark (also the favicon); replace it with the final logo if you have one.
+The TST MCP logo is in `assets/img/`: `tst-mcp-logo-light.png` (shown in light mode), `tst-mcp-logo-dark.png` (shown in dark mode) and `tst-mcp-icon.png` (the atom mark, used as the favicon). Replace these three files to change the logo.
 The parent logos are `assets/img/tricky-soft-tech-on-light.png` / `-on-dark.png`.
 
 ## Spam protection
