@@ -1,0 +1,7 @@
+# Real settings (prices, numbers, emails, SMTP password, secret): never commit.
+inc/config.php
+
+# Orders, payment screenshots, logs, rate-limit files.
+storage/*
+!storage/.htaccess
+!storage/.gitkeep
