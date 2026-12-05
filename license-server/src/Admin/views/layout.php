@@ -15,7 +15,7 @@ $nav     = array( 'dashboard' => 'Dashboard', 'licenses' => 'Licenses', 'payment
 </head>
 <body>
 <header class="topbar">
-	<a class="brand" href="<?= e( url( 'dashboard' ) ) ?>"><span class="brand-mark">TST</span> MCP <span class="brand-sub">License Admin</span></a>
+	<a class="brand" href="<?= e( url( 'dashboard' ) ) ?>"><img src="assets/logo.png" alt="TST MCP" style="height:30px;width:auto;display:block"><span class="brand-sub">License Admin</span></a>
 	<nav>
 		<?php foreach ( $nav as $page => $label ) : ?>
 			<a href="<?= e( url( $page ) ) ?>" class="<?= ( $current === $page || ( 'license' === $current && 'licenses' === $page ) || ( 'payment' === $current && 'payments' === $page ) ) ? 'active' : '' ?>"><?= e( $label ) ?></a>

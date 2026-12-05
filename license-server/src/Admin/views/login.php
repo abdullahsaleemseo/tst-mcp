@@ -12,7 +12,7 @@ use function TstLicense\Admin\{e, url, csrf_field, take_flashes};
 </head>
 <body class="auth">
 <main class="auth-card">
-	<div class="brand brand-lg"><span class="brand-mark">TST</span> MCP</div>
+	<div class="brand brand-lg"><img src="assets/logo.png" alt="TST MCP" style="height:46px;width:auto;display:block"></div>
 	<p class="muted">License Admin · MCP by Tricky Soft Tech</p>
 	<?php foreach ( take_flashes() as $f ) : ?>
 		<div class="alert alert-<?= e( $f['type'] ) ?>"><?= e( $f['message'] ) ?></div>
