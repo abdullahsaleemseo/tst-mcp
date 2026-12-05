@@ -106,7 +106,7 @@ page_header( '', 'TST MCP lets Claude, ChatGPT and other AI assistants build Ele
 	<div class="wrap">
 		<div class="section__head reveal">
 			<span class="eyebrow">Pricing</span>
-			<h2>Simple yearly plans in PKR</h2>
+			<h2>Simple monthly &amp; yearly plans in PKR</h2>
 			<p><?php echo e( cfg( 'currency_note' ) ); ?></p>
 		</div>
 		<div class="pricing reveal">
