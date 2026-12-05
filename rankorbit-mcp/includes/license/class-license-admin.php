@@ -160,6 +160,13 @@ final class EMCP_Tools_License_Admin {
 				break;
 			case 'check':
 				$result = EMCP_Tools_License::validate();
+				// A manual check should also look for a plugin update right away,
+				// instead of waiting for the daily cron to clear the cached answer.
+				if ( class_exists( 'EMCP_Tools_Updater' ) ) {
+					EMCP_Tools_Updater::flush();
+				} else {
+					delete_site_transient( 'emcp_tools_update_check' );
+				}
 				break;
 			default:
 				$result = array( false, __( 'Unknown action.', 'emcp-tools' ) );
