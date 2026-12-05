@@ -3,7 +3,7 @@
  * Plugin Name:       TST MCP
  * Plugin URI:        https://mcp.trickysofttech.com
  * Description:       TST MCP (MCP by Tricky Soft Tech) connects AI agents (Claude, Cursor, ChatGPT and other MCP clients) to your WordPress site so they can build Elementor pages and manage content through the Model Context Protocol.
- * Version:           3.29.1
+ * Version:           3.29.2
  * Requires at least: 6.9
  * Tested up to:      7.1
  * Requires PHP:      8.1
@@ -95,7 +95,7 @@ if ( EMCP_Tools_Migration::is_legacy_plugin_active() ) {
 }
 
 // Plugin constants.
-define( 'EMCP_TOOLS_VERSION', '3.29.1' );
+define( 'EMCP_TOOLS_VERSION', '3.29.2' );
 define( 'EMCP_TOOLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'EMCP_TOOLS_URL', plugin_dir_url( __FILE__ ) );
 define( 'EMCP_TOOLS_BASENAME', plugin_basename( __FILE__ ) );

@@ -266,6 +266,13 @@ final class EMCP_Tools_License_Admin {
 						<?php endif; ?>
 					</form>
 				<?php endif; ?>
+
+				<?php if ( $active && class_exists( 'EMCP_Tools_White_Label' ) && EMCP_Tools_White_Label::plan_allows() ) : ?>
+					<p class="tst-license__wl-link">
+						<a class="button" href="<?php echo esc_url( EMCP_Tools_White_Label::url() ); ?>"><?php esc_html_e( 'White-label settings', 'emcp-tools' ); ?></a>
+						<span class="description"><?php esc_html_e( 'Change your brand name, logo, or turn white-label on or off. This link stays here even when branding is hidden.', 'emcp-tools' ); ?></span>
+					</p>
+				<?php endif; ?>
 			</div>
 
 			<p class="tst-license__foot description">
