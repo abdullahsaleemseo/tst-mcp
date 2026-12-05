@@ -34,7 +34,7 @@ final class EMCP_Tools_License {
 	 * It is a class constant on purpose: wp-config.php cannot override it.
 	 * Never put the private key here.
 	 */
-	const PUBLIC_KEY = 'REPLACE_WITH_TST_MCP_LICENSE_PUBLIC_KEY';
+	const PUBLIC_KEY = 'Zt39kXxkloscgkdWItu1YchHNWPymAKT6ixJfXre9Zg=';
 
 	/** License API base URL (no trailing slash). */
 	const API_URL = 'https://mcp.trickysofttech.com/license';
