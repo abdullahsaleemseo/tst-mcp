@@ -158,7 +158,7 @@ page_header( 'Payment ' . $order['id'], 'Payment instructions for your TST MCP o
 					<li><strong>Send the screenshot</strong> on WhatsApp, by email, or upload it below.</li>
 					<li><strong>Your license will be active within <?php echo e( $act ); ?>.</strong> We email the key to <?php echo e( $order['email'] ); ?>.</li>
 				</ol>
-			<?php else : ?>
+			<?php elseif ( ! empty( $pay['payoneer']['email'] ) ) : ?>
 				<h2>Pay with Payoneer</h2>
 				<p>Send <strong><?php echo e( $order['amount'] ); ?></strong> (in USD at the current rate) to our Payoneer account. Put your order ID <strong><?php echo e( $order['id'] ); ?></strong> in the payment note.</p>
 				<div class="pay-grid" style="grid-template-columns:1fr">
@@ -175,6 +175,14 @@ page_header( 'Payment ' . $order['id'], 'Payment instructions for your TST MCP o
 					<li><strong>Your license will be active within <?php echo e( $act ); ?>.</strong> We email the key to <?php echo e( $order['email'] ); ?>.</li>
 				</ol>
 				<p class="field__hint" style="margin-top:14px">Can&rsquo;t use Payoneer? <a href="contact.php">Contact us</a> and we will find another way.</p>
+			<?php else : ?>
+				<h2>International payment</h2>
+				<p>For orders outside Pakistan, please <a href="contact.php">contact us</a> or message us on WhatsApp with your order ID <strong><?php echo e( $order['id'] ); ?></strong>, and we will share the payment details and the amount in USD.</p>
+				<ol class="steps-list">
+					<li><strong>Message us</strong> on WhatsApp or by email with your order ID.</li>
+					<li><strong>We send</strong> you the payment details and the USD amount.</li>
+					<li><strong>Your license is active within <?php echo e( $act ); ?></strong> after we receive payment.</li>
+				</ol>
 			<?php endif; ?>
 
 			<div class="hero__ctas" style="margin:24px 0 0">

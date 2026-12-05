@@ -166,6 +166,9 @@ function plan_card( string $id, bool $popular = false ): void {
 		<div class="plan__sites"><?php echo e( $p['sites'] ); ?></div>
 		<div class="plan__price"><?php echo e( $p['price'] ); ?> <?php if ( '' !== (string) $p['period'] ) : ?><small><?php echo e( $p['period'] ); ?></small><?php endif; ?></div>
 		<div class="plan__usd"><?php echo '' !== (string) $p['usd'] ? 'about ' . e( $p['usd'] ) : ''; ?></div>
+		<?php if ( ! empty( $p['price_year'] ) ) : ?>
+			<div class="plan__year">or <?php echo e( $p['price_year'] ); ?> / year<?php echo ! empty( $p['usd_year'] ) ? ' <small>(about ' . e( $p['usd_year'] ) . ')</small>' : ''; ?></div>
+		<?php endif; ?>
 		<p class="plan__desc"><?php echo e( $d['desc'] ); ?></p>
 		<ul>
 			<?php foreach ( $d['plus'] as $line ) : ?><li class="plan__plus"><?php echo e( $line ); ?></li><?php endforeach; ?>

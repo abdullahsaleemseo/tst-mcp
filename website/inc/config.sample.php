@@ -44,10 +44,12 @@ return array(
 	// ------------------------------------------------------------------
 	'currency_note' => 'Prices in Pakistani Rupees (PKR). International customers pay the PKR amount in USD at the current rate via Payoneer.',
 	'plans' => array(
-		'basic'    => array( 'name' => 'Basic',    'sites' => '1 site',   'price' => 'Rs. 0,000', 'period' => '/ year', 'usd' => '' ),
-		'standard' => array( 'name' => 'Standard', 'sites' => '5 sites',  'price' => 'Rs. 0,000', 'period' => '/ year', 'usd' => '' ),
-		'premium'  => array( 'name' => 'Premium',  'sites' => '25 sites', 'price' => 'Rs. 0,000', 'period' => '/ year', 'usd' => '' ),
-		'custom'   => array( 'name' => 'Custom',   'sites' => 'Any number of sites', 'price' => 'Contact us', 'period' => '', 'usd' => '' ),
+		// price/period/usd = the headline (monthly) price; price_year/usd_year = the yearly option
+		// shown under it and offered at checkout. Leave price_year empty to hide the yearly option.
+		'basic'    => array( 'name' => 'Basic',    'sites' => '1 site',   'price' => 'Rs. 0,000', 'period' => '/ month', 'usd' => '', 'price_year' => 'Rs. 00,000',  'usd_year' => '' ),
+		'standard' => array( 'name' => 'Standard', 'sites' => '5 sites',  'price' => 'Rs. 0,000', 'period' => '/ month', 'usd' => '', 'price_year' => 'Rs. 000,000', 'usd_year' => '' ),
+		'premium'  => array( 'name' => 'Premium',  'sites' => '25 sites', 'price' => 'Rs. 0,000', 'period' => '/ month', 'usd' => '', 'price_year' => 'Rs. 000,000', 'usd_year' => '' ),
+		'custom'   => array( 'name' => 'Custom',   'sites' => 'Any number of sites', 'price' => 'Contact us', 'period' => '', 'usd' => '', 'price_year' => '', 'usd_year' => '' ),
 	),
 
 	// ------------------------------------------------------------------

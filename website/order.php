@@ -9,6 +9,7 @@ $v      = array(
 	'name'     => '',
 	'email'    => '',
 	'plan'     => isset( $_GET['plan'] ) && is_string( $_GET['plan'] ) && isset( $plans[ $_GET['plan'] ] ) ? $_GET['plan'] : 'standard',
+	'billing'  => ( isset( $_GET['billing'] ) && 'monthly' === $_GET['billing'] ) ? 'monthly' : 'yearly',
 	'country'  => '',
 	'whatsapp' => '',
 	'website'  => '',
@@ -26,6 +27,7 @@ if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 	$v['whatsapp'] = clean_line( post( 'whatsapp' ), 30 );
 	$v['website']  = clean_line( post( 'website' ), 200 );
 	$v['notes']    = clean_text( post( 'notes' ), 1000 );
+	$v['billing']  = ( 'monthly' === post( 'billing' ) ) ? 'monthly' : 'yearly';
 
 	if ( mb_strlen( $v['name'] ) < 2 ) {
 		$errors['name'] = 'Please enter your name.';
@@ -61,7 +63,10 @@ if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 			'plan'       => $v['plan'],
 			'plan_name'  => $plan['name'],
 			'sites'      => $plan['sites'],
-			'amount'     => trim( $plan['price'] . ' ' . $plan['period'] ),
+			'billing'    => $v['billing'],
+			'amount'     => ( 'yearly' === $v['billing'] && ! empty( $plan['price_year'] ) )
+				? trim( $plan['price_year'] . ' / year' )
+				: trim( $plan['price'] . ' ' . $plan['period'] ),
 			'country'    => $v['country'],
 			'method'     => is_pakistan( $v['country'] ) ? 'JazzCash / Easypaisa' : 'Payoneer',
 			'whatsapp'   => $v['whatsapp'],
@@ -158,6 +163,20 @@ page_header( 'Order', 'Order a TST MCP license: choose your plan and get payment
 					<?php endforeach; ?>
 				</div>
 				<div class="field__hint">Need more sites? <a href="contact.php?plan=custom">Ask for a Custom plan</a>.</div>
+			</div>
+
+			<div class="field">
+				<label id="billing-label">Billing</label>
+				<div class="plan-pick" role="radiogroup" aria-labelledby="billing-label">
+					<label>
+						<input type="radio" name="billing" value="yearly"<?php echo 'monthly' !== $v['billing'] ? ' checked' : ''; ?>>
+						<span>Yearly<small>Save ~2 months vs monthly</small></span>
+					</label>
+					<label>
+						<input type="radio" name="billing" value="monthly"<?php echo 'monthly' === $v['billing'] ? ' checked' : ''; ?>>
+						<span>Monthly<small>Billed every month</small></span>
+					</label>
+				</div>
 			</div>
 
 			<div class="form__row">
