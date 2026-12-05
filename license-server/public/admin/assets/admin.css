@@ -26,6 +26,8 @@ h3 { font-size: .95rem; margin: 1.2rem 0 .5rem; }
 .brand-mark { background: linear-gradient(135deg, var(--brand), #7c3aed); color: #fff; border-radius: 7px; padding: .1rem .45rem; font-size: .95em; }
 .brand-sub { font-weight: 500; color: var(--muted); font-size: .85rem; margin-left: .3rem; }
 .brand-lg { font-size: 1.8rem; }
+.brand img { height: 30px; width: auto; display: block; }
+.brand-lg img, .auth-card .brand img { height: 46px; width: auto; display: block; }
 
 /* Top bar */
 .topbar { display: flex; align-items: center; gap: 1.5rem; padding: .75rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
@@ -136,6 +138,14 @@ body.auth { display: grid; place-items: center; min-height: 100vh; background: l
 
 @media (max-width: 720px) {
 	.container { padding: 1rem; }
+	.topbar { gap: .6rem 1rem; padding: .6rem 1rem; }
+	.brand img { height: 26px; }
+	.brand-sub { display: none; }
+	.topbar nav { order: 3; flex-basis: 100%; }
 	table { display: block; overflow-x: auto; white-space: nowrap; }
 	.page-head { flex-direction: column; }
+}
+@media (max-width: 420px) {
+	.brand img { height: 23px; }
+	.topbar .logout .who { display: none; }
 }

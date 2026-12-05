@@ -10,7 +10,7 @@ $nav     = array( 'dashboard' => 'Dashboard', 'licenses' => 'Licenses', 'payment
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?= e( $title ) ?> · TST MCP Admin</title>
-<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/admin.css?v=2">
 <script src="assets/admin.js" defer></script>
 </head>
 <body>

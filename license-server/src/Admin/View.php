@@ -30,7 +30,7 @@ final class View {
 	/** Minimal page for errors that happen before or outside the normal flow. */
 	public static function render_error( string $message ): string {
 		return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TST MCP Admin</title>'
-			. '<link rel="stylesheet" href="assets/admin.css"></head><body class="auth"><main class="auth-card"><div class="brand brand-lg"><img src="assets/logo.png" alt="TST MCP" style="height:46px;width:auto;display:block"></div>'
+			. '<link rel="stylesheet" href="assets/admin.css?v=2"></head><body class="auth"><main class="auth-card"><div class="brand brand-lg"><img src="assets/logo.png" alt="TST MCP" style="height:46px;width:auto;display:block"></div>'
 			. '<p class="alert alert-error">' . e( $message ) . '</p><p><a href="index.php">Back to the admin panel</a></p></main></body></html>';
 	}
 }

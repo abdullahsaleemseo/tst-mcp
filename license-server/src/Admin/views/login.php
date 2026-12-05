@@ -8,7 +8,7 @@ use function TstLicense\Admin\{e, url, csrf_field, take_flashes};
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Sign in · TST MCP Admin</title>
-<link rel="stylesheet" href="assets/admin.css">
+<link rel="stylesheet" href="assets/admin.css?v=2">
 </head>
 <body class="auth">
 <main class="auth-card">
