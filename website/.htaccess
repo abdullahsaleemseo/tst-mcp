@@ -31,6 +31,19 @@ DirectoryIndex index.php
 	ExpiresByType image/jpeg "access plus 30 days"
 </IfModule>
 
+# Never cache PHP-generated pages: edits appear at once, and order/payment
+# pages (CSRF tokens, sessions) are never served stale. Static assets above
+# stay cached for speed.
+<IfModule LiteSpeed>
+	RewriteEngine On
+	RewriteRule (\.php$|^$) - [E=Cache-Control:no-cache]
+</IfModule>
+<IfModule mod_headers.c>
+	<FilesMatch "\.php$">
+		Header always set Cache-Control "no-cache, no-store, must-revalidate"
+	</FilesMatch>
+</IfModule>
+
 # Upload limit for payment screenshots (if the host allows it here).
 <IfModule mod_php.c>
 	php_value upload_max_filesize 6M
