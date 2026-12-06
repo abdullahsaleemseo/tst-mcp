@@ -12,9 +12,75 @@ declare(strict_types=1);
  * @param string $description Meta description.
  * @param string $active      Nav item to mark: home | pricing | contact.
  */
-function page_header( string $title, string $description, string $active = '' ): void {
+/** Digits-only from a price string, e.g. "Rs. 2,999" -> "2999". */
+function price_number( $value ): string {
+	return (string) preg_replace( '/[^0-9]/', '', (string) $value );
+}
+
+function page_header( string $title, string $description, string $active = '', array $opts = array() ): void {
 	$brand     = (string) cfg( 'brand' );
 	$full_title = '' !== $title ? $title . ' | ' . $brand : $brand . ' | ' . cfg( 'brand_full' );
+
+	// --- SEO / GEO: canonical, robots, Open Graph image ---
+	$canon_path = $opts['canonical'] ?? basename( (string) ( $_SERVER['SCRIPT_NAME'] ?? 'index.php' ) );
+	if ( 'index.php' === $canon_path ) {
+		$canon_path = '';
+	}
+	$canonical   = site_url( $canon_path );
+	$og_image    = site_url( $opts['og_image'] ?? 'assets/img/og-default.jpg' );
+	$no_index    = (bool) cfg( 'seo_noindex', true ); // Keep the site out of search until launch. Set 'seo_noindex' => false to go live.
+	$txn_page    = in_array( $canon_path, array( 'order.php', 'payment.php', 'thank-you.php' ), true );
+	$robots      = ( $no_index || $txn_page ) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+	// --- Sitewide structured data (schema.org) ---
+	$wa     = preg_replace( '/[^0-9]/', '', (string) cfg( 'whatsapp' ) );
+	$org_id = site_url() . '/#organization';
+	$web_id = site_url() . '/#website';
+	$schema = array(
+		array(
+			'@type'  => 'Organization',
+			'@id'    => $org_id,
+			'name'   => cfg( 'parent_name' ),
+			'url'    => cfg( 'parent_url' ),
+			'logo'   => array( '@type' => 'ImageObject', 'url' => site_url( 'assets/img/tricky-soft-tech-on-light.png' ) ),
+			'brand'  => cfg( 'brand_full' ),
+			'contactPoint' => array( array(
+				'@type'             => 'ContactPoint',
+				'contactType'       => 'customer support',
+				'telephone'         => '' !== $wa ? '+' . $wa : '',
+				'email'             => cfg( 'admin_email' ),
+				'areaServed'        => 'PK',
+				'availableLanguage' => array( 'English', 'Urdu' ),
+			) ),
+		),
+		array(
+			'@type'       => 'WebSite',
+			'@id'         => $web_id,
+			'url'         => site_url() . '/',
+			'name'        => cfg( 'brand' ),
+			'description' => $description,
+			'inLanguage'  => 'en',
+			'publisher'   => array( '@id' => $org_id ),
+		),
+		array(
+			'@type'     => 'WebPage',
+			'@id'       => $canonical . '#webpage',
+			'url'       => $canonical,
+			'name'      => $full_title,
+			'description' => $description,
+			'isPartOf'  => array( '@id' => $web_id ),
+			'inLanguage' => 'en',
+		),
+	);
+	if ( ! empty( $opts['schema'] ) && is_array( $opts['schema'] ) ) {
+		foreach ( $opts['schema'] as $node ) {
+			$schema[] = $node;
+		}
+	}
+	$schema_json = json_encode(
+		array( '@context' => 'https://schema.org', '@graph' => $schema ),
+		JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+	);
 	$nav       = array(
 		'home'    => array( 'index.php', 'Home' ),
 		'features' => array( 'index.php#features', 'Features' ),
@@ -32,11 +98,24 @@ function page_header( string $title, string $description, string $active = '' ):
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?php echo e( $full_title ); ?></title>
 	<meta name="description" content="<?php echo e( $description ); ?>">
+	<meta name="robots" content="<?php echo e( $robots ); ?>">
+	<meta name="author" content="<?php echo e( cfg( 'parent_name' ) ); ?>">
 	<meta name="theme-color" content="#5B5FEF">
+	<link rel="canonical" href="<?php echo e( $canonical ); ?>">
+	<meta property="og:site_name" content="<?php echo e( $brand ); ?>">
 	<meta property="og:title" content="<?php echo e( $full_title ); ?>">
 	<meta property="og:description" content="<?php echo e( $description ); ?>">
 	<meta property="og:type" content="website">
-	<meta property="og:url" content="<?php echo e( site_url() ); ?>">
+	<meta property="og:url" content="<?php echo e( $canonical ); ?>">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:image" content="<?php echo e( $og_image ); ?>">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="<?php echo e( $brand . ' — ' . cfg( 'brand_full' ) ); ?>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="<?php echo e( $full_title ); ?>">
+	<meta name="twitter:description" content="<?php echo e( $description ); ?>">
+	<meta name="twitter:image" content="<?php echo e( $og_image ); ?>">
 	<link rel="icon" href="assets/img/tst-mcp-icon.png" type="image/png">
 	<link rel="apple-touch-icon" href="assets/img/tst-mcp-icon.png">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +125,7 @@ function page_header( string $title, string $description, string $active = '' ):
 	<?php if ( ! empty( $ts['site_key'] ) ) : ?>
 		<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 	<?php endif; ?>
+	<script type="application/ld+json"><?php echo $schema_json; ?></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

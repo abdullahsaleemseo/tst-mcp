@@ -21,7 +21,57 @@ $rows = array(
 	'White label (your brand on the plugin)'       => array( 0, 0, 1, 1 ),
 );
 
-page_header( 'Pricing', 'TST MCP plans in PKR: Basic (1 site), Standard (5 sites), Premium (25 sites + white label) and Custom. Pay by JazzCash, Easypaisa or Payoneer.', 'pricing' );
+// --- Structured data: product with per-plan offers + breadcrumb ---
+$plans       = (array) cfg( 'plans', array() );
+$prices      = array();
+$plan_offers = array();
+foreach ( $plans as $slug => $p ) {
+	$num = price_number( $p['price'] ?? '' );
+	if ( '' === $num ) {
+		continue;
+	}
+	$prices[]      = (int) $num;
+	$plan_offers[] = array(
+		'@type'         => 'Offer',
+		'name'          => ( $p['name'] ?? ucfirst( (string) $slug ) ) . ' plan',
+		'description'   => trim( (string) ( $p['sites'] ?? '' ) ),
+		'price'         => $num,
+		'priceCurrency' => 'PKR',
+		'url'           => site_url( 'order.php?plan=' . rawurlencode( (string) $slug ) ),
+		'availability'  => 'https://schema.org/InStock',
+	);
+}
+$pricing_schema = array(
+	'@type'       => 'Product',
+	'@id'         => site_url( 'pricing.php' ) . '#product',
+	'name'        => cfg( 'brand' ),
+	'description' => 'TST MCP license plans in PKR: Basic (1 site), Standard (5 sites), Premium (25 sites with white label) and Custom.',
+	'brand'       => array( '@type' => 'Brand', 'name' => cfg( 'brand_full' ) ),
+	'url'         => site_url( 'pricing.php' ),
+);
+if ( $prices ) {
+	$pricing_schema['offers'] = array(
+		'@type'         => 'AggregateOffer',
+		'priceCurrency' => 'PKR',
+		'lowPrice'      => (string) min( $prices ),
+		'highPrice'     => (string) max( $prices ),
+		'offerCount'    => (string) count( $plan_offers ),
+		'offers'        => $plan_offers,
+	);
+}
+$pricing_breadcrumb = array(
+	'@type'           => 'BreadcrumbList',
+	'itemListElement' => array(
+		array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => site_url() . '/' ),
+		array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Pricing', 'item' => site_url( 'pricing.php' ) ),
+	),
+);
+page_header(
+	'Pricing',
+	'TST MCP plans in PKR: Basic (1 site), Standard (5 sites), Premium (25 sites + white label) and Custom. Monthly or yearly billing, pay by JazzCash, Easypaisa or Payoneer.',
+	'pricing',
+	array( 'canonical' => 'pricing.php', 'schema' => array( $pricing_schema, $pricing_breadcrumb ) )
+);
 ?>
 
 <section class="page-head">

@@ -1,0 +1,45 @@
+# TST MCP (MCP by Tricky Soft Tech)
+
+> TST MCP is a WordPress plugin and MCP (Model Context Protocol) server that lets AI assistants — Claude, ChatGPT, Cursor, VS Code and any other MCP client — build Elementor pages and manage WordPress SEO, content and media in plain language. Every AI change is recorded and can be undone in one click. It is made by Tricky Soft Tech and sold with monthly or yearly plans priced in Pakistani Rupees (PKR).
+
+## What it does
+
+- **Build Elementor pages from a prompt.** The AI creates sections, columns and widgets using your colours, fonts and global styles. You keep full control in the Elementor editor.
+- **Handle SEO automatically.** Titles, meta descriptions, focus keywords, social images and schema markup in Yoast SEO or Rank Math.
+- **Manage content and media.** Write and update posts and pages, manage menus, upload and resize images, and add alt text.
+- **Undo anything.** Every AI edit is recorded in History; roll back one change or a whole session in one click.
+- **Works with your stack.** ACF, Kadence, Astra, GeneratePress, Spectra, forms, redirects and more (Standard plan and above).
+- **White label for agencies.** Put your own brand, logo and menu label on the plugin and hide the vendor branding (Premium plan).
+
+## How it works
+
+1. Choose a plan and complete the short order form.
+2. Pay by JazzCash or Easypaisa (PKR), or Payoneer from abroad, and send the payment screenshot.
+3. The team confirms payment and emails the license key plus the plugin download (usually within a few hours).
+4. Install the plugin, activate the key, and connect Claude, ChatGPT or Cursor over MCP.
+
+## Plans (PKR, monthly — yearly also available)
+
+- **Basic** — 1 site. Core AI tools: Elementor pages, SEO, content, media, History/undo.
+- **Standard** — 5 sites. Adds plugin integrations, block packs, audits, backups, and security scan.
+- **Premium** — 25 sites. Adds custom CSS/JS and code snippets, files/database/WP-CLI tools, and white label.
+- **Custom** — any number of sites; contact the team.
+
+See the pricing page for current amounts in PKR and USD.
+
+## Who it is for
+
+Freelancers, WordPress agencies and business owners in Pakistan and worldwide who want to build pages and do on-page SEO faster using AI, while keeping every change reversible.
+
+## Links
+
+- Home: https://mcp.trickysofttech.com/
+- Pricing: https://mcp.trickysofttech.com/pricing.php
+- Contact / Custom plans: https://mcp.trickysofttech.com/contact.php
+- Parent company (Tricky Soft Tech): https://trickysofttech.com
+
+## Notes
+
+- You use your own AI subscription (Claude, ChatGPT, etc.); TST MCP does not charge for AI usage.
+- MCP (Model Context Protocol) is an open standard that lets AI assistants use well-defined tools; TST MCP turns a WordPress site into an MCP server.
+- Contact: via the website contact form or WhatsApp.

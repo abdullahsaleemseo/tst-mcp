@@ -1,0 +1,40 @@
+# TST MCP — mcp.trickysofttech.com
+# Public marketing pages are open to crawlers; order/payment flow and
+# internal folders are not. (Indexing is also gated by a meta robots tag
+# until launch.)
+
+User-agent: *
+Allow: /
+Disallow: /order.php
+Disallow: /payment.php
+Disallow: /thank-you.php
+Disallow: /inc/
+Disallow: /storage/
+Disallow: /license/
+
+# AI answer engines (GEO) are welcome to read the marketing pages.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mcp.trickysofttech.com/sitemap.xml

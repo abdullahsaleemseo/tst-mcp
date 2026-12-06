@@ -3,7 +3,79 @@ declare(strict_types=1);
 require __DIR__ . '/inc/bootstrap.php';
 
 $act = (string) ( cfg( 'payments' )['activation_time'] ?? 'a few hours' );
-page_header( '', 'TST MCP lets Claude, ChatGPT and other AI assistants build Elementor pages and handle WordPress SEO for you, safely, with every change undoable.', 'home' );
+
+// --- Structured data: software product + offers + FAQ (SEO + GEO) ---
+$plans       = (array) cfg( 'plans', array() );
+$prices      = array();
+$plan_offers = array();
+foreach ( $plans as $slug => $p ) {
+	$num = price_number( $p['price'] ?? '' );
+	if ( '' === $num ) {
+		continue;
+	}
+	$prices[]      = (int) $num;
+	$plan_offers[] = array(
+		'@type'        => 'Offer',
+		'name'         => ( $p['name'] ?? ucfirst( (string) $slug ) ) . ' plan',
+		'price'        => $num,
+		'priceCurrency' => 'PKR',
+		'url'          => site_url( 'pricing.php' ),
+		'availability' => 'https://schema.org/InStock',
+	);
+}
+$app_schema = array(
+	'@type'               => 'SoftwareApplication',
+	'@id'                 => site_url() . '/#software',
+	'name'                => cfg( 'brand' ),
+	'alternateName'       => cfg( 'brand_full' ),
+	'applicationCategory' => 'BusinessApplication',
+	'operatingSystem'     => 'WordPress',
+	'url'                 => site_url() . '/',
+	'description'         => 'A WordPress plugin and MCP server that lets Claude, ChatGPT, Cursor and other AI assistants build Elementor pages and manage WordPress SEO, content and media — with one-click undo for every change.',
+	'featureList'         => array(
+		'Build Elementor pages from a prompt',
+		'SEO with Yoast or Rank Math, including schema',
+		'One-click undo for every AI change',
+		'Content and media management',
+		'Works with ACF, Kadence, Astra, GeneratePress and more',
+		'White-label for agencies',
+	),
+	'publisher'           => array( '@id' => site_url() . '/#organization' ),
+);
+if ( $prices ) {
+	$app_schema['offers'] = array(
+		'@type'         => 'AggregateOffer',
+		'priceCurrency' => 'PKR',
+		'lowPrice'      => (string) min( $prices ),
+		'highPrice'     => (string) max( $prices ),
+		'offerCount'    => (string) count( $plan_offers ),
+		'offers'        => $plan_offers,
+	);
+}
+$faqs = array(
+	array( 'What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI assistants use tools. TST MCP turns your WordPress site into an MCP server, so your AI can read and change the site through safe, well-defined tools.' ),
+	array( 'Which AI assistants work with TST MCP?', 'Any MCP client: Claude (desktop and claude.ai), ChatGPT, Cursor, VS Code, Windsurf and others. You use your own AI subscription; TST MCP does not charge for AI usage.' ),
+	array( 'Do I need Elementor?', 'For page building, yes: Elementor (free or Pro). SEO, content, media and most other tools work on any WordPress site.' ),
+	array( 'How do I pay for TST MCP?', 'In Pakistan: JazzCash or Easypaisa in PKR. From abroad: Payoneer. After ordering you see the payment details; send the screenshot by upload, WhatsApp or email and your license is usually active within ' . $act . '.' ),
+	array( 'Is it safe to let an AI edit my site?', 'Every change is recorded and can be undone. You choose which tools the AI may use, and powerful tools such as files, database and custom code are only on the Premium plan. We still recommend trying big changes on a staging site first.' ),
+	array( 'What happens when my license expires?', 'Your pages and content stay exactly as they are. The AI tools pause until you renew.' ),
+	array( 'Can I move my license to another site?', 'Yes. Deactivate it on the old site from the License screen, then activate it on the new one.' ),
+);
+$faq_schema = array( '@type' => 'FAQPage', '@id' => site_url() . '/#faq', 'mainEntity' => array() );
+foreach ( $faqs as $f ) {
+	$faq_schema['mainEntity'][] = array(
+		'@type'          => 'Question',
+		'name'           => $f[0],
+		'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ),
+	);
+}
+
+page_header(
+	'',
+	'TST MCP is a WordPress plugin and MCP server that lets Claude, ChatGPT and other AI assistants build Elementor pages and handle WordPress SEO for you — safely, with every change undoable. Plans in PKR.',
+	'home',
+	array( 'canonical' => '', 'schema' => array( $app_schema, $faq_schema ) )
+);
 ?>
 
 <section class="hero">

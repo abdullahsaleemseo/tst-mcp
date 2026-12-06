@@ -93,7 +93,28 @@ if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
 }
 
 $is_custom = 'custom' === $v['topic'];
-page_header( $is_custom ? 'Custom plan' : 'Contact us', 'Contact the TST MCP team: Custom plans, questions before buying and license help.', 'contact' );
+
+$contact_schema = array(
+	'@type'       => 'ContactPage',
+	'@id'         => site_url( 'contact.php' ) . '#contactpage',
+	'url'         => site_url( 'contact.php' ),
+	'name'        => 'Contact TST MCP',
+	'description' => 'Contact the TST MCP team about Custom plans, pre-sales questions and license help.',
+	'about'       => array( '@id' => site_url() . '/#organization' ),
+);
+$contact_breadcrumb = array(
+	'@type'           => 'BreadcrumbList',
+	'itemListElement' => array(
+		array( '@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => site_url() . '/' ),
+		array( '@type' => 'ListItem', 'position' => 2, 'name' => 'Contact', 'item' => site_url( 'contact.php' ) ),
+	),
+);
+page_header(
+	$is_custom ? 'Custom plan' : 'Contact us',
+	'Contact the TST MCP team: Custom plans, questions before buying, and license help. Reply by email or WhatsApp.',
+	'contact',
+	array( 'canonical' => 'contact.php', 'schema' => array( $contact_schema, $contact_breadcrumb ) )
+);
 ?>
 
 <section class="page-head">

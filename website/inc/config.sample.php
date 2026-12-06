@@ -17,6 +17,11 @@ return array(
 	'parent_name'  => 'Tricky Soft Tech',
 	'parent_url'   => 'https://trickysofttech.com',
 
+	// SEO: while true, every page carries a <meta name="robots" content="noindex">
+	// tag so the site stays out of Google and other search engines before launch.
+	// Set to false (or remove this line) to go live and allow indexing.
+	'seo_noindex'  => true,
+
 	// Long random string (32+ characters). Signs order links and form tokens.
 	// Generate one with:  php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
 	'secret'       => 'CHANGE-ME-to-a-long-random-string',
