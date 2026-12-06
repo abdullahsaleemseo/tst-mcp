@@ -31,7 +31,7 @@ $app_schema = array(
 	'applicationCategory' => 'BusinessApplication',
 	'operatingSystem'     => 'WordPress',
 	'url'                 => site_url() . '/',
-	'description'         => 'A WordPress plugin and MCP server that lets Claude, ChatGPT, Cursor and other AI assistants build Elementor pages and manage WordPress SEO, content and media — with one-click undo for every change.',
+	'description'         => 'A WordPress MCP server that lets Claude, ChatGPT, Cursor and other AI assistants build Elementor pages and manage WordPress SEO, content and media — with one-click undo for every change.',
 	'featureList'         => array(
 		'Build Elementor pages from a prompt',
 		'SEO with Yoast or Rank Math, including schema',
@@ -53,7 +53,7 @@ if ( $prices ) {
 	);
 }
 $faqs = array(
-	array( 'What is MCP?', 'MCP (Model Context Protocol) is an open standard that lets AI assistants use tools. TST MCP turns your WordPress site into an MCP server, so your AI can read and change the site through safe, well-defined tools.' ),
+	array( 'What is a WordPress MCP server?', 'MCP (Model Context Protocol) is an open standard that lets AI assistants use tools. A WordPress MCP server turns your WordPress site into those tools, so your AI can read and change the site safely. TST MCP is that server: install it, activate your license, and Claude, ChatGPT or Cursor can build pages and manage SEO through well-defined, undoable tools.' ),
 	array( 'Which AI assistants work with TST MCP?', 'Any MCP client: Claude (desktop and claude.ai), ChatGPT, Cursor, VS Code, Windsurf and others. You use your own AI subscription; TST MCP does not charge for AI usage.' ),
 	array( 'Do I need Elementor?', 'For page building, yes: Elementor (free or Pro). SEO, content, media and most other tools work on any WordPress site.' ),
 	array( 'How do I pay for TST MCP?', 'In Pakistan: JazzCash or Easypaisa in PKR. From abroad: Payoneer. After ordering you see the payment details; send the screenshot by upload, WhatsApp or email and your license is usually active within ' . $act . '.' ),
@@ -71,8 +71,8 @@ foreach ( $faqs as $f ) {
 }
 
 page_header(
-	'',
-	'TST MCP is a WordPress plugin and MCP server that lets Claude, ChatGPT and other AI assistants build Elementor pages and handle WordPress SEO for you — safely, with every change undoable. Plans in PKR.',
+	'WordPress MCP Server for Claude & ChatGPT',
+	'TST MCP is a WordPress MCP server that connects Claude, ChatGPT and Cursor to your site — build Elementor pages and handle WordPress SEO in plain words, with every change undoable. Plans in PKR.',
 	'home',
 	array( 'canonical' => '', 'schema' => array( $app_schema, $faq_schema ) )
 );
@@ -83,9 +83,9 @@ page_header(
 	<div class="grid-bg" aria-hidden="true"></div>
 	<div class="wrap hero__grid">
 		<div>
-			<span class="eyebrow"><span class="dot"></span> WordPress plugin + MCP server</span>
+			<span class="eyebrow"><span class="dot"></span> The WordPress MCP server for AI</span>
 			<h1><span class="grad-text">Your AI builds the pages.</span><br>You ship the site.</h1>
-			<p class="lead">TST MCP connects Claude, ChatGPT, Cursor and other AI assistants to your WordPress site. Ask in plain words and the AI builds Elementor pages, writes content and sets up Yoast or Rank Math SEO for you. Every change can be undone in one click.</p>
+			<p class="lead">TST MCP is a <strong>WordPress MCP server</strong> that connects Claude, ChatGPT, Cursor and other AI assistants to your WordPress site. Ask in plain words and the AI builds Elementor pages, writes content and sets up Yoast or Rank Math SEO for you. Every change can be undone in one click.</p>
 			<div class="hero__ctas">
 				<a class="btn btn--primary btn--lg" href="pricing.php">See plans &amp; order <span class="btn__arrow" aria-hidden="true">&rarr;</span></a>
 				<a class="btn btn--secondary btn--lg" href="#how">How it works</a>
@@ -101,6 +101,16 @@ page_header(
 			<div class="tool">&#9656; rankmath-write: title, meta, focus keyword <b>&check;</b></div>
 			<div class="msg msg--ai">Done! The page is live as a draft with 5 Elementor sections, LocalBusiness schema and an SEO score of 86. Want me to add an FAQ section too?</div>
 			<div class="mock__float">&#8634; Undo available<small>12 changes recorded</small></div>
+		</div>
+	</div>
+</section>
+
+<section class="section" id="what-is-mcp" aria-labelledby="what-is-mcp-h">
+	<div class="wrap" style="max-width:860px;margin-inline:auto;text-align:center">
+		<div class="section__head reveal">
+			<span class="eyebrow">WordPress MCP server</span>
+			<h2 id="what-is-mcp-h">What is a WordPress MCP server?</h2>
+			<p>A <strong>WordPress MCP server</strong> turns your website into a set of safe, structured tools that AI assistants can use over the Model Context Protocol (MCP). With TST MCP installed, Claude, ChatGPT, Cursor and any other MCP client connect straight to your WordPress site and build Elementor pages, write posts and pages, manage media and set up Yoast or Rank Math SEO — in plain language. Because it runs as a proper WordPress MCP server rather than copy-pasted code, every AI change is recorded in History and can be undone in one click.</p>
 		</div>
 	</div>
 </section>
@@ -131,7 +141,7 @@ page_header(
 			<p>The AI works inside your real WordPress: you can watch every page it builds and every SEO field it fills in.</p>
 		</div>
 		<div class="shots reveal">
-			<?php screenshot( 'hero-chat', 'AI chat building an Elementor page' ); ?>
+			<?php screenshot( 'hero-chat', 'Claude building an Elementor page through the TST MCP WordPress MCP server' ); ?>
 			<div class="shots__col">
 				<?php screenshot( 'elementor-result', 'The finished page in Elementor' ); ?>
 				<?php screenshot( 'history-undo', 'History screen with one-click undo' ); ?>
@@ -195,7 +205,7 @@ page_header(
 			<h2>Questions, answered</h2>
 		</div>
 		<div class="faq reveal">
-			<details><summary>What is MCP?</summary><p>MCP (Model Context Protocol) is an open standard that lets AI assistants use tools. TST MCP turns your WordPress site into an MCP server, so your AI can read and change the site through safe, well-defined tools.</p></details>
+			<details><summary>What is a WordPress MCP server?</summary><p>MCP (Model Context Protocol) is an open standard that lets AI assistants use tools. A WordPress MCP server turns your WordPress site into those tools, so your AI can read and change the site safely. TST MCP is that server: install it, activate your license, and Claude, ChatGPT or Cursor can build pages and manage SEO through well-defined, undoable tools.</p></details>
 			<details><summary>Which AI assistants work with it?</summary><p>Any MCP client: Claude (desktop and claude.ai), ChatGPT, Cursor, VS Code, Windsurf and others. You use your own AI subscription; TST MCP does not charge for AI usage.</p></details>
 			<details><summary>Do I need Elementor?</summary><p>For page building, yes: Elementor (free or Pro). SEO, content, media and most other tools work on any WordPress site.</p></details>
 			<details><summary>How do I pay?</summary><p>In Pakistan: JazzCash or Easypaisa in PKR. From abroad: Payoneer. After ordering you see the payment details; send the screenshot by upload, WhatsApp or email and your license is usually active within <?php echo e( $act ); ?>.</p></details>

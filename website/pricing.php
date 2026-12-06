@@ -67,8 +67,8 @@ $pricing_breadcrumb = array(
 	),
 );
 page_header(
-	'Pricing',
-	'TST MCP plans in PKR: Basic (1 site), Standard (5 sites), Premium (25 sites + white label) and Custom. Monthly or yearly billing, pay by JazzCash, Easypaisa or Payoneer.',
+	'WordPress MCP Server Pricing',
+	'TST MCP WordPress MCP server plans in PKR: Basic (1 site), Standard (5 sites), Premium (25 sites + white label) and Custom. Monthly or yearly billing, pay by JazzCash, Easypaisa or Payoneer.',
 	'pricing',
 	array( 'canonical' => 'pricing.php', 'schema' => array( $pricing_schema, $pricing_breadcrumb ) )
 );
@@ -79,7 +79,7 @@ page_header(
 	<div class="wrap" style="text-align:center">
 		<span class="eyebrow">Pricing</span>
 		<h1>Pick the plan that <span class="accent-text">fits your sites</span></h1>
-		<p style="margin:0 auto">Yearly licenses in Pakistani Rupees. Order online, pay manually, and get your license key within <?php echo e( $act ); ?>.</p>
+		<p style="margin:0 auto">TST MCP WordPress MCP server licenses in Pakistani Rupees — monthly or yearly. Order online, pay manually, and get your license key within <?php echo e( $act ); ?>.</p>
 	</div>
 </section>
 

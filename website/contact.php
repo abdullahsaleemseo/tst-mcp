@@ -111,7 +111,7 @@ $contact_breadcrumb = array(
 );
 page_header(
 	$is_custom ? 'Custom plan' : 'Contact us',
-	'Contact the TST MCP team: Custom plans, questions before buying, and license help. Reply by email or WhatsApp.',
+	'Contact the TST MCP team about the WordPress MCP server: Custom plans, questions before buying, and license help. Reply by email or WhatsApp.',
 	'contact',
 	array( 'canonical' => 'contact.php', 'schema' => array( $contact_schema, $contact_breadcrumb ) )
 );
