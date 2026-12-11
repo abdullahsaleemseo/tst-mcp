@@ -1,0 +1,675 @@
+{
+    "pack_version": "bk_f2ca391e7d695b36",
+    "generated_at": "2026-12-11T20:01:01+00:00",
+    "knowledge": {
+        "kadence": {
+            "TOP_LEVEL": [
+                "rowlayout",
+                "column",
+                "spacer",
+                "advancedheading",
+                "advancedbtn",
+                "infobox",
+                "iconlist",
+                "icon",
+                "image",
+                "advancedgallery",
+                "testimonials",
+                "accordion",
+                "tabs",
+                "table",
+                "countup",
+                "countdown",
+                "progress-bar",
+                "lottie",
+                "videopopup",
+                "vector",
+                "googlemaps",
+                "tableofcontents",
+                "show-more",
+                "posts",
+                "form",
+                "advanced-form",
+                "header",
+                "navigation",
+                "navigation-link",
+                "off-canvas-trigger",
+                "identity",
+                "search"
+            ],
+            "CATEGORY": {
+                "rowlayout": "layout",
+                "column": "layout",
+                "spacer": "layout",
+                "advancedheading": "content",
+                "advancedbtn": "content",
+                "infobox": "content",
+                "iconlist": "content",
+                "icon": "content",
+                "image": "media",
+                "advancedgallery": "media",
+                "testimonials": "content",
+                "accordion": "content",
+                "tabs": "content",
+                "table": "content",
+                "countup": "content",
+                "countdown": "content",
+                "progress-bar": "content",
+                "lottie": "media",
+                "videopopup": "media",
+                "vector": "media",
+                "googlemaps": "embed",
+                "tableofcontents": "content",
+                "show-more": "layout",
+                "posts": "dynamic",
+                "form": "form",
+                "advanced-form": "form",
+                "header": "header",
+                "navigation": "header",
+                "navigation-link": "header",
+                "off-canvas-trigger": "header",
+                "identity": "header",
+                "search": "header"
+            },
+            "TITLES": {
+                "rowlayout": {
+                    "title": "Row Layout (Section)",
+                    "desc": "A responsive section/row of columns — the primary layout container. Holds kadence/column children."
+                },
+                "column": {
+                    "title": "Section (Column)",
+                    "desc": "A single column inside a Row Layout; accepts any inner blocks. Background, padding, border, flex direction."
+                },
+                "spacer": {
+                    "title": "Spacer / Divider",
+                    "desc": "Vertical spacing and/or a horizontal divider line."
+                },
+                "advancedheading": {
+                    "title": "Advanced Text / Heading",
+                    "desc": "A heading or rich text block. The text is the block content; tag via htmlTag, styling via attributes."
+                },
+                "advancedbtn": {
+                    "title": "Buttons",
+                    "desc": "One or more buttons. Each button is a kadence/singlebtn child."
+                },
+                "infobox": {
+                    "title": "Info Box",
+                    "desc": "An icon/image + title + text + optional learn-more link card."
+                },
+                "iconlist": {
+                    "title": "Icon List",
+                    "desc": "A list of icon + text items. Each item is a kadence/listitem child."
+                },
+                "icon": {
+                    "title": "Icon",
+                    "desc": "One or more icons. Each icon is a kadence/single-icon child."
+                },
+                "image": {
+                    "title": "Advanced Image",
+                    "desc": "An image with ratio, border, shadow, mask, overlay, caption and link options."
+                },
+                "advancedgallery": {
+                    "title": "Advanced Gallery",
+                    "desc": "A grid / masonry / carousel / slider image gallery."
+                },
+                "testimonials": {
+                    "title": "Testimonials",
+                    "desc": "A testimonial grid or carousel. Each testimonial is a kadence/testimonial child."
+                },
+                "accordion": {
+                    "title": "Accordion",
+                    "desc": "Collapsible panes (FAQ-friendly). Panes are added in the editor; optional FAQ schema."
+                },
+                "tabs": {
+                    "title": "Tabs",
+                    "desc": "Tabbed content. Tab titles via the titles attribute; panes are added in the editor."
+                },
+                "table": {
+                    "title": "Table (Advanced)",
+                    "desc": "A styled table. Rows/cells are kadence/table-row -> kadence/table-data children."
+                },
+                "countup": {
+                    "title": "Count Up",
+                    "desc": "An animated number counter with a title, prefix/suffix."
+                },
+                "countdown": {
+                    "title": "Countdown",
+                    "desc": "A countdown timer to a date or evergreen offset."
+                },
+                "progress-bar": {
+                    "title": "Progress Bar",
+                    "desc": "An animated progress/percentage bar."
+                },
+                "lottie": {
+                    "title": "Lottie Animation",
+                    "desc": "A Lottie/JSON animation with playback controls."
+                },
+                "videopopup": {
+                    "title": "Video Popup",
+                    "desc": "A poster image that opens a video in a lightbox."
+                },
+                "vector": {
+                    "title": "Vector / SVG",
+                    "desc": "An inline SVG shape."
+                },
+                "googlemaps": {
+                    "title": "Google Maps",
+                    "desc": "An embedded Google map by location/coords."
+                },
+                "tableofcontents": {
+                    "title": "Table of Contents",
+                    "desc": "An auto-generated table of contents from page headings."
+                },
+                "show-more": {
+                    "title": "Show More",
+                    "desc": "A collapsible height container with a show more/less toggle."
+                },
+                "posts": {
+                    "title": "Posts",
+                    "desc": "A dynamic grid/list of posts (server-rendered)."
+                },
+                "form": {
+                    "title": "Form (classic)",
+                    "desc": "The classic Kadence form; fields live in the fields attribute array."
+                },
+                "advanced-form": {
+                    "title": "Advanced Form",
+                    "desc": "The newer form container; fields are advanced-form-* child blocks bound to a form CPT."
+                },
+                "header": {
+                    "title": "Header (Advanced)",
+                    "desc": "A Kadence header-builder container (theme building)."
+                },
+                "navigation": {
+                    "title": "Navigation (Advanced)",
+                    "desc": "A Kadence advanced navigation container."
+                },
+                "navigation-link": {
+                    "title": "Navigation Link",
+                    "desc": "A link inside an advanced navigation."
+                },
+                "off-canvas-trigger": {
+                    "title": "Off Canvas Trigger",
+                    "desc": "A hamburger/toggle that opens an off-canvas panel."
+                },
+                "identity": {
+                    "title": "Site Identity",
+                    "desc": "Site title/logo + tagline block (header building)."
+                },
+                "search": {
+                    "title": "Search (Advanced)",
+                    "desc": "A Kadence advanced search field/modal."
+                }
+            },
+            "HIGHLIGHT": {
+                "kadence/rowlayout": [
+                    "columns",
+                    "colLayout",
+                    "bgColor",
+                    "bgImg",
+                    "padding",
+                    "maxWidth",
+                    "minHeight",
+                    "verticalAlignment",
+                    "align",
+                    "columnGutter",
+                    "topSep",
+                    "bottomSep",
+                    "htmlTag"
+                ],
+                "kadence/column": [
+                    "background",
+                    "backgroundType",
+                    "textAlign",
+                    "textColor",
+                    "padding",
+                    "borderRadius",
+                    "direction",
+                    "justifyContent",
+                    "verticalAlignment",
+                    "gutter",
+                    "htmlTag"
+                ],
+                "kadence/spacer": [
+                    "spacerHeight",
+                    "hAlign",
+                    "dividerEnable",
+                    "dividerStyle",
+                    "dividerColor",
+                    "dividerWidth",
+                    "dividerHeight"
+                ],
+                "kadence/advancedheading": [
+                    "content",
+                    "htmlTag",
+                    "align",
+                    "color",
+                    "size",
+                    "typography",
+                    "fontWeight",
+                    "link",
+                    "markColor",
+                    "markBG"
+                ],
+                "kadence/advancedbtn": [
+                    "hAlign",
+                    "btnCount",
+                    "orientation",
+                    "widthType",
+                    "typography",
+                    "gap"
+                ],
+                "kadence/infobox": [
+                    "title",
+                    "contentText",
+                    "mediaType",
+                    "mediaIcon",
+                    "mediaImage",
+                    "hAlign",
+                    "titleColor",
+                    "textColor",
+                    "containerBackground",
+                    "link",
+                    "learnMore",
+                    "displayLearnMore"
+                ],
+                "kadence/iconlist": [
+                    "columns",
+                    "iconAlign",
+                    "color",
+                    "listGap",
+                    "listStyles",
+                    "blockAlignment",
+                    "linkColor"
+                ],
+                "kadence/icon": [
+                    "iconCount",
+                    "textAlignment",
+                    "blockAlignment",
+                    "gap",
+                    "verticalAlignment"
+                ],
+                "kadence/image": [
+                    "url",
+                    "alt",
+                    "id",
+                    "align",
+                    "width",
+                    "height",
+                    "ratio",
+                    "useRatio",
+                    "borderRadius",
+                    "link",
+                    "caption",
+                    "showCaption"
+                ],
+                "kadence/advancedgallery": [
+                    "type",
+                    "columns",
+                    "images",
+                    "imageRatio",
+                    "gutter",
+                    "linkTo",
+                    "lightbox",
+                    "captionStyle"
+                ],
+                "kadence/testimonials": [
+                    "style",
+                    "layout",
+                    "columns",
+                    "displayTitle",
+                    "displayContent",
+                    "displayName",
+                    "displayOccupation",
+                    "displayIcon",
+                    "hAlign"
+                ],
+                "kadence/accordion": [
+                    "paneCount",
+                    "titleAlignment",
+                    "textColor",
+                    "linkColor",
+                    "contentBgColor",
+                    "showIcon",
+                    "iconStyle",
+                    "faqSchema",
+                    "columnLayout"
+                ],
+                "kadence/tabs": [
+                    "tabCount",
+                    "layout",
+                    "titles",
+                    "tabAlignment",
+                    "titleColor",
+                    "titleColorActive",
+                    "contentBgColor",
+                    "blockAlignment"
+                ],
+                "kadence/table": [
+                    "columns",
+                    "dataTypography",
+                    "headerTypography",
+                    "backgroundColorEven",
+                    "backgroundColorOdd",
+                    "textAlign",
+                    "isFirstRowHeader",
+                    "enableCaption"
+                ],
+                "kadence/countup": [
+                    "title",
+                    "start",
+                    "end",
+                    "prefix",
+                    "suffix",
+                    "duration",
+                    "numberColor",
+                    "titleColor",
+                    "numberAlign",
+                    "titleAlign"
+                ],
+                "kadence/countdown": [
+                    "countdownType",
+                    "date",
+                    "units",
+                    "timerLayout",
+                    "numberColor",
+                    "labelColor",
+                    "counterAlign"
+                ],
+                "kadence/progress-bar": [
+                    "label",
+                    "progressAmount",
+                    "progressMax",
+                    "progressColor",
+                    "barBackground",
+                    "displayPercent",
+                    "barType",
+                    "hAlign"
+                ],
+                "kadence/lottie": [
+                    "fileSrc",
+                    "fileUrl",
+                    "localFile",
+                    "autoplay",
+                    "loop",
+                    "width",
+                    "align"
+                ],
+                "kadence/videopopup": [
+                    "type",
+                    "url",
+                    "media",
+                    "ratio",
+                    "playBtn",
+                    "maxWidth",
+                    "align"
+                ],
+                "kadence/vector": [
+                    "id",
+                    "maxWidth",
+                    "align",
+                    "margin",
+                    "padding"
+                ],
+                "kadence/googlemaps": [
+                    "location",
+                    "zoom",
+                    "heightDesktop",
+                    "mapType",
+                    "apiType",
+                    "showMarker"
+                ],
+                "kadence/tableofcontents": [
+                    "title",
+                    "allowedHeaders",
+                    "listStyle",
+                    "enableTitle",
+                    "enableToggle",
+                    "containerBackground"
+                ],
+                "kadence/show-more": [
+                    "showHideMore",
+                    "heightDesktop",
+                    "enableFadeOut",
+                    "fadeOutSize"
+                ],
+                "kadence/posts": [
+                    "postType",
+                    "columns",
+                    "postsToShow",
+                    "orderBy",
+                    "order",
+                    "image",
+                    "imageRatio",
+                    "excerpt",
+                    "readmore",
+                    "meta"
+                ],
+                "kadence/form": [
+                    "hAlign",
+                    "submitLabel",
+                    "email",
+                    "redirect",
+                    "style"
+                ],
+                "kadence/advanced-form": [
+                    "id"
+                ],
+                "kadence/header": [
+                    "id"
+                ],
+                "kadence/navigation": [
+                    "id",
+                    "makePost",
+                    "ariaLabel"
+                ],
+                "kadence/navigation-link": [
+                    "label",
+                    "url",
+                    "type",
+                    "target"
+                ],
+                "kadence/off-canvas-trigger": [
+                    "icon",
+                    "iconSize",
+                    "iconColor",
+                    "label"
+                ],
+                "kadence/identity": [
+                    "showSiteTitle",
+                    "showSiteTagline",
+                    "align",
+                    "linkToHomepage"
+                ],
+                "kadence/search": [
+                    "displayStyle",
+                    "showButton",
+                    "inputPlaceholder",
+                    "inputColor"
+                ]
+            },
+            "STRUCTURE": {
+                "kadence/rowlayout": {
+                    "inner": {
+                        "child": "kadence/column",
+                        "count_attr": "columns",
+                        "default_count": 2
+                    },
+                    "container_attrs": {
+                        "colLayout": "equal"
+                    }
+                },
+                "kadence/advancedbtn": {
+                    "inner": {
+                        "child": "kadence/singlebtn",
+                        "default_count": 1
+                    }
+                },
+                "kadence/icon": {
+                    "inner": {
+                        "child": "kadence/single-icon",
+                        "default_count": 1
+                    }
+                },
+                "kadence/iconlist": {
+                    "inner": {
+                        "child": "kadence/listitem",
+                        "default_count": 3
+                    }
+                },
+                "kadence/testimonials": {
+                    "inner": {
+                        "child": "kadence/testimonial",
+                        "default_count": 2
+                    }
+                },
+                "kadence/advancedheading": {
+                    "text": {
+                        "attr": "content",
+                        "tag_attr": "htmlTag",
+                        "tag": "h2",
+                        "class": "kt-adv-heading-wrap"
+                    }
+                },
+                "kadence/tabs": {
+                    "note": "Tab panes are inner blocks added in the editor; set tab titles via the titles attribute. add-block inserts the container only."
+                },
+                "kadence/accordion": {
+                    "note": "Accordion panes are inner blocks added in the editor. add-block inserts the container only."
+                },
+                "kadence/table": {
+                    "note": "Rows/cells are kadence/table-row -> kadence/table-data children, added in the editor. add-block inserts the container only."
+                },
+                "kadence/form": {
+                    "note": "Form fields live in the \"fields\" attribute array (not inner blocks); see the block docs for field shapes."
+                },
+                "kadence/advanced-form": {
+                    "note": "The Advanced Form binds to a form CPT (id attribute) whose fields are advanced-form-* child blocks; author it in the editor."
+                },
+                "kadence/column": {
+                    "container": true
+                }
+            }
+        },
+        "spectra": {
+            "STRUCTURE": {
+                "uagb/buttons": {
+                    "inner": [
+                        {
+                            "name": "uagb/buttons-child"
+                        }
+                    ]
+                },
+                "uagb/icon-list": {
+                    "inner": [
+                        {
+                            "name": "uagb/icon-list-child"
+                        }
+                    ]
+                },
+                "uagb/tabs": {
+                    "inner": [
+                        {
+                            "name": "uagb/tabs-child"
+                        }
+                    ]
+                },
+                "uagb/slider": {
+                    "inner": [
+                        {
+                            "name": "uagb/slider-child"
+                        }
+                    ]
+                },
+                "uagb/social-share": {
+                    "inner": [
+                        {
+                            "name": "uagb/social-share-child"
+                        }
+                    ]
+                },
+                "uagb/restaurant-menu": {
+                    "inner": [
+                        {
+                            "name": "uagb/restaurant-menu-child"
+                        }
+                    ]
+                },
+                "uagb/faq": {
+                    "inner": [
+                        {
+                            "name": "uagb/faq-child"
+                        }
+                    ]
+                },
+                "uagb/content-timeline": {
+                    "inner": [
+                        {
+                            "name": "uagb/content-timeline-child"
+                        }
+                    ]
+                },
+                "uagb/post-grid": {
+                    "dynamic": true
+                },
+                "uagb/post-carousel": {
+                    "dynamic": true
+                },
+                "uagb/post-masonry": {
+                    "dynamic": true
+                },
+                "uagb/post-timeline": {
+                    "dynamic": true
+                },
+                "uagb/google-map": {
+                    "dynamic": true
+                },
+                "uagb/table-of-contents": {
+                    "dynamic": true
+                },
+                "uagb/taxonomy-list": {
+                    "dynamic": true
+                },
+                "uagb/forms": {
+                    "dynamic": true
+                }
+            },
+            "HIGHLIGHT": {
+                "uagb/advanced-heading": [
+                    "headingAlign",
+                    "headingColor",
+                    "subHeadingColor",
+                    "seperatorStyle",
+                    "separatorColor"
+                ],
+                "uagb/container": [
+                    "innerContentWidth",
+                    "directionDesktop",
+                    "backgroundType",
+                    "backgroundColor"
+                ],
+                "uagb/separator": [
+                    "separatorStyle",
+                    "separatorColor",
+                    "separatorWidth",
+                    "separatorHeight"
+                ],
+                "uagb/call-to-action": [
+                    "ctaType",
+                    "ctaLink",
+                    "ctaTarget",
+                    "textAlign"
+                ]
+            },
+            "SHARED_ATTRS": {
+                "uagb/container": {
+                    "background": "backgroundType supports \"color\" | \"gradient\" | \"image\" | \"video\".",
+                    "background_image": "backgroundType:\"image\" + backgroundImage:{id,url} (also set backgroundImageDesktop). Overlay: overlayType:\"color\" + backgroundImageColor:\"rgba(...)\", OR overlayType:\"gradient\" + gradientValue:\"linear-gradient(90deg,rgba(..)0%,rgba(..)100%)\" (the overlay gradient is read from gradientValue, NOT gradientOverlayColor1/2). Position/size/repeat default to center/cover/no-repeat.",
+                    "background_video": "backgroundType:\"video\" + backgroundVideo:{url} + backgroundVideoFallbackImage:{id,url}; overlay via backgroundVideoColor + backgroundVideoOpacity.",
+                    "border_radius": "containerBorderTopLeftRadius / containerBorderTopRightRadius / containerBorderBottomLeftRadius / containerBorderBottomRightRadius (+ containerBorderRadiusUnit).",
+                    "box_shadow": "boxShadowColor / boxShadowBlur / boxShadowHOffset / boxShadowVOffset / boxShadowSpread / boxShadowPosition."
+                }
+            }
+        }
+    }
+}

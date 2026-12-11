@@ -16,7 +16,7 @@ namespace TstLicense;
  * checking its action, license_key_hash, domain, nonce and issued_at.
  */
 final class Api {
-	private const ROUTES = array( 'activate', 'validate', 'deactivate', 'update-check' );
+	private const ROUTES = array( 'activate', 'validate', 'deactivate', 'update-check', 'builder-knowledge' );
 
 	public static function handle(): void {
 		// Plugin zip download: returns bytes, not a signed JSON envelope, so it
@@ -65,6 +65,13 @@ final class Api {
 					'deactivate'   => $service->deactivate( $key, $domain ),
 					'update-check' => ( new Updater( Db::pdo(), $config, $config['dev_domains'] ?? array() ) )
 						->check( $key, $domain, is_string( $input['version'] ?? null ) ? $input['version'] : '0.0.0' ),
+					'builder-knowledge' => BuilderKnowledge::pack(
+						$service,
+						$key,
+						$domain,
+						is_string( $input['pack_version'] ?? null ) ? $input['pack_version'] : '',
+						$config
+					),
 				};
 			} catch ( ApiException $e ) {
 				$status  = $e->httpStatus;
