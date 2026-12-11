@@ -205,12 +205,13 @@ class EMCP_Tools_Kadence_Blocks_Catalog {
 				continue;
 			}
 			$bt  = self::registered( $name );
-			$cat = self::CATEGORY[ $slug ] ?? 'content';
+			$cat = self::category_map()[ $slug ] ?? 'content';
 			if ( '' !== $category && $cat !== $category ) {
 				continue;
 			}
-			$title = self::TITLES[ $slug ]['title'] ?? ( ( $bt && is_string( $bt->title ) ) ? $bt->title : $name );
-			$desc  = self::TITLES[ $slug ]['desc'] ?? ( ( $bt && is_string( $bt->description ) ) ? $bt->description : '' );
+			$titles = self::titles_map();
+			$title  = $titles[ $slug ]['title'] ?? ( ( $bt && is_string( $bt->title ) ) ? $bt->title : $name );
+			$desc   = $titles[ $slug ]['desc'] ?? ( ( $bt && is_string( $bt->description ) ) ? $bt->description : '' );
 			if ( '' !== $search
 				&& false === strpos( strtolower( $title ), $search )
 				&& false === strpos( strtolower( $desc ), $search )
@@ -281,7 +282,7 @@ class EMCP_Tools_Kadence_Blocks_Catalog {
 	 * @return string[] Curated highlight attribute names, or [].
 	 */
 	public static function highlight( string $name ): array {
-		return self::HIGHLIGHT[ $name ] ?? array();
+		return self::highlight_map()[ $name ] ?? array();
 	}
 
 	/**
@@ -289,7 +290,39 @@ class EMCP_Tools_Kadence_Blocks_Catalog {
 	 * @return array Structure hint ({ inner?, text?, note?, container? }), or [].
 	 */
 	public static function structure( string $name ): array {
-		return self::STRUCTURE[ $name ] ?? array();
+		return self::structure_map()[ $name ] ?? array();
+	}
+
+	/**
+	 * Curated maps, served from the license server when available (so the full
+	 * curation need not ship in the plugin), falling back to the bundled
+	 * constant. The fallback makes behaviour identical when the server is
+	 * unreachable, the site is unlicensed, or the answer cannot be verified.
+	 */
+	private static function curated( string $name, array $fallback ): array {
+		return class_exists( 'EMCP_Tools_Builder_Knowledge' )
+			? EMCP_Tools_Builder_Knowledge::map( 'kadence', $name, $fallback )
+			: $fallback;
+	}
+
+	/** @return array<string,string> slug => curated category. */
+	public static function category_map(): array {
+		return self::curated( 'CATEGORY', self::CATEGORY );
+	}
+
+	/** @return array<string,array{title:string,desc:string}> slug => curated title/desc. */
+	public static function titles_map(): array {
+		return self::curated( 'TITLES', self::TITLES );
+	}
+
+	/** @return array<string,array> full block name => curated highlight attribute names. */
+	private static function highlight_map(): array {
+		return self::curated( 'HIGHLIGHT', self::HIGHLIGHT );
+	}
+
+	/** @return array<string,array> full block name => curated structure hint. */
+	private static function structure_map(): array {
+		return self::curated( 'STRUCTURE', self::STRUCTURE );
 	}
 
 	/**

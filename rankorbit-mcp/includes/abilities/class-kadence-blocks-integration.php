@@ -292,14 +292,15 @@ class EMCP_Tools_Kadence_Blocks_Integration extends EMCP_Tools_Theme_Integration
 		if ( ! EMCP_Tools_Kadence_Blocks_Catalog::is_known( $name ) ) {
 			return array( 'name' => $name, 'error' => 'unknown_block' );
 		}
-		$slug  = substr( $name, 8 );
-		$title = EMCP_Tools_Kadence_Blocks_Catalog::TITLES[ $slug ]['title'] ?? $name;
-		$desc  = EMCP_Tools_Kadence_Blocks_Catalog::TITLES[ $slug ]['desc'] ?? '';
-		$entry = array(
+		$slug   = substr( $name, 8 );
+		$titles = EMCP_Tools_Kadence_Blocks_Catalog::titles_map();
+		$title  = $titles[ $slug ]['title'] ?? $name;
+		$desc   = $titles[ $slug ]['desc'] ?? '';
+		$entry  = array(
 			'name'        => $name,
 			'title'       => $title,
 			'description' => $desc,
-			'category'    => EMCP_Tools_Kadence_Blocks_Catalog::CATEGORY[ $slug ] ?? 'content',
+			'category'    => EMCP_Tools_Kadence_Blocks_Catalog::category_map()[ $slug ] ?? 'content',
 			'doc'         => EMCP_Tools_Kadence_Blocks_Catalog::doc_url( $name ),
 		);
 

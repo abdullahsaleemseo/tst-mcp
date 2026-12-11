@@ -564,6 +564,7 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/class-child-theme-builder.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-active-theme-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-astra-integration.php';
+		require_once EMCP_TOOLS_DIR . 'includes/blocks-catalog/class-builder-knowledge.php';
 		require_once EMCP_TOOLS_DIR . 'includes/blocks-catalog/class-spectra-catalog.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-spectra-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-kadence-integration.php';

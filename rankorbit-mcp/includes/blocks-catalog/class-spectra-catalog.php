@@ -136,7 +136,7 @@ class EMCP_Tools_Spectra_Catalog {
 				'description' => $desc,
 				'category'    => $cats[0] ?? '',
 				'doc'         => (string) ( $b['doc'] ?? '' ),
-				'dynamic'     => ! empty( $b['dynamic_assets'] ) || ! empty( self::STRUCTURE[ $name ]['dynamic'] ),
+				'dynamic'     => ! empty( $b['dynamic_assets'] ) || ! empty( self::structure_map()[ $name ]['dynamic'] ),
 			);
 		}
 		return $out;
@@ -181,7 +181,7 @@ class EMCP_Tools_Spectra_Catalog {
 	 * @return string[]
 	 */
 	public static function highlight( string $name ): array {
-		return self::HIGHLIGHT[ $name ] ?? array();
+		return self::highlight_map()[ $name ] ?? array();
 	}
 
 	/**
@@ -191,7 +191,29 @@ class EMCP_Tools_Spectra_Catalog {
 	 * @return array
 	 */
 	public static function structure( string $name ): array {
-		return self::STRUCTURE[ $name ] ?? array();
+		return self::structure_map()[ $name ] ?? array();
+	}
+
+	/**
+	 * Curated maps, served from the license server when available (so the full
+	 * curation need not ship in the plugin), falling back to the bundled
+	 * constant. The fallback keeps behaviour identical when the server is
+	 * unreachable, the site is unlicensed, or the answer cannot be verified.
+	 */
+	private static function curated( string $name, array $fallback ): array {
+		return class_exists( 'EMCP_Tools_Builder_Knowledge' )
+			? EMCP_Tools_Builder_Knowledge::map( 'spectra', $name, $fallback )
+			: $fallback;
+	}
+
+	/** @return array<string,array> full block name => curated highlight attribute names. */
+	private static function highlight_map(): array {
+		return self::curated( 'HIGHLIGHT', self::HIGHLIGHT );
+	}
+
+	/** @return array<string,array> full block name => curated structure hint. */
+	private static function structure_map(): array {
+		return self::curated( 'STRUCTURE', self::STRUCTURE );
 	}
 
 	/**
