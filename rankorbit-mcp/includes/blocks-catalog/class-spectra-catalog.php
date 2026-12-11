@@ -56,10 +56,10 @@ class EMCP_Tools_Spectra_Catalog {
 
 	/** Attributes returned by default (a curated key subset when set); [] = return all (capped). */
 	const HIGHLIGHT = array(
-		'uagb/advanced-heading' => array( 'headingAlign', 'headingColor', 'subHeadingColor', 'seperatorStyle', 'separatorColor' ),
-		'uagb/container'        => array( 'innerContentWidth', 'directionDesktop', 'backgroundType', 'backgroundColor' ),
-		'uagb/separator'        => array( 'separatorStyle', 'separatorColor', 'separatorWidth', 'separatorHeight' ),
-		'uagb/call-to-action'   => array( 'ctaType', 'ctaLink', 'ctaTarget', 'textAlign' ),
+		// Served by the license server (EMCP_Tools_Builder_Knowledge::map). The
+		// bundled copy is intentionally empty so the full curation does not ship in
+		// the plugin; this empty set is used only when the server is unreachable
+		// (get-block-schema then uses the registry / first DEFAULT_CAP attributes).
 	);
 
 	const DEFAULT_CAP = 30;

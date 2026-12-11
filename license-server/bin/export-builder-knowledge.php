@@ -93,6 +93,35 @@ $pack = array(
 
 $out_dir  = $ls_root . '/data';
 $out_file = $out_dir . '/builder-knowledge.json';
+
+// Shrink guard. Once the plugin's bundled consts are slimmed (the full curation
+// now lives only in this JSON, which is the source of truth the server serves),
+// re-running this exporter from the slim consts would clobber the full pack.
+// Refuse to overwrite with FEWER total entries unless --force is passed.
+$force = in_array( '--force', $argv, true );
+$count_entries = static function ( array $k ): int {
+	$n = 0;
+	foreach ( $k as $maps ) {
+		foreach ( (array) $maps as $v ) {
+			$n += is_array( $v ) ? count( $v ) : 1;
+		}
+	}
+	return $n;
+};
+if ( ! $force && is_file( $out_file ) ) {
+	$existing = json_decode( (string) file_get_contents( $out_file ), true );
+	$old_n    = is_array( $existing['knowledge'] ?? null ) ? $count_entries( $existing['knowledge'] ) : 0;
+	$new_n    = $count_entries( $knowledge );
+	if ( $new_n < $old_n ) {
+		fwrite(
+			STDERR,
+			"Refusing to overwrite {$out_file}: new pack has {$new_n} entries vs {$old_n} already on disk.\n" .
+			"The bundled plugin consts are intentionally slim; this JSON is the source of truth.\n" .
+			"Edit builder-knowledge.json directly to grow the curation, or pass --force to override.\n"
+		);
+		exit( 1 );
+	}
+}
 if ( ! is_dir( $out_dir ) && ! mkdir( $out_dir, 0755, true ) && ! is_dir( $out_dir ) ) {
 	fwrite( STDERR, "Could not create {$out_dir}\n" );
 	exit( 1 );
