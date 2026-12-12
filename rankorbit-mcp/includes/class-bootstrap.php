@@ -251,9 +251,9 @@ class EMCP_Tools_Bootstrap {
 		EMCP_Tools_Post_Authorization::register();
 		require_once EMCP_TOOLS_DIR . 'includes/class-context-sections.php';
 		require_once EMCP_TOOLS_DIR . 'includes/class-site-context.php';
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-cache-purge.php'; // TST MCP.
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-repeater-ids.php'; // TST MCP.
-		require_once EMCP_TOOLS_DIR . 'includes/class-rankorbit-global-classes-history.php'; // TST MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-cache-purge.php'; // TST MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-repeater-ids.php'; // TST MCP.
+		require_once EMCP_TOOLS_DIR . 'includes/class-global-classes-history.php'; // TST MCP.
 		require_once EMCP_TOOLS_DIR . 'includes/class-elementor-data.php';
 		require_once EMCP_TOOLS_DIR . 'includes/class-element-factory.php';
 		require_once EMCP_TOOLS_DIR . 'includes/schemas/class-control-mapper.php';
@@ -466,9 +466,9 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-themer-module.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/class-redirect-module.php';
 		// TST MCP: Schema module (front-end JSON-LD output + MCP tools).
-		require_once EMCP_TOOLS_DIR . 'includes/schema/class-rankorbit-schema-types.php';
-		require_once EMCP_TOOLS_DIR . 'includes/schema/class-rankorbit-schema.php';
-		require_once EMCP_TOOLS_DIR . 'includes/modules/class-rankorbit-schema-module.php';
+		require_once EMCP_TOOLS_DIR . 'includes/schema/class-schema-types.php';
+		require_once EMCP_TOOLS_DIR . 'includes/schema/class-schema.php';
+		require_once EMCP_TOOLS_DIR . 'includes/modules/class-schema-module.php';
 		require_once EMCP_TOOLS_DIR . 'includes/modules/static-site/class-static-site-module.php';
 		foreach ( self::static_site_files() as $emcp_ss ) {
 			require_once EMCP_TOOLS_DIR . 'includes/static-site/class-static-site-' . $emcp_ss . '.php';
@@ -576,10 +576,10 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-slimseo-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-visibility-integration.php';
 		// TST MCP: free Yoast SEO and Rank Math adapters written for TST MCP.
-		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-seo-meta-integration.php';
-		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-yoast-integration.php';
-		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-rankmath-integration.php';
-		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-rankorbit-schema-abilities.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-seo-meta-integration.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-yoast-integration.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankmath-integration.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-schema-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/performance/class-performance-finding.php';
 		require_once EMCP_TOOLS_DIR . 'includes/performance/class-performance-server-audit.php';
 		require_once EMCP_TOOLS_DIR . 'includes/performance/class-performance-page-audit.php';
@@ -740,16 +740,16 @@ class EMCP_Tools_Bootstrap {
 		// Content mirror: auto-export-on-save (gated by its option) + delete cleanup.
 		EMCP_Tools_Content_Mirror::init();
 		// TST MCP: clear page caches when MCP tools change the Elementor kit.
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::boot();
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::boot();
 		}
 		// TST MCP: undo for global class writes.
-		if ( class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {
-			RankOrbit_MCP_Global_Classes_History::boot();
+		if ( class_exists( 'EMCP_Tools_Global_Classes_History' ) ) {
+			EMCP_Tools_Global_Classes_History::boot();
 		}
 		// TST MCP: refresh Yoast indexables when History restores Yoast data.
-		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-yoast-sync.php';
-		RankOrbit_MCP_Yoast_Sync::boot();
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-yoast-sync.php';
+		EMCP_Tools_Yoast_Sync::boot();
 		// Auto-repair flagged posts' AI-inserted blocks in the block editor.
 		EMCP_Tools_Block_Repair::init();
 		add_action( 'init', array( 'EMCP_Tools_Kit_Backup_Store', 'register_post_type' ) );
@@ -778,10 +778,10 @@ class EMCP_Tools_Bootstrap {
 		$emcp_modules->register( new EMCP_Tools_Templates_Module() );
 		$emcp_modules->register( new EMCP_Tools_Themer_Module() );
 		$emcp_modules->register( new EMCP_Tools_Redirect_Module() );
-		$emcp_modules->register( new RankOrbit_MCP_Schema_Module() );
-		add_action( 'admin_init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults' ), 20 );
+		$emcp_modules->register( new EMCP_Tools_Schema_Module() );
+		add_action( 'admin_init', array( 'EMCP_Tools_Schema_Module', 'apply_defaults' ), 20 );
 		// TST MCP: also on the first front-end / REST / MCP request after an update.
-		add_action( 'init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults_early' ), 1 );
+		add_action( 'init', array( 'EMCP_Tools_Schema_Module', 'apply_defaults_early' ), 1 );
 		// TST MCP: Static Site needs TST MCP Cloud credits, so it is not registered.
 		$emcp_modules->register( new EMCP_Tools_Agent_Skills_Module() );
 		$emcp_modules->register( new EMCP_Tools_SVG_Support_Module() );

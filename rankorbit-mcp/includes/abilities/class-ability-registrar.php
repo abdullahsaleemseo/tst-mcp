@@ -450,15 +450,15 @@ class EMCP_Tools_Ability_Registrar {
 			$seo_integrations[] = new EMCP_Tools_Visibility_Integration();
 		}
 		// TST MCP: Yoast SEO and Rank Math adapters are free in this build.
-		if ( class_exists( 'RankOrbit_MCP_Yoast_Integration' ) ) {
-			$seo_integrations[] = new RankOrbit_MCP_Yoast_Integration();
+		if ( class_exists( 'EMCP_Tools_Yoast_Integration' ) ) {
+			$seo_integrations[] = new EMCP_Tools_Yoast_Integration();
 		}
-		if ( class_exists( 'RankOrbit_MCP_RankMath_Integration' ) ) {
-			$seo_integrations[] = new RankOrbit_MCP_RankMath_Integration();
+		if ( class_exists( 'EMCP_Tools_RankMath_Integration' ) ) {
+			$seo_integrations[] = new EMCP_Tools_RankMath_Integration();
 		}
 		// TST MCP: schema tools (registered while the Schema module is on).
-		if ( class_exists( 'RankOrbit_MCP_Schema_Abilities' ) ) {
-			$seo_integrations[] = new RankOrbit_MCP_Schema_Abilities();
+		if ( class_exists( 'EMCP_Tools_Schema_Abilities' ) ) {
+			$seo_integrations[] = new EMCP_Tools_Schema_Abilities();
 		}
 		if ( function_exists( 'emcp_tools_fs' ) && emcp_tools_fs()->can_use_premium_code() ) {
 			foreach ( array(

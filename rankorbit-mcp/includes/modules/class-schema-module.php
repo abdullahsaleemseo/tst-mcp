@@ -16,12 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Schema module.
  */
-class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
+class EMCP_Tools_Schema_Module extends EMCP_Tools_Module {
 
 	const ID = 'schema';
 
 	/** Build-local defaults version (kept apart from the base counter). */
-	const DEFAULTS_OPTION  = 'rankorbit_mcp_defaults_version';
+	const DEFAULTS_OPTION  = 'emcp_tools_schema_defaults_version';
 	const DEFAULTS_VERSION = 4;
 
 	/**
@@ -87,7 +87,7 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 
 	/** Front-end output; only called while the module is on. */
 	public function register(): void {
-		RankOrbit_MCP_Schema::boot();
+		EMCP_Tools_Schema::boot();
 	}
 
 	/** No inline settings: everything is managed through the MCP tools. */
@@ -145,6 +145,7 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 	 * wp-admin), so the base first-install step cannot undo the preset.
 	 */
 	public static function apply_defaults_early(): void {
+		EMCP_Tools_Schema::maybe_migrate();
 		if ( (int) get_option( self::DEFAULTS_OPTION, 0 ) >= self::DEFAULTS_VERSION ) {
 			return;
 		}

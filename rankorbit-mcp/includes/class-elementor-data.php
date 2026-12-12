@@ -343,8 +343,8 @@ class EMCP_Tools_Data {
 
 		// TST MCP: every repeater row needs an _id and every form field a
 		// custom_id, or Elementor renders form inputs as name="form_fields[]".
-		if ( class_exists( 'RankOrbit_MCP_Repeater_Ids' ) ) {
-			$data = RankOrbit_MCP_Repeater_Ids::fix_tree( $data );
+		if ( class_exists( 'EMCP_Tools_Repeater_Ids' ) ) {
+			$data = EMCP_Tools_Repeater_Ids::fix_tree( $data );
 		}
 
 		// Capture the prior Elementor data so the change ledger can offer a rollback.
@@ -518,15 +518,15 @@ class EMCP_Tools_Data {
 	 * @param int $post_id Post id.
 	 */
 	public static function purge_cache( int $post_id ): void {
-		if ( ! class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
+		if ( ! class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
 			return;
 		}
 		$type = (string) get_post_type( $post_id );
 		if ( 'elementor_library' === $type || (int) get_option( 'elementor_active_kit' ) === $post_id ) {
-			RankOrbit_MCP_Cache_Purge::all();
+			EMCP_Tools_Cache_Purge::all();
 			return;
 		}
-		RankOrbit_MCP_Cache_Purge::post( $post_id );
+		EMCP_Tools_Cache_Purge::post( $post_id );
 	}
 
 	/**

@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Rank Math read/write adapter.
  */
-class RankOrbit_MCP_RankMath_Integration extends RankOrbit_MCP_SEO_Meta_Integration {
+class EMCP_Tools_RankMath_Integration extends EMCP_Tools_SEO_Meta_Integration {
 
 	/** Meta key prefix Rank Math uses. */
 	const PREFIX = 'rank_math_';

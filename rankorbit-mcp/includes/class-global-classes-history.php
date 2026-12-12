@@ -29,9 +29,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Global class History.
  */
-final class RankOrbit_MCP_Global_Classes_History {
+final class EMCP_Tools_Global_Classes_History {
 
-	const TYPE       = 'rankorbit-global-classes';
+	const TYPE       = 'emcp-global-classes';
 	const REPOSITORY = '\\Elementor\\Modules\\GlobalClasses\\Global_Classes_Repository';
 
 	/** Register the undo handlers. */
@@ -246,16 +246,16 @@ final class RankOrbit_MCP_Global_Classes_History {
 		foreach ( $pages as $pid => $raw ) {
 			if ( is_string( $raw ) && get_post( (int) $pid ) ) {
 				self::restore_page( (int) $pid, $raw );
-				if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-					RankOrbit_MCP_Cache_Purge::post( (int) $pid );
+				if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+					EMCP_Tools_Cache_Purge::post( (int) $pid );
 				}
 			}
 		}
 		if ( ! empty( $pages ) && class_exists( '\\Elementor\\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
 			\Elementor\Plugin::$instance->files_manager->clear_cache();
 		}
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::all();
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::all();
 		}
 		return true;
 	}

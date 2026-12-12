@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Type registry and validator. Pure: no WordPress state is read here.
  */
-final class RankOrbit_MCP_Schema_Types {
+final class EMCP_Tools_Schema_Types {
 
 	/** Largest JSON size of one item, in bytes. */
 	const MAX_ITEM_BYTES = 51200;

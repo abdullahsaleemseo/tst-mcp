@@ -395,10 +395,10 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 	 */
 	private function write_order( array $order ) {
 		// TST MCP: snapshot for History.
-		$before = class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ? RankOrbit_MCP_Global_Classes_History::state() : null;
+		$before = class_exists( 'EMCP_Tools_Global_Classes_History' ) ? EMCP_Tools_Global_Classes_History::state() : null;
 		$result = $this->write_order_inner( $order );
-		if ( true === $result && class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {
-			RankOrbit_MCP_Global_Classes_History::record( $before, 'reorder-global-classes', 'Reordered global classes' );
+		if ( true === $result && class_exists( 'EMCP_Tools_Global_Classes_History' ) ) {
+			EMCP_Tools_Global_Classes_History::record( $before, 'reorder-global-classes', 'Reordered global classes' );
 		}
 		return $result;
 	}
@@ -485,9 +485,9 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 	 */
 	private function write_state( array $items, array $order, string $action = 'update-global-class', string $summary = 'Changed global classes' ) {
 		// TST MCP: snapshot the class set so the write is in History.
-		$before = class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ? RankOrbit_MCP_Global_Classes_History::state() : null;
+		$before = class_exists( 'EMCP_Tools_Global_Classes_History' ) ? EMCP_Tools_Global_Classes_History::state() : null;
 		// Pages Elementor will strip deleted classes from, kept so undo restores them.
-		$pages = null === $before ? array() : RankOrbit_MCP_Global_Classes_History::pages_using( array_diff( array_keys( $before['items'] ), array_keys( $items ) ) );
+		$pages = null === $before ? array() : EMCP_Tools_Global_Classes_History::pages_using( array_diff( array_keys( $before['items'] ), array_keys( $items ) ) );
 		try {
 			$this->repo()->put( $items, $order );
 		} catch ( \Throwable $e ) {
@@ -505,8 +505,8 @@ class EMCP_Tools_Global_Classes_Write_Abilities {
 				error_log( '[TST MCP] global-class preview mirror failed: ' . $e->getMessage() );
 			}
 		}
-		if ( class_exists( 'RankOrbit_MCP_Global_Classes_History' ) ) {
-			RankOrbit_MCP_Global_Classes_History::record( $before, $action, $summary, $pages );
+		if ( class_exists( 'EMCP_Tools_Global_Classes_History' ) ) {
+			EMCP_Tools_Global_Classes_History::record( $before, $action, $summary, $pages );
 		}
 		return true;
 	}

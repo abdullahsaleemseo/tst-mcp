@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Yoast indexable refresh helpers.
  */
-final class RankOrbit_MCP_Yoast_Sync {
+final class EMCP_Tools_Yoast_Sync {
 
 	/** Post meta prefix Yoast uses. */
 	const PREFIX = '_yoast_wpseo_';

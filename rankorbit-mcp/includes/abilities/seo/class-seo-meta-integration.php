@@ -27,7 +27,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Common operation map and helpers for meta-based SEO plugin adapters.
  */
-abstract class RankOrbit_MCP_SEO_Meta_Integration extends EMCP_Tools_SEO_Integration {
+abstract class EMCP_Tools_SEO_Meta_Integration extends EMCP_Tools_SEO_Integration {
 
 	/** Largest page the audit operation returns. */
 	const AUDIT_MAX = 200;
@@ -359,8 +359,8 @@ abstract class RankOrbit_MCP_SEO_Meta_Integration extends EMCP_Tools_SEO_Integra
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::post( (int) $post->ID );
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::post( (int) $post->ID );
 		}
 		$out = array(
 			'updated' => array_keys( $fields['fields'] ),
@@ -397,8 +397,8 @@ abstract class RankOrbit_MCP_SEO_Meta_Integration extends EMCP_Tools_SEO_Integra
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::all(); // Term archives and the posts listing it.
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::all(); // Term archives and the posts listing it.
 		}
 		$fresh = get_term( (int) $term->term_id );
 		$out   = array(
@@ -439,8 +439,8 @@ abstract class RankOrbit_MCP_SEO_Meta_Integration extends EMCP_Tools_SEO_Integra
 			);
 		}
 		$result = $this->write_settings( $settings );
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::all(); // Templates and site-wide SEO output (also after a partial save).
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::all(); // Templates and site-wide SEO output (also after a partial save).
 		}
 		if ( is_wp_error( $result ) ) {
 			return $result;

@@ -17,7 +17,7 @@
  * Yoast rebuilds a post's indexable on shutdown after its meta changes, which
  * a long-running MCP process (WP-CLI stdio) may never reach, so every write
  * here rebuilds the post or term indexable at once. Undo from History restores
- * the meta or option, and RankOrbit_MCP_Yoast_Sync rebuilds those indexables.
+ * the meta or option, and EMCP_Tools_Yoast_Sync rebuilds those indexables.
  *
  * Field names and storage were read from Yoast SEO 28.9 (inc/class-wpseo-meta.php,
  * inc/options/class-wpseo-taxonomy-meta.php, src/integrations/watchers/).
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Yoast SEO read/write adapter.
  */
-class RankOrbit_MCP_Yoast_Integration extends RankOrbit_MCP_SEO_Meta_Integration {
+class EMCP_Tools_Yoast_Integration extends EMCP_Tools_SEO_Meta_Integration {
 
 	/** Post meta prefix Yoast uses. */
 	const PREFIX = '_yoast_wpseo_';
@@ -246,7 +246,7 @@ class RankOrbit_MCP_Yoast_Integration extends RankOrbit_MCP_SEO_Meta_Integration
 				WPSEO_Meta::set_value( $key, $value, $post_id );
 			}
 		}
-		RankOrbit_MCP_Yoast_Sync::rebuild_post( $post_id );
+		EMCP_Tools_Yoast_Sync::rebuild_post( $post_id );
 		return true;
 	}
 
@@ -358,7 +358,7 @@ class RankOrbit_MCP_Yoast_Integration extends RankOrbit_MCP_SEO_Meta_Integration
 
 		$before = get_option( self::TAX_OPTION, '__ABSENT__' );
 		WPSEO_Taxonomy_Meta::set_values( $term_id, $taxonomy, $values );
-		RankOrbit_MCP_Yoast_Sync::rebuild_term( $term_id );
+		EMCP_Tools_Yoast_Sync::rebuild_term( $term_id );
 
 		if ( class_exists( 'EMCP_Tools_Change_Recorder' ) ) {
 			EMCP_Tools_Change_Recorder::record_options(

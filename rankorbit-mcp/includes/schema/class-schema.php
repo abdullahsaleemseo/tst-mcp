@@ -3,8 +3,8 @@
  * TST MCP: schema storage and front-end output.
  *
  * Written for TST MCP. Storage:
- * - Site business profile: option `rankorbit_schema_profile` = { type, data, updated }.
- * - Page items: post meta `_rankorbit_schema` = list of { id, type, data, enabled, updated }.
+ * - Site business profile: option `emcp_tools_schema_profile` = { type, data, updated }.
+ * - Page items: post meta `_emcp_tools_schema` = list of { id, type, data, enabled, updated }.
  *
  * Output joins the SEO plugin's own schema graph when there is one, so a page
  * carries one connected @graph instead of two:
@@ -25,14 +25,48 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Schema store and graph builder.
  */
-final class RankOrbit_MCP_Schema {
+final class EMCP_Tools_Schema {
 
-	const PROFILE_OPTION = 'rankorbit_schema_profile';
-	const META_KEY       = '_rankorbit_schema';
+	const PROFILE_OPTION = 'emcp_tools_schema_profile';
+	const META_KEY       = '_emcp_tools_schema';
 	const MAX_ITEMS      = 20;
+
+	/** Legacy storage keys, migrated once to the current keys. */
+	const LEGACY_PROFILE_OPTION  = 'rankorbit_schema_profile';
+	const LEGACY_META_KEY        = '_rankorbit_schema';
+	const LEGACY_DEFAULTS_OPTION = 'rankorbit_mcp_defaults_version';
+	const MIGRATED_FLAG          = 'emcp_tools_schema_migrated';
 
 	/** Whether the output hooks are installed. */
 	private static $booted = false;
+
+	/**
+	 * One-time move of the site profile, per-page schema meta and the module's
+	 * defaults-applied counter from their legacy storage keys to the current
+	 * ones. Guarded by a flag so the work runs once per site; safe to call from
+	 * several entry points (init and front-end boot).
+	 */
+	public static function maybe_migrate(): void {
+		if ( get_option( self::MIGRATED_FLAG ) ) {
+			return;
+		}
+		global $wpdb;
+		// Site business profile (option).
+		$old_profile = get_option( self::LEGACY_PROFILE_OPTION, null );
+		if ( null !== $old_profile && null === get_option( self::PROFILE_OPTION, null ) ) {
+			update_option( self::PROFILE_OPTION, $old_profile, false );
+		}
+		delete_option( self::LEGACY_PROFILE_OPTION );
+		// Module defaults-applied counter (option).
+		$old_defaults = get_option( self::LEGACY_DEFAULTS_OPTION, null );
+		if ( null !== $old_defaults && null === get_option( EMCP_Tools_Schema_Module::DEFAULTS_OPTION, null ) ) {
+			update_option( EMCP_Tools_Schema_Module::DEFAULTS_OPTION, $old_defaults, true );
+		}
+		delete_option( self::LEGACY_DEFAULTS_OPTION );
+		// Per-page schema items (post meta): rename the meta key in place.
+		$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->postmeta} SET meta_key = %s WHERE meta_key = %s", self::META_KEY, self::LEGACY_META_KEY ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		update_option( self::MIGRATED_FLAG, 1, true );
+	}
 
 	/**
 	 * Install the output hooks for whichever SEO plugin is active.
@@ -42,6 +76,7 @@ final class RankOrbit_MCP_Schema {
 			return;
 		}
 		self::$booted = true;
+		self::maybe_migrate();
 		add_action(
 			'wp',
 			static function () {
@@ -123,8 +158,8 @@ final class RankOrbit_MCP_Schema {
 			),
 			true
 		);
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::all(); // The profile is on every page.
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::all(); // The profile is on every page.
 		}
 	}
 
@@ -159,8 +194,8 @@ final class RankOrbit_MCP_Schema {
 		} else {
 			update_post_meta( $post_id, self::META_KEY, wp_slash( array_values( $items ) ) );
 		}
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::post( $post_id );
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::post( $post_id );
 		}
 	}
 
@@ -211,7 +246,7 @@ final class RankOrbit_MCP_Schema {
 			JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
 		);
 		if ( $json ) {
-			echo '<script type="application/ld+json" class="rankorbit-schema">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with < and > hex-escaped.
+			echo '<script type="application/ld+json" class="mcp-schema">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON with < and > hex-escaped.
 		}
 	}
 
@@ -251,7 +286,7 @@ final class RankOrbit_MCP_Schema {
 				if ( empty( $node['url'] ) ) {
 					$node['url'] = $home;
 				}
-				$graph = self::append( $graph, 'rankorbit_business', $node );
+				$graph = self::append( $graph, 'business', $node );
 				// The SEO plugin has no Organization (no company set in Yoast, or
 				// Rank Math left on its default "person"): its WebSite node names
 				// no publisher, or a Person. A business profile is the publisher.
@@ -297,14 +332,14 @@ final class RankOrbit_MCP_Schema {
 			$type = (string) $item['type'];
 			$data = (array) $item['data'];
 
-			if ( RankOrbit_MCP_Schema_Types::is_page_type( $type ) || 'FAQPage' === $type ) {
+			if ( EMCP_Tools_Schema_Types::is_page_type( $type ) || 'FAQPage' === $type ) {
 				$graph = self::merge_page_type( $graph, $url, $type, $data, $post );
 				continue;
 			}
 
 			$node        = self::fill_defaults( $type, $data, $post, $url, $site_id );
 			$node['@id'] = $url . '#' . strtolower( $type ) . '-' . $item['id'];
-			$graph       = self::append( $graph, 'rankorbit_' . $item['id'], $node );
+			$graph       = self::append( $graph, 'item_' . $item['id'], $node );
 		}
 		return $graph;
 	}
@@ -340,7 +375,7 @@ final class RankOrbit_MCP_Schema {
 			),
 			$data
 		);
-		return self::append( $graph, 'rankorbit_page', $node );
+		return self::append( $graph, 'page', $node );
 	}
 
 	/**
@@ -427,7 +462,7 @@ final class RankOrbit_MCP_Schema {
 				return $key;
 			}
 			$types = (array) ( $node['@type'] ?? array() );
-			$is_org = in_array( 'Organization', $types, true ) || RankOrbit_MCP_Schema_Types::is_business( (string) ( $types[0] ?? '' ) );
+			$is_org = in_array( 'Organization', $types, true ) || EMCP_Tools_Schema_Types::is_business( (string) ( $types[0] ?? '' ) );
 			if ( null === $fallback && $is_org && ! in_array( 'Person', $types, true ) ) {
 				$fallback = $key;
 			}
@@ -448,7 +483,7 @@ final class RankOrbit_MCP_Schema {
 				continue;
 			}
 			$types   = (array) ( $node['@type'] ?? array() );
-			$is_page = (bool) array_intersect( $types, RankOrbit_MCP_Schema_Types::PAGE_TYPES );
+			$is_page = (bool) array_intersect( $types, EMCP_Tools_Schema_Types::PAGE_TYPES );
 			if ( ! $is_page ) {
 				continue;
 			}

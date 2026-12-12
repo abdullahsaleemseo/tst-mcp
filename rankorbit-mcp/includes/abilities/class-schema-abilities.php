@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Schema tools.
  */
-class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
+class EMCP_Tools_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 
 	/** @return string */
 	public function id(): string {
@@ -32,17 +32,17 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 
 	/** @return bool */
 	public function is_active(): bool {
-		return class_exists( 'RankOrbit_MCP_Schema' );
+		return class_exists( 'EMCP_Tools_Schema' );
 	}
 
 	/** Registered only while the Schema module is on. */
 	public function is_available(): bool {
-		return $this->is_active() && class_exists( 'RankOrbit_MCP_Schema_Module' ) && RankOrbit_MCP_Schema_Module::is_enabled();
+		return $this->is_active() && class_exists( 'EMCP_Tools_Schema_Module' ) && EMCP_Tools_Schema_Module::is_enabled();
 	}
 
 	/** Post meta snapshotted for History before page writes. */
 	protected function recordable_meta_keys( string $object ): array {
-		return 'post' === $object ? array( RankOrbit_MCP_Schema::META_KEY ) : array();
+		return 'post' === $object ? array( EMCP_Tools_Schema::META_KEY ) : array();
 	}
 
 	/** @return string */
@@ -134,8 +134,8 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 	/** @return array */
 	public function op_list_types( array $args ): array {
 		$groups = array();
-		foreach ( RankOrbit_MCP_Schema_Types::known() as $type => $def ) {
-			if ( in_array( $type, RankOrbit_MCP_Schema_Types::LOCAL_BUSINESS, true ) && 'LocalBusiness' !== $type ) {
+		foreach ( EMCP_Tools_Schema_Types::known() as $type => $def ) {
+			if ( in_array( $type, EMCP_Tools_Schema_Types::LOCAL_BUSINESS, true ) && 'LocalBusiness' !== $type ) {
 				continue;
 			}
 			$groups[ $def['group'] ][ $type ] = array_filter(
@@ -147,9 +147,9 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 			);
 		}
 		return array(
-			'output'             => RankOrbit_MCP_Schema::output_mode(),
+			'output'             => EMCP_Tools_Schema::output_mode(),
 			'output_note'        => $this->output_note(),
-			'site_profile_types' => array_merge( array( 'Organization', 'Person' ), RankOrbit_MCP_Schema_Types::LOCAL_BUSINESS ),
+			'site_profile_types' => array_merge( array( 'Organization', 'Person' ), EMCP_Tools_Schema_Types::LOCAL_BUSINESS ),
 			'business'           => $groups['business'] ?? array(),
 			'page'               => $groups['page'] ?? array(),
 			'content'            => $groups['content'] ?? array(),
@@ -159,10 +159,10 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 
 	/** @return array */
 	public function op_get_site_profile( array $args ): array {
-		$profile = RankOrbit_MCP_Schema::get_profile();
+		$profile = EMCP_Tools_Schema::get_profile();
 		return array(
 			'profile' => $profile,
-			'output'  => RankOrbit_MCP_Schema::output_mode(),
+			'output'  => EMCP_Tools_Schema::output_mode(),
 			'note'    => $profile ? $this->output_note() : 'No site profile yet. Set one with schema-write update-site-profile.',
 		);
 	}
@@ -174,11 +174,11 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 			return $post;
 		}
 		$id    = (int) $post->ID;
-		$nodes = array_values( RankOrbit_MCP_Schema::merge( array(), $id ) );
+		$nodes = array_values( EMCP_Tools_Schema::merge( array(), $id ) );
 		return array(
 			'post_id' => $id,
 			'title'   => (string) get_the_title( $post ),
-			'items'   => RankOrbit_MCP_Schema::get_items( $id ),
+			'items'   => EMCP_Tools_Schema::get_items( $id ),
 			'preview' => $nodes,
 			'note'    => 'preview shows this module\'s nodes only; inspect-page shows the full graph the page outputs, including the SEO plugin\'s.',
 		);
@@ -219,7 +219,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 			if ( ! current_user_can( 'edit_post', $id ) ) {
 				continue;
 			}
-			$items = RankOrbit_MCP_Schema::get_items( $id );
+			$items = EMCP_Tools_Schema::get_items( $id );
 			if ( $without && $items ) {
 				continue;
 			}
@@ -244,7 +244,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 		}
 		return array(
 			'status'       => $status,
-			'site_profile' => RankOrbit_MCP_Schema::get_profile() ? RankOrbit_MCP_Schema::get_profile()['type'] : null,
+			'site_profile' => EMCP_Tools_Schema::get_profile() ? EMCP_Tools_Schema::get_profile()['type'] : null,
 			'total'        => $matched,
 			'offset'       => $offset,
 			'count'        => count( $rows ),
@@ -316,37 +316,37 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 	/** @return array|WP_Error */
 	public function op_update_site_profile( array $args ) {
 		$type = isset( $args['type'] ) ? (string) $args['type'] : '';
-		if ( ! RankOrbit_MCP_Schema_Types::is_business( $type ) ) {
+		if ( ! EMCP_Tools_Schema_Types::is_business( $type ) ) {
 			return new WP_Error( 'invalid_argument', 'type must be Organization, Person, LocalBusiness or a LocalBusiness subtype. See list-types.', array( 'status' => 400 ) );
 		}
 		$data    = isset( $args['data'] ) && is_array( $args['data'] ) ? $args['data'] : array();
-		$current = RankOrbit_MCP_Schema::get_profile();
+		$current = EMCP_Tools_Schema::get_profile();
 		if ( ( ! isset( $args['merge'] ) || $args['merge'] ) && $current ) {
 			$data = array_merge( $current['data'], $data );
 		}
-		$check = RankOrbit_MCP_Schema_Types::validate( $type, $data );
+		$check = EMCP_Tools_Schema_Types::validate( $type, $data );
 		if ( isset( $check['errors'] ) ) {
 			return new WP_Error( 'invalid_schema', implode( ' ', $check['errors'] ), array( 'status' => 400 ) );
 		}
-		$before = get_option( RankOrbit_MCP_Schema::PROFILE_OPTION, '__ABSENT__' );
+		$before = get_option( EMCP_Tools_Schema::PROFILE_OPTION, '__ABSENT__' );
 		$clean  = $check['data'];
 		unset( $clean['@type'] );
-		RankOrbit_MCP_Schema::save_profile( $type, $clean );
+		EMCP_Tools_Schema::save_profile( $type, $clean );
 		$this->record_profile( $before, 'Updated schema site profile' );
 		return array(
 			'updated'  => true,
-			'profile'  => RankOrbit_MCP_Schema::get_profile(),
+			'profile'  => EMCP_Tools_Schema::get_profile(),
 			'warnings' => $check['warnings'],
-			'output'   => RankOrbit_MCP_Schema::output_mode(),
+			'output'   => EMCP_Tools_Schema::output_mode(),
 		);
 	}
 
 	/** @return array */
 	public function op_clear_site_profile( array $args ): array {
-		$before = get_option( RankOrbit_MCP_Schema::PROFILE_OPTION, '__ABSENT__' );
-		delete_option( RankOrbit_MCP_Schema::PROFILE_OPTION );
-		if ( class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
-			RankOrbit_MCP_Cache_Purge::all();
+		$before = get_option( EMCP_Tools_Schema::PROFILE_OPTION, '__ABSENT__' );
+		delete_option( EMCP_Tools_Schema::PROFILE_OPTION );
+		if ( class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
+			EMCP_Tools_Cache_Purge::all();
 		}
 		if ( '__ABSENT__' !== $before ) {
 			$this->record_profile( $before, 'Removed schema site profile' );
@@ -362,40 +362,40 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 		}
 		$id    = (int) $post->ID;
 		$type  = isset( $args['type'] ) ? (string) $args['type'] : '';
-		$items = RankOrbit_MCP_Schema::get_items( $id );
-		if ( count( $items ) >= RankOrbit_MCP_Schema::MAX_ITEMS ) {
+		$items = EMCP_Tools_Schema::get_items( $id );
+		if ( count( $items ) >= EMCP_Tools_Schema::MAX_ITEMS ) {
 			return new WP_Error( 'too_many', 'A page can hold at most 20 schema items.', array( 'status' => 400 ) );
 		}
-		$page_like = RankOrbit_MCP_Schema_Types::is_page_type( $type ) || 'FAQPage' === $type;
+		$page_like = EMCP_Tools_Schema_Types::is_page_type( $type ) || 'FAQPage' === $type;
 		foreach ( $items as $existing ) {
 			if ( $existing['type'] === $type && $page_like ) {
 				return new WP_Error( 'duplicate', sprintf( 'This page already has a %s item (%s). Update it instead.', $type, $existing['id'] ), array( 'status' => 409 ) );
 			}
-			if ( $page_like && 'FAQPage' !== $type && RankOrbit_MCP_Schema_Types::is_page_type( $existing['type'] ) ) {
+			if ( $page_like && 'FAQPage' !== $type && EMCP_Tools_Schema_Types::is_page_type( $existing['type'] ) ) {
 				return new WP_Error( 'duplicate', sprintf( 'This page already has the page type %s (%s). Update or remove it first.', $existing['type'], $existing['id'] ), array( 'status' => 409 ) );
 			}
 		}
 		$faqs  = isset( $args['faqs'] ) && is_array( $args['faqs'] ) ? $args['faqs'] : array();
-		$check = RankOrbit_MCP_Schema_Types::validate( $type, $args['data'] ?? array(), $faqs );
+		$check = EMCP_Tools_Schema_Types::validate( $type, $args['data'] ?? array(), $faqs );
 		if ( isset( $check['errors'] ) ) {
 			return new WP_Error( 'invalid_schema', implode( ' ', $check['errors'] ), array( 'status' => 400 ) );
 		}
 		$item    = array(
-			'id'      => RankOrbit_MCP_Schema::new_id(),
+			'id'      => EMCP_Tools_Schema::new_id(),
 			'type'    => $type,
 			'data'    => $check['data'],
 			'enabled' => true,
 			'updated' => time(),
 		);
 		$items[] = $item;
-		RankOrbit_MCP_Schema::save_items( $id, $items );
+		EMCP_Tools_Schema::save_items( $id, $items );
 		return array(
 			'added'     => true,
 			'post_id'   => $id,
 			'schema_id' => $item['id'],
 			'item'      => $item,
 			'warnings'  => $check['warnings'],
-			'output'    => RankOrbit_MCP_Schema::output_mode(),
+			'output'    => EMCP_Tools_Schema::output_mode(),
 		);
 	}
 
@@ -407,7 +407,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 		}
 		$id    = (int) $post->ID;
 		$sid   = isset( $args['schema_id'] ) ? (string) $args['schema_id'] : '';
-		$items = RankOrbit_MCP_Schema::get_items( $id );
+		$items = EMCP_Tools_Schema::get_items( $id );
 		$index = $this->find_item( $items, $sid );
 		if ( null === $index ) {
 			return new WP_Error( 'not_found', 'No schema item with that schema_id on this page. Call get-page-schema.', array( 'status' => 404 ) );
@@ -424,7 +424,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 				$data = array_merge( $base, $data );
 			}
 			$faqs  = isset( $args['faqs'] ) && is_array( $args['faqs'] ) ? $args['faqs'] : array();
-			$check = RankOrbit_MCP_Schema_Types::validate( (string) $item['type'], $data, $faqs );
+			$check = EMCP_Tools_Schema_Types::validate( (string) $item['type'], $data, $faqs );
 			if ( isset( $check['errors'] ) ) {
 				return new WP_Error( 'invalid_schema', implode( ' ', $check['errors'] ), array( 'status' => 400 ) );
 			}
@@ -437,7 +437,7 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 		}
 		$item['updated'] = time();
 		$items[ $index ] = $item;
-		RankOrbit_MCP_Schema::save_items( $id, $items );
+		EMCP_Tools_Schema::save_items( $id, $items );
 		return array(
 			'updated'  => true,
 			'post_id'  => $id,
@@ -453,14 +453,14 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 			return $post;
 		}
 		$id    = (int) $post->ID;
-		$items = RankOrbit_MCP_Schema::get_items( $id );
+		$items = EMCP_Tools_Schema::get_items( $id );
 		$index = $this->find_item( $items, isset( $args['schema_id'] ) ? (string) $args['schema_id'] : '' );
 		if ( null === $index ) {
 			return new WP_Error( 'not_found', 'No schema item with that schema_id on this page.', array( 'status' => 404 ) );
 		}
 		$removed = $items[ $index ];
 		unset( $items[ $index ] );
-		RankOrbit_MCP_Schema::save_items( $id, array_values( $items ) );
+		EMCP_Tools_Schema::save_items( $id, array_values( $items ) );
 		return array(
 			'removed'   => true,
 			'post_id'   => $id,
@@ -510,13 +510,13 @@ class RankOrbit_MCP_Schema_Abilities extends EMCP_Tools_SEO_Integration {
 	 */
 	private function record_profile( $before, string $summary ): void {
 		if ( class_exists( 'EMCP_Tools_Change_Recorder' ) ) {
-			EMCP_Tools_Change_Recorder::record_options( array( RankOrbit_MCP_Schema::PROFILE_OPTION => $before ), $summary, 'schema:profile', 'schema', 'update' );
+			EMCP_Tools_Change_Recorder::record_options( array( EMCP_Tools_Schema::PROFILE_OPTION => $before ), $summary, 'schema:profile', 'schema', 'update' );
 		}
 	}
 
 	/** @return string */
 	private function output_note(): string {
-		switch ( RankOrbit_MCP_Schema::output_mode() ) {
+		switch ( EMCP_Tools_Schema::output_mode() ) {
 			case 'yoast':
 				return 'Output joins the Yoast SEO schema graph: the profile is merged into Yoast\'s Organization node and page types into its WebPage node.';
 			case 'rankmath':

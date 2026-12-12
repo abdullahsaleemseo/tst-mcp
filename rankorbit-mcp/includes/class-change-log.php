@@ -938,7 +938,7 @@ class EMCP_Tools_Change_Log {
 			return 'post:' . (int) $rb['post_id'];
 		}
 		// TST MCP: every global class write touches the one class set.
-		if ( 'rankorbit-global-classes' === $type ) {
+		if ( 'emcp-global-classes' === $type || 'rankorbit-global-classes' === $type ) {
 			return 'global-classes';
 		}
 		if ( 'option' === $type ) {
@@ -1020,7 +1020,7 @@ class EMCP_Tools_Change_Log {
 	 * @param array $rb Rollback ref.
 	 */
 	private static function purge_after_rollback( array $rb ): void {
-		if ( ! class_exists( 'RankOrbit_MCP_Cache_Purge' ) ) {
+		if ( ! class_exists( 'EMCP_Tools_Cache_Purge' ) ) {
 			return;
 		}
 		$type = (string) ( $rb['type'] ?? '' );
@@ -1030,13 +1030,13 @@ class EMCP_Tools_Change_Log {
 		}
 		if ( in_array( $type, array( 'option', 'file-backup', 'file-create', 'db-before-image', 'db-rows', 'redirect-row' ), true )
 			|| ( 'meta-before-image' === $type && 'term' === ( $rb['object'] ?? '' ) ) ) {
-			RankOrbit_MCP_Cache_Purge::all();
+			EMCP_Tools_Cache_Purge::all();
 			return;
 		}
 		if ( $post > 0 && class_exists( 'EMCP_Tools_Data' ) && method_exists( 'EMCP_Tools_Data', 'purge_cache' ) ) {
 			EMCP_Tools_Data::purge_cache( $post );
 		} elseif ( $post > 0 ) {
-			RankOrbit_MCP_Cache_Purge::post( $post );
+			EMCP_Tools_Cache_Purge::post( $post );
 		}
 	}
 

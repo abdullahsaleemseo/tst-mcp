@@ -88,7 +88,7 @@ Full sweep: every tool that is on by default was run on a test site, checked for
 * New: safety confirmations. Yoast / Rank Math site settings and the schema site profile need confirm:true; setting noindex on a published page, the home page, the posts page or a term with published posts needs confirm:true. Drafts and ordinary SEO edits need no confirmation.
 
 = 3.26.0 =
-* New: page caches are cleared after MCP changes, so visitors see the new version at once. A changed page clears only itself; Elementor kit (global colors, fonts, classes, variables), templates, SEO settings, term SEO and the schema site profile clear all pages. Supports 10Web Booster, WP-Optimize, LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer and Breeze, plus the rankorbit_mcp_purge_post / rankorbit_mcp_purge_all actions for other cache layers. History undo clears caches too.
+* New: page caches are cleared after MCP changes, so visitors see the new version at once. A changed page clears only itself; Elementor kit (global colors, fonts, classes, variables), templates, SEO settings, term SEO and the schema site profile clear all pages. Supports 10Web Booster, WP-Optimize, LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer and Breeze, plus the emcp_tools_purge_post / emcp_tools_purge_all actions for other cache layers. History undo clears caches too.
 * New: when an undo is refused because the same page or object has newer changes, the error now lists those change ids, newest first, so you know what to undo first.
 * New: schema and Yoast / Rank Math audits accept status "any"; their descriptions say that drafts are only listed when status is passed.
 

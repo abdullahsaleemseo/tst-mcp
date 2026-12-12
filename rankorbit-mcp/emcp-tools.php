@@ -112,8 +112,8 @@ EMCP_Tools_Adapter_Bootstrap::preload_namespace();
  * check answers "no" and the standard feature set runs on its own. Any method
  * such a check calls that is not listed here also answers false.
  */
-if ( ! class_exists( 'RankOrbit_MCP_No_License' ) ) {
-	final class RankOrbit_MCP_No_License {
+if ( ! class_exists( 'EMCP_Tools_No_License' ) ) {
+	final class EMCP_Tools_No_License {
 		public function can_use_premium_code(): bool {
 			return false;
 		}
@@ -128,10 +128,10 @@ if ( ! class_exists( 'RankOrbit_MCP_No_License' ) ) {
 	}
 }
 if ( ! function_exists( 'emcp_tools_fs' ) ) {
-	function emcp_tools_fs(): RankOrbit_MCP_No_License {
+	function emcp_tools_fs(): EMCP_Tools_No_License {
 		static $instance = null;
 		if ( null === $instance ) {
-			$instance = new RankOrbit_MCP_No_License();
+			$instance = new EMCP_Tools_No_License();
 		}
 		return $instance;
 	}

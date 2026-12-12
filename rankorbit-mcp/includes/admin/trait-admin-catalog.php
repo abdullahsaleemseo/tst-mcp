@@ -76,7 +76,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 				),
 			),
 			// TST MCP: Schema module tools.
-			'rankorbit_schema' => array(
+			'schema' => array(
 				'platform' => 'modules',
 				'label'    => __( 'Schema', 'emcp-tools' ),
 				'note'     => __( 'Structured data (JSON-LD): a site business profile on every page and any schema.org type on single pages. Joins the Yoast SEO or Rank Math schema graph when present. Every change can be undone from History.', 'emcp-tools' ),
@@ -86,7 +86,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 						'description' => __( 'List supported schema types, read the site profile and page schema, audit pages, and inspect the JSON-LD a page outputs.', 'emcp-tools' ),
 						'badges'      => array( 'read-only' ),
 						'operations'  => array( 'list-types', 'get-site-profile', 'get-page-schema', 'audit', 'inspect-page' ),
-						'available'   => class_exists( 'RankOrbit_MCP_Schema_Module' ) && RankOrbit_MCP_Schema_Module::is_enabled(),
+						'available'   => class_exists( 'EMCP_Tools_Schema_Module' ) && EMCP_Tools_Schema_Module::is_enabled(),
 						'requires'    => array( 'name' => 'Schema module', 'kind' => 'module' ),
 					),
 					'emcp-tools/schema-write' => array(
@@ -94,7 +94,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 						'description' => __( 'Set the site business profile and add, change or remove schema items on pages. Undoable from History.', 'emcp-tools' ),
 						'badges'      => array(),
 						'operations'  => array( 'update-site-profile', 'clear-site-profile', 'add-page-schema', 'update-page-schema', 'remove-page-schema' ),
-						'available'   => class_exists( 'RankOrbit_MCP_Schema_Module' ) && RankOrbit_MCP_Schema_Module::is_enabled(),
+						'available'   => class_exists( 'EMCP_Tools_Schema_Module' ) && EMCP_Tools_Schema_Module::is_enabled(),
 						'requires'    => array( 'name' => 'Schema module', 'kind' => 'module' ),
 					),
 				),

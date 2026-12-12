@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Repeater id repair.
  */
-final class RankOrbit_MCP_Repeater_Ids {
+final class EMCP_Tools_Repeater_Ids {
 
 	/**
 	 * Repeater controls of common widgets, used when the widget type is not

@@ -6,14 +6,14 @@ WordPress plugin that turns a site into an MCP (Model Context Protocol) server, 
 
 TST MCP is developed by Tricky Soft Tech and distributed under the GNU GPL v2 or later (see `LICENSE`). It includes:
 
-- Yoast SEO and Rank Math tools (`includes/abilities/seo/class-rankorbit-*.php`)
-- a Schema module for JSON-LD structured data (`includes/schema/`, `includes/modules/class-rankorbit-schema-module.php`, `includes/abilities/class-rankorbit-schema-abilities.php`)
+- Yoast SEO and Rank Math tools (`includes/abilities/seo/`)
+- a Schema module for JSON-LD structured data (`includes/schema/`, `includes/modules/class-schema-module.php`, `includes/abilities/class-schema-abilities.php`)
 
 Internal PHP class names, option keys and the MCP tool names (`emcp-tools-*`) use the `emcp_tools` / `emcp-tools` prefixes. This plugin must not be active on the same site as another plugin that shares its internal code base; TST MCP pauses itself and shows a notice if a conflicting copy is active.
 
 ## Install on a site
 
-1. Download `rankorbit-mcp-<version>.zip` from this repository's **Releases**.
+1. Download `tst-mcp-<version>.zip` from this repository's **Releases**.
 2. In WordPress: Plugins > Add New > Upload Plugin, choose the zip, activate.
 3. Open **TST MCP > License**, enter the license key and click Activate.
 4. Open **TST MCP > Connection** and follow the steps.

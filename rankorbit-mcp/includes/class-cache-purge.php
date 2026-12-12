@@ -29,7 +29,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Page cache purger.
  */
-final class RankOrbit_MCP_Cache_Purge {
+final class EMCP_Tools_Cache_Purge {
 
 	/** @var array<int,bool> Posts already purged in this request. */
 	private static $done = array();
@@ -121,7 +121,7 @@ final class RankOrbit_MCP_Cache_Purge {
 		 * @param int    $post_id Post id.
 		 * @param string $url     Post URL.
 		 */
-		do_action( 'rankorbit_mcp_purge_post', $post_id, $url );
+		do_action( 'emcp_tools_purge_post', $post_id, $url );
 	}
 
 	/**
@@ -227,7 +227,7 @@ final class RankOrbit_MCP_Cache_Purge {
 		/**
 		 * Fires after TST MCP purged all page caches.
 		 */
-		do_action( 'rankorbit_mcp_purge_all' );
+		do_action( 'emcp_tools_purge_all' );
 	}
 
 	/**
