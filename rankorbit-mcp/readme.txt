@@ -3,7 +3,7 @@ Contributors: trickysofttech
 Tags: mcp, ai, elementor, page-builder, automation
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.29.4
+Stable tag: 3.29.5
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,9 @@ The plugin only contacts outside services for features you use:
 * The URL you ask a tool to fetch, for example when sideloading an image.
 
 == Changelog ==
+
+= 3.29.5 =
+* Fix: the top navigation bar and the breadcrumb bar could overlap on the first two rows. They now stack cleanly. Appearance only — no change to any feature.
 
 = 3.29.4 =
 * New look: a dark "Midnight" admin theme with a top navigation bar and a "More" menu for the extra pages. The appearance changed only — every screen, tool, setting and MCP client connection works exactly as before.

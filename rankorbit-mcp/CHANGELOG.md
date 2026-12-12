@@ -2,6 +2,12 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.29.5] - 2026
+
+> Fixes an overlap between the top navigation bar and the breadcrumb bar.
+
+- Fix: in the Midnight top-nav layout the sidebar kept a `inset-block-start: 32px` offset from the old left-rail layout; made `position: relative`, that shifted the bar down while its flow box stayed, so the breadcrumb bar rendered ~32px too high and overlapped the first two rows. The sidebar now uses `inset-block-start: auto`, so the two bars stack cleanly. Version bumped so the cached stylesheet is refreshed. Appearance only.
+
 ## [3.29.4] - 2026
 
 > A new "Midnight" admin theme with a top navigation, and housekeeping.
