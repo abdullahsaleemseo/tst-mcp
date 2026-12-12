@@ -2,6 +2,13 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.29.4] - 2026
+
+> A new "Midnight" admin theme with a top navigation, and housekeeping.
+
+- New: a dark "Midnight" admin theme loaded as a CSS/JS overlay. The left sidebar becomes a horizontal top navigation with a "More" overflow menu; the appearance changes only. No React, PHP logic or markup was touched, so every screen, tool, setting and MCP connection behaves exactly as before, and the look reverts if the overlay is removed.
+- Housekeeping: removed unused internal files (dead admin-notice and element-validator code and their assets) and hid the now-redundant sidebar-collapse control.
+
 ## [3.29.1] - 2026
 
 > Branding and MCP client connection fixes.
