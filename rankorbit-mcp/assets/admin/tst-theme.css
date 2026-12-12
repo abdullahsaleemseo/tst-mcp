@@ -1,0 +1,214 @@
+/**
+ * TST MCP — Midnight theme + top-nav layout.
+ *
+ * A pure CSS overlay loaded AFTER the built admin styles. It only re-skins and
+ * re-flows the existing markup: it overrides the palette custom properties and
+ * turns the left sidebar into a horizontal top navigation. No React, PHP logic
+ * or DOM is touched, so every behaviour is preserved and the look reverts the
+ * moment this stylesheet is removed.
+ *
+ * @package EMCP_Tools
+ */
+
+/* ------------------------------------------------------------------ *
+ * 1. Midnight palette — override the custom properties in place.
+ *    The defaults live on :where(.emcp-app,.eui-portal) (zero
+ *    specificity), so any real selector wins. We also set them on
+ *    .eui-frame so the frame subtree is covered whatever the nesting.
+ * ------------------------------------------------------------------ */
+.emcp-app,
+.eui-portal,
+.eui-frame {
+	--emcp-primary: #7c6cff;
+	--emcp-primary-strong: #9a8bff;
+	--emcp-primary-tint: rgba( 124, 108, 255, 0.16 );
+	--emcp-primary-tint-2: rgba( 124, 108, 255, 0.09 );
+	--emcp-primary-soft: rgba( 124, 108, 255, 0.40 );
+
+	--emcp-ink: #f3f4fb;
+	--emcp-ink-2: #e7e9f5;
+	--emcp-text-2: #c6cadd;
+	--emcp-text-3: #aab0c8;
+	--emcp-muted: #8a90a8;
+	--emcp-faint: #6b7190;
+
+	--emcp-bg: #07080c;
+	--emcp-surface: #12141f;
+	--emcp-surface-2: #0e1019;
+
+	--emcp-border: rgba( 255, 255, 255, 0.08 );
+	--emcp-border-input: rgba( 255, 255, 255, 0.14 );
+	--emcp-divider: rgba( 255, 255, 255, 0.07 );
+	--emcp-divider-2: rgba( 255, 255, 255, 0.05 );
+	--emcp-track: rgba( 255, 255, 255, 0.10 );
+	--emcp-toggle-off: rgba( 255, 255, 255, 0.20 );
+
+	--emcp-dark: #1a1d2e;
+	--emcp-code-fg: #cbd0ff;
+	--emcp-hover-border: rgba( 124, 108, 255, 0.50 );
+	--emcp-scrollbar: rgba( 124, 108, 255, 0.45 );
+	--emcp-scrollbar-hover: rgba( 124, 108, 255, 0.65 );
+
+	--emcp-success-bg: rgba( 57, 224, 137, 0.14 );
+	--emcp-success-fg: #51e39b;
+	--emcp-success-dot: #39e089;
+	--emcp-warning-bg: rgba( 243, 178, 78, 0.15 );
+	--emcp-warning-fg: #f6c06a;
+	--emcp-warning-dot: #f3b24e;
+	--emcp-danger-bg: rgba( 255, 107, 107, 0.14 );
+	--emcp-danger-fg: #ff8585;
+	--emcp-danger-icon: #ff6b6b;
+	--emcp-danger-border: rgba( 255, 107, 107, 0.30 );
+
+	--emcp-shadow-seg: 0 1px 2px rgba( 0, 0, 0, 0.40 );
+	--emcp-shadow-hover: 0 10px 26px rgba( 0, 0, 0, 0.45 );
+	--emcp-shadow-savebar: 0 14px 34px rgba( 0, 0, 0, 0.60 );
+	--emcp-shadow-dropdown: 0 14px 34px rgba( 0, 0, 0, 0.55 );
+
+	--emcp-r-md: 13px;
+	--emcp-r-card: 16px;
+	--emcp-r-hero: 18px;
+}
+
+/* Dark scrollbar for the frame. */
+html:has( .eui-frame ) {
+	scrollbar-color: rgba( 124, 108, 255, 0.45 ) transparent;
+}
+
+/* A soft purple glow behind the whole app. */
+.eui-frame {
+	background-color: var( --emcp-bg );
+	background-image: radial-gradient( 1100px 420px at 80% -10%, rgba( 124, 108, 255, 0.13 ), transparent 70% );
+}
+
+/* The avatar used --emcp-dark on --emcp-surface; both are dark now, so give it
+   its own gradient and keep the initials readable. */
+.eui-frame .eui-frame-avatar {
+	background: linear-gradient( 135deg, #7c6cff, #b07bff );
+	color: #fff;
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Top navigation — flip the left sidebar into a horizontal bar.
+ *    The frame layout is a flex row; we stack it and lay the sidebar
+ *    out as a single row above the content. All overrides use
+ *    !important so they also beat the responsive "icon rail" rules
+ *    that collapse the sidebar below 1200px.
+ * ------------------------------------------------------------------ */
+.eui-frame__layout {
+	flex-direction: column;
+}
+
+.eui-frame .eui-frame__sidebar {
+	position: static !important;
+	flex-direction: row !important;
+	align-items: center;
+	gap: 8px;
+	inline-size: 100% !important;
+	block-size: auto !important;
+	padding-block: 10px !important;
+	padding-inline: 24px !important;
+	overflow: visible !important;
+	border-inline-end: 0 !important;
+	border-block-end: 1px solid var( --emcp-border );
+	background: rgba( 16, 19, 32, 0.6 );
+	backdrop-filter: blur( 10px );
+}
+
+/* Brand stays at the far left, no bottom padding in a row. */
+.eui-frame .eui-frame-brand {
+	flex: none;
+	padding-block: 0;
+	margin-inline-end: 8px;
+}
+
+/* The nav becomes a horizontal, wrapping strip that fills the bar. */
+.eui-frame .eui-frame-nav {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+	flex: 1;
+	min-inline-size: 0;
+}
+
+/* Section headings ("Overview", "Setup") make no sense inline — hide them,
+   and force every list open and horizontal (beats .is-closed display:none). */
+.eui-frame .eui-frame-nav__group {
+	display: none !important;
+}
+.eui-frame .eui-frame-nav__list {
+	display: flex !important;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	border-block-start: 0 !important;
+	padding-block-start: 0 !important;
+	margin-block-start: 0 !important;
+}
+.eui-frame .eui-frame-nav__list + .eui-frame-nav__group::before {
+	display: none;
+}
+
+/* Keep item labels visible even at narrow widths / collapsed state, and keep
+   each item on one line. */
+.eui-frame .eui-frame-nav__item {
+	white-space: nowrap;
+	padding-inline: 12px !important;
+	justify-content: flex-start !important;
+}
+.eui-frame .eui-frame-nav__label,
+.eui-frame .eui-frame-nav__count,
+.eui-frame .eui-frame-nav__badge,
+.eui-frame .eui-frame-brand__text,
+.eui-frame .eui-frame-search__label {
+	position: static !important;
+	inline-size: auto !important;
+	block-size: auto !important;
+	clip-path: none !important;
+	overflow: visible !important;
+}
+
+/* Active item: a filled pill reads better on a dark bar. */
+.eui-frame .eui-frame-nav__item.is-active {
+	background: linear-gradient( 180deg, rgba( 124, 108, 255, 0.28 ), rgba( 124, 108, 255, 0.12 ) );
+	box-shadow: inset 0 0 0 1px rgba( 124, 108, 255, 0.35 );
+}
+
+/* Search sits on the right; footer links trail after it. */
+.eui-frame .eui-frame-search {
+	flex: none;
+	inline-size: auto;
+	min-inline-size: 170px;
+	margin-block-end: 0;
+	margin-inline-start: auto;
+}
+.eui-frame .eui-frame-nav__footer {
+	flex: none;
+	border-block-start: 0 !important;
+	margin-block-start: 0 !important;
+	padding-block-start: 0 !important;
+}
+
+/* The collapse / icon-rail toggle is meaningless for a top bar. */
+.eui-frame .eui-frame-collapse {
+	display: none !important;
+}
+
+/* The breadcrumb bar sits just under the nav; it keeps its own sticky
+   behaviour. Give it the same translucent surface so the two bars read as
+   one header. */
+.eui-frame .eui-frame__topbar {
+	background: rgba( 16, 19, 32, 0.6 );
+	backdrop-filter: blur( 10px );
+}
+
+/* ------------------------------------------------------------------ *
+ * 3. Small premium touches on the content shell.
+ * ------------------------------------------------------------------ */
+.eui-frame .eui-frame__content {
+	padding-block-start: 24px;
+}

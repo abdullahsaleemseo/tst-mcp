@@ -811,6 +811,18 @@ class EMCP_Tools_Admin {
 		if ( null !== $screen ) {
 			$this->enqueue_screen( $screen );
 		}
+
+		// Midnight theme + top-nav overlay, loaded last so it re-skins the frame,
+		// shell and screen styles. CSS only: it overrides the palette custom
+		// properties and re-flows the sidebar, with no change to behaviour.
+		if ( is_readable( EMCP_TOOLS_DIR . 'assets/admin/tst-theme.css' ) ) {
+			wp_enqueue_style(
+				'emcp-admin-theme',
+				EMCP_TOOLS_URL . 'assets/admin/tst-theme.css',
+				array( 'emcp-admin-shell' ),
+				EMCP_TOOLS_VERSION
+			);
+		}
 	}
 
 	/**
