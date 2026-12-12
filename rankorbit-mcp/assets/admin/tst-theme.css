@@ -100,7 +100,8 @@ html:has( .eui-frame ) {
 }
 
 .eui-frame .eui-frame__sidebar {
-	position: static !important;
+	position: relative !important;
+	z-index: 40;
 	flex-direction: row !important;
 	align-items: center;
 	gap: 8px;
@@ -207,7 +208,79 @@ html:has( .eui-frame ) {
 }
 
 /* ------------------------------------------------------------------ *
- * 3. Small premium touches on the content shell.
+ * 3. "More" overflow menu (populated by tst-theme.js).
+ *    The flat strip must not wrap so overflow can be measured; items
+ *    that don't fit are moved into the dropdown panel.
+ * ------------------------------------------------------------------ */
+.eui-frame .eui-frame-nav {
+	flex-wrap: nowrap;
+}
+/* An emptied group list must never sit over the strip and eat clicks. */
+.eui-frame .eui-frame-nav__list:empty {
+	display: none !important;
+}
+.eui-frame .eui-frame-nav__flat {
+	display: flex;
+	flex: 1;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 4px;
+	min-inline-size: 0;
+	overflow: hidden;
+}
+/* Once the script has distributed items the strip fits, so let the dropdown
+   escape; until then the overflow stays clipped (no pre-script flash). */
+.eui-frame .eui-frame-nav__flat.is-ready {
+	overflow: visible;
+}
+.eui-frame .eui-frame-more {
+	position: relative;
+	flex: none;
+	list-style: none;
+}
+.eui-frame .eui-frame-more__btn {
+	cursor: pointer;
+	border: 0;
+	background: transparent;
+	font: inherit;
+}
+.eui-frame .eui-frame-more__caret {
+	border-inline: 4px solid transparent;
+	border-block-start: 5px solid currentColor;
+	display: inline-block;
+	margin-inline-start: 6px;
+	opacity: 0.7;
+}
+.eui-frame .eui-frame-more__panel {
+	position: absolute;
+	inset-block-start: calc( 100% + 8px );
+	inset-inline-end: 0;
+	min-inline-size: 210px;
+	padding: 6px;
+	background: var( --emcp-surface );
+	border: 1px solid var( --emcp-border );
+	border-radius: var( --emcp-r-md );
+	box-shadow: var( --emcp-shadow-dropdown );
+	display: none;
+	z-index: 50;
+}
+.eui-frame .eui-frame-more.is-open .eui-frame-more__panel {
+	display: block;
+}
+.eui-frame .eui-frame-more__list {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.eui-frame .eui-frame-more__list .eui-frame-nav__item {
+	inline-size: 100%;
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Small premium touches on the content shell.
  * ------------------------------------------------------------------ */
 .eui-frame .eui-frame__content {
 	padding-block-start: 24px;

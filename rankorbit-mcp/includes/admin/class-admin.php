@@ -823,6 +823,15 @@ class EMCP_Tools_Admin {
 				EMCP_TOOLS_VERSION
 			);
 		}
+		if ( is_readable( EMCP_TOOLS_DIR . 'assets/admin/tst-theme.js' ) ) {
+			wp_enqueue_script(
+				'emcp-admin-theme',
+				EMCP_TOOLS_URL . 'assets/admin/tst-theme.js',
+				array( 'emcp-admin-shell' ),
+				EMCP_TOOLS_VERSION,
+				true
+			);
+		}
 	}
 
 	/**
