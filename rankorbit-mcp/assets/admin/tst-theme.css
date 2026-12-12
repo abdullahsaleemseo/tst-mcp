@@ -101,6 +101,9 @@ html:has( .eui-frame ) {
 
 .eui-frame .eui-frame__sidebar {
 	position: relative !important;
+	/* The sidebar kept a 32px stick-offset from the old layout; with position
+	   relative that only shifts it down and makes the bar below overlap it. */
+	inset-block-start: auto !important;
 	z-index: 40;
 	flex-direction: row !important;
 	align-items: center;
