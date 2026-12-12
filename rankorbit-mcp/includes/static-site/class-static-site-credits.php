@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud credit calls for static-site generations (spec 4.5). Outcomes are
+ * TST MCP Cloud credit calls for static-site generations (spec 4.5). Outcomes are
  * classified; the runner decides which ones are authoritative.
  *
  * @package EMCP_Tools

@@ -26,7 +26,7 @@ final class EMCP_Tools_White_Label {
 	const ACTION     = 'tst_mcp_white_label';
 	const CAPABILITY = 'manage_options';
 
-	/** Upstream brand strings, longest first (strtr() prefers the longest match anyway). */
+	/** Vendor brand strings, longest first (strtr() prefers the longest match anyway). */
 	const BRAND           = 'TST MCP';
 	const BRAND_FULL      = 'MCP by Tricky Soft Tech';
 	const COMPANY         = 'Tricky Soft Tech';

@@ -297,7 +297,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 		);
 		$out = array();
 		foreach ( $list as $f ) {
-			// TST MCP: no Pro features in this fork.
+			// TST MCP: no Pro features in this build.
 			if ( $f[4] && ! $premium ) {
 				continue;
 			}
@@ -377,7 +377,7 @@ final class EMCP_Tools_Admin_Dashboard_Data {
 			'videos'     => self::videos(),
 			'tutorials'  => class_exists( 'EMCP_Tools_White_Label' ) ? EMCP_Tools_White_Label::vendor_url( self::TUTORIALS ) : self::TUTORIALS,
 			'help'       => self::help(),
-			// TST MCP: EMCP Cloud is removed, so the dashboard shows no Cloud panel.
+			// TST MCP: TST MCP Cloud is removed, so the dashboard shows no Cloud panel.
 			'cloud'      => null,
 			'historyUrl' => $page . '-history',
 			'logUrl'     => $page . '-mcp-log',

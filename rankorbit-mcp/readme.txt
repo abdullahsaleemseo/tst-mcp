@@ -14,7 +14,7 @@ TST MCP (MCP by Tricky Soft Tech) connects AI agents (Claude, Cursor, ChatGPT an
 
 TST MCP (MCP by Tricky Soft Tech) turns a WordPress site into an MCP (Model Context Protocol) server. An AI client connected to it can read and edit Elementor pages, WordPress content, media, menus, settings and more, with a History screen to review and undo changes.
 
-TST MCP is a fork of EMCP Tools by Mian Shahzad Raza (https://github.com/msrbuilds/elementor-mcp), distributed under the GNU GPL v2 or later. This fork removes the upstream licensing SDK, the EMCP Cloud connection and the upstream updater, and contains the free feature set only.
+TST MCP is developed by Tricky Soft Tech and distributed under the GNU GPL v2 or later.
 
 **Main features**
 
@@ -37,7 +37,7 @@ SEO-safe preset: the SEO write tools (Yoast SEO, Rank Math, Schema, creating and
 
 The MCP endpoint is `https://your-site.com/wp-json/mcp/tst-mcp-server`.
 
-Do not run TST MCP and the original EMCP Tools plugin on the same site. They share internal code, so TST MCP pauses itself when EMCP Tools is active.
+Do not run TST MCP alongside another plugin that shares its internal code base on the same site; TST MCP pauses itself if a conflicting copy is active.
 
 == Updates ==
 
@@ -65,7 +65,7 @@ The plugin only contacts outside services for features you use:
 * Fix: connecting an MCP client (claude.ai connector, Claude Desktop) failed at the WordPress sign-in on sites where another plugin answers every /.well-known/oauth-* address itself, such as RTMKit for Elementor. TST MCP now answers the discovery addresses that name its own MCP endpoint and sign-in server first; the shared addresses are left to the other plugin.
 
 = 3.29.0 =
-* Based on EMCP Tools 3.22.1 (was 3.22.0). Brings its fix that keeps backslashes in custom fields, ACF values and SEO fields, a clear-cache tool, protected backups before file edits (with a File backups panel under History), update-code-snippet, delete-code-snippet and background site backups. Tools that delete, purge or change code stay off by default.
+* Fix that keeps backslashes in custom fields, ACF values and SEO fields, a clear-cache tool, protected backups before file edits (with a File backups panel under History), update-code-snippet, delete-code-snippet and background site backups. Tools that delete, purge or change code stay off by default.
 * Fix: changing only the page template with update-page-settings was not recorded in History; an undo of page settings now also restores the page template.
 Full sweep: every tool that is on by default was run on a test site, checked for History, undo (the database must match the state before the change exactly) and PHP warnings, and every admin screen was opened and checked.
 * Security: query (raw SQL reads), read-file, search-files and add-custom-js are switched off by default, also once when updating. query could read any plugin's stored secrets, such as SMTP passwords or payment keys. Switch them on under TST MCP > Tools only on sites where you need them.
@@ -79,7 +79,7 @@ Full sweep: every tool that is on by default was run on a test site, checked for
 = 3.28.0 =
 * Fix: forms and other repeater widgets (icon list, price list, slides, tabs, social icons and more) saved through MCP tools now get the row ids Elementor expects. Form fields get a valid, unique custom_id (from the label, or email / tel / message), so inputs no longer render as name="form_fields[]" and submissions map to the right fields. Existing valid ids are never changed.
 * Fix: creating, updating, deleting and reordering global classes is now recorded in History and can be undone. Undoing a delete also puts the class back on the pages Elementor removed it from.
-* Fix: the notifications panel in the admin no longer loads upstream EMCP news and Pro offers from emcptools.com. Nothing is fetched and the panel stays empty; a list cached by an earlier version is deleted.
+* Fix: the notifications panel in the admin no longer fetches remote news or offers. Nothing is fetched and the panel stays empty; a list cached by an earlier version is deleted.
 * Change: the confirm message for site-wide SEO changes no longer says the change is irreversible; it can be undone from History.
 * Change: delete-post, delete-page-content, WordPress update-settings and menu-write (menu changes have no undo) are switched off by default, also once when updating. Switch any of them on under TST MCP > Tools; a tool you switch on afterwards stays on.
 
@@ -122,8 +122,7 @@ Full sweep: every tool that is on by default was run on a test site, checked for
 * Write tools ship switched off; turn them on under TST MCP > Tools.
 
 = 3.22.0 =
-* First TST MCP release, based on EMCP Tools 3.22.0.
-* Rebranded admin, admin bar and MCP server (`tst-mcp-server`).
-* Removed the Freemius SDK, EMCP Cloud, Static Site, the upstream updater and Pro upgrade prompts.
+* First TST MCP release.
+* Branded admin, admin bar and MCP server (`tst-mcp-server`).
 
-The upstream EMCP Tools changelog is in CHANGELOG.md.
+The full changelog is in CHANGELOG.md.

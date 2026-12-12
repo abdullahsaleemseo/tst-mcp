@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 trait EMCP_Tools_Admin_Cloud_Trait {
 
 	/**
-	 * Push the local EMCP settings to EMCP Cloud (paid Cloud feature).
+	 * Push the local EMCP settings to TST MCP Cloud (paid Cloud feature).
 	 */
 	public function handle_settings_push(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -30,7 +30,7 @@ trait EMCP_Tools_Admin_Cloud_Trait {
 	}
 
 	/**
-	 * Pull the EMCP settings from EMCP Cloud and apply them (paid Cloud feature).
+	 * Pull the EMCP settings from TST MCP Cloud and apply them (paid Cloud feature).
 	 */
 	public function handle_settings_pull(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {

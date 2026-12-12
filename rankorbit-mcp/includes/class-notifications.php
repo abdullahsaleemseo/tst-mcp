@@ -51,8 +51,8 @@ class EMCP_Tools_Notifications {
 	 * @return array[] Each item: id, title, body, icon, url, cta, level, created_at (all strings).
 	 */
 	public static function get(): array {
-		// TST MCP: no upstream notification feed. The upstream list is
-		// fetched from EMCP Cloud (emcptools.com) and advertises EMCP Pro and
+		// TST MCP: no remote notification feed. The remote list is
+		// fetched from TST MCP Cloud (mcp.trickysofttech.com) and advertises TST MCP Pro and
 		// Cloud. Drop any list cached by an earlier version and show nothing.
 		if ( false !== get_transient( self::TRANSIENT ) ) {
 			delete_transient( self::TRANSIENT );
@@ -61,7 +61,7 @@ class EMCP_Tools_Notifications {
 	}
 
 	/**
-	 * Upstream fetch path, kept for upstream merges; not called in this fork.
+	 * Remote fetch path, kept for reference; not used in this build.
 	 *
 	 * @return array[]
 	 */
@@ -82,7 +82,7 @@ class EMCP_Tools_Notifications {
 	}
 
 	/**
-	 * Fetches + sanitizes the notification list from EMCP Cloud. Never throws;
+	 * Fetches + sanitizes the notification list from TST MCP Cloud. Never throws;
 	 * any failure (network, non-200, malformed JSON) yields an empty array.
 	 *
 	 * @since 3.10.0
@@ -90,7 +90,7 @@ class EMCP_Tools_Notifications {
 	 * @return array[]
 	 */
 	private static function fetch_remote(): array {
-		// TST MCP: never contact emcptools.com.
+		// TST MCP: never contact mcp.trickysofttech.com.
 		if ( true ) {
 			return array();
 		}

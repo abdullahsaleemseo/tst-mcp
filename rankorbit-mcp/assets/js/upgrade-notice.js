@@ -1,4 +1,4 @@
-/* EMCP Tools: dismisses the upgrade banner (class-upgrade-notice.php). */
+/* TST MCP: dismisses the upgrade banner (class-upgrade-notice.php). */
 ( function () {
 	var banner = document.querySelector( '.emcp-upgrade-banner' );
 	if ( ! banner ) return;

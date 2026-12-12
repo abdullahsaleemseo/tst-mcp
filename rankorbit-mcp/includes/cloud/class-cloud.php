@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud config + encrypted connection store.
+ * TST MCP Cloud config + encrypted connection store.
  *
  * @package EMCP_Tools
  */
@@ -18,12 +18,12 @@ class EMCP_Tools_Cloud {
 	const OPTION_BASE_URL   = 'emcp_tools_cloud_base_url';
 	const OPTION_SITE_UUID  = 'emcp_tools_site_uuid';
 	const OPTION_IDENTITY_BASE = 'emcp_tools_cloud_identity_base';
-	const DEFAULT_BASE_URL  = 'https://emcptools.com';
+	const DEFAULT_BASE_URL  = 'https://mcp.trickysofttech.com';
 	// email: the Connection screen shows which account the site is linked to.
 	const SCOPES            = 'openid email cloud offline_access';
 
 	/**
-	 * The EMCP Cloud base URL. Constant overrides option overrides default;
+	 * The TST MCP Cloud base URL. Constant overrides option overrides default;
 	 * filterable for staging/self-host.
 	 *
 	 * @return string No trailing slash.

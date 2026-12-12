@@ -551,7 +551,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 			. '<tr><th>' . esc_html__( 'Bearer token env var', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Leave blank, TST MCP uses a WordPress Application Password (HTTP Basic), not a bearer token.', 'emcp-tools' ) . '</td></tr>'
 			. '<tr><th>' . esc_html__( 'Headers', 'emcp-tools' ) . '</th><td>' . esc_html__( 'Key', 'emcp-tools' ) . ' <code>Authorization</code> &middot; ' . esc_html__( 'Value', 'emcp-tools' ) . ' <code>Basic %B64%</code></td></tr>'
 			. '</tbody></table>'
-			. '<p class="description">' . esc_html__( 'Then Save. The config blocks below do the same thing, “direct HTTP” for the URL + header approach, or the “Node proxy / npx” config if the HTTP transport gives you handshake trouble.', 'emcp-tools' ) . '</p>';
+			. '<p class="description">' . esc_html__( 'Then Save. The config block below does the same thing — the “direct HTTP” URL + header approach. If the HTTP transport gives you handshake trouble, use the “npx mcp-remote” option instead.', 'emcp-tools' ) . '</p>';
 
 		return array(
 			array(
@@ -559,7 +559,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 				'label'   => __( 'Claude Desktop', 'emcp-tools' ),
 				'icon'    => 'desktop',
 				'image'   => 'claude.png',
-				'methods' => array( 'bundle' => true, 'cli' => null, 'ai_prompt' => true, 'json' => array( 'npx', 'http' ) ),
+				'methods' => array( 'bundle' => true, 'cli' => null, 'ai_prompt' => true, 'json' => array( 'http' ) ),
 				'oauth'   => $oauth_claude_desktop,
 			),
 			array(
@@ -575,7 +575,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 				'label'   => __( 'Claude Code', 'emcp-tools' ),
 				'icon'    => 'editor-code',
 				'image'   => 'claude.png',
-				'methods' => array( 'bundle' => false, 'cli' => $claude_cli, 'ai_prompt' => false, 'json' => array( 'npx', 'http' ) ),
+				'methods' => array( 'bundle' => false, 'cli' => $claude_cli, 'ai_prompt' => false, 'json' => array( 'http' ) ),
 				'oauth'   => $oauth_claude_code,
 			),
 			array(
@@ -593,7 +593,7 @@ trait EMCP_Tools_Admin_Connection_Trait {
 				'image'       => 'gpt.png',
 				'guide_title' => __( 'Using the ChatGPT App “Custom MCP” form', 'emcp-tools' ),
 				'guide'       => $codex_guide,
-				'methods'     => array( 'bundle' => false, 'cli' => $codex_cli, 'ai_prompt' => false, 'json' => array( 'toml', 'toml-stdio' ) ),
+				'methods'     => array( 'bundle' => false, 'cli' => $codex_cli, 'ai_prompt' => false, 'json' => array( 'toml' ) ),
 				'oauth'       => $oauth_codex,
 			),
 			array(
@@ -608,14 +608,14 @@ trait EMCP_Tools_Admin_Connection_Trait {
 				'id'      => 'openclaw',
 				'label'   => __( 'OpenClaw', 'emcp-tools' ),
 				'icon'    => 'editor-code',
-				'methods' => array( 'bundle' => false, 'cli' => $openclaw_cli, 'ai_prompt' => false, 'json' => array( 'openclaw-http', 'openclaw-npx' ) ),
+				'methods' => array( 'bundle' => false, 'cli' => $openclaw_cli, 'ai_prompt' => false, 'json' => array( 'openclaw-http' ) ),
 				'oauth'   => $oauth_openclaw,
 			),
 			array(
 				'id'      => 'hermes',
 				'label'   => __( 'Hermes', 'emcp-tools' ),
 				'icon'    => 'editor-code',
-				'methods' => array( 'bundle' => false, 'cli' => null, 'ai_prompt' => false, 'json' => array( 'hermes-http', 'hermes-npx' ) ),
+				'methods' => array( 'bundle' => false, 'cli' => null, 'ai_prompt' => false, 'json' => array( 'hermes-http' ) ),
 				'oauth'   => $oauth_hermes,
 			),
 			array(

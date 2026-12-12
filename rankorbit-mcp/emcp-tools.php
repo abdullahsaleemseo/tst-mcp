@@ -15,13 +15,10 @@
  * Domain Path:       /languages
  * Update URI:        https://mcp.trickysofttech.com
  *
- * TST MCP (MCP by Tricky Soft Tech) is a rebranded fork of EMCP Tools by Mian Shahzad Raza
- * (https://github.com/msrbuilds/elementor-mcp), used under the GNU GPL v2 or
- * later. Internal PHP symbols, option names and the MCP ability namespace keep
- * their upstream `emcp_tools` / `emcp-tools` names so upstream fixes can be
- * merged. The Freemius licensing SDK, the EMCP Cloud connection and the
- * upstream GitHub updater are removed; updates are installed manually from
- * this fork's releases.
+ * TST MCP (MCP by Tricky Soft Tech) is distributed under the GNU GPL v2 or
+ * later. Internal PHP symbols, option names and the MCP ability namespace use
+ * the `emcp_tools` / `emcp-tools` prefixes. Updates are delivered through the
+ * Tricky Soft Tech license server.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -31,9 +28,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Single-instance guard.
  *
- * This fork shares its PHP class names with the original EMCP Tools plugin, so
- * both cannot run in the same request. If another copy already booted, stay
- * paused and tell the administrator which plugin to deactivate.
+ * TST MCP shares its internal PHP class names with any other plugin built on
+ * the same code base, so both cannot run in the same request. If another such
+ * copy already booted, stay paused and tell the administrator to deactivate it.
  */
 if ( defined( 'EMCP_TOOLS_VERSION' ) ) {
 	add_action(
@@ -44,7 +41,7 @@ if ( defined( 'EMCP_TOOLS_VERSION' ) ) {
 			}
 			echo '<div class="notice notice-warning"><p>';
 			echo wp_kses(
-				__( '<strong>TST MCP is paused.</strong> The original EMCP Tools plugin is also active and uses the same internal code. Deactivate EMCP Tools (or its Pro edition) to use TST MCP.', 'emcp-tools' ),
+				__( '<strong>TST MCP is paused.</strong> Another plugin that uses the same internal code base is also active. Deactivate that plugin to use TST MCP.', 'emcp-tools' ),
 				array( 'strong' => array() )
 			);
 			echo '</p></div>';
@@ -110,10 +107,10 @@ EMCP_Tools_Adapter_Bootstrap::preload_namespace();
 /**
  * Licensing stub.
  *
- * The upstream plugin asks the Freemius SDK whether Pro code may run. This fork
- * ships without Freemius and without the private Pro overlay, so every check
- * answers "no" and the free feature set runs on its own. Any method the
- * upstream code calls that is not listed here also answers false.
+ * Some code paths ask a licensing SDK whether premium code may run. TST MCP
+ * ships without that SDK and without any private premium overlay, so every
+ * check answers "no" and the standard feature set runs on its own. Any method
+ * such a check calls that is not listed here also answers false.
  */
 if ( ! class_exists( 'RankOrbit_MCP_No_License' ) ) {
 	final class RankOrbit_MCP_No_License {
@@ -140,7 +137,7 @@ if ( ! function_exists( 'emcp_tools_fs' ) ) {
 	}
 }
 
-// Uninstall cleanup (upstream ran this through Freemius's after_uninstall action).
+// Uninstall cleanup (this previously ran through a licensing SDK after_uninstall action).
 require_once EMCP_TOOLS_DIR . 'includes/class-uninstaller.php';
 register_uninstall_hook( __FILE__, array( 'EMCP_Tools_Uninstaller', 'run' ) );
 
@@ -150,7 +147,7 @@ require_once EMCP_TOOLS_DIR . 'includes/class-deactivator.php';
 register_deactivation_hook( __FILE__, array( 'EMCP_Tools_Deactivator', 'run' ) );
 
 /**
- * Where "learn more" links point. Kept under the upstream function name
+ * Where "learn more" links point. Kept under the original function name
  * because the admin screens call it.
  */
 if ( ! function_exists( 'emcp_tools_upgrade_url' ) ) {

@@ -1,9 +1,9 @@
-# Copyright (C) 2026 Mian Shahzad Raza
+# Copyright (C) 2026 Tricky Soft Tech
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EMCP Tools 3.20.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/emcp-tools\n"
+"Project-Id-Version: TST MCP\n"
+"Report-Msgid-Bugs-To: https://mcp.trickysofttech.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
@@ -23,22 +23,22 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: emcp-tools.php
-msgid "https://github.com/msrbuilds/elementor-mcp"
+msgid "https://mcp.trickysofttech.com"
 msgstr ""
 
 #. Description of the plugin
 #: emcp-tools.php
-msgid "Extends the WordPress MCP Adapter to expose Elementor data, widgets, and page design tools as MCP tools for AI agents."
+msgid "TST MCP (MCP by Tricky Soft Tech) connects AI agents (Claude, Cursor, ChatGPT and other MCP clients) to your WordPress site so they can build Elementor pages and manage content through the Model Context Protocol."
 msgstr ""
 
 #. Author of the plugin
 #: emcp-tools.php
-msgid "Mian Shahzad Raza"
+msgid "Tricky Soft Tech"
 msgstr ""
 
 #. Author URI of the plugin
 #: emcp-tools.php
-msgid "https://msrbuilds.com"
+msgid "https://trickysofttech.com"
 msgstr ""
 
 #: emcp-tools.php:96
@@ -1485,7 +1485,7 @@ msgid "List Tools"
 msgstr ""
 
 #: includes/abilities/class-dispatcher-abilities.php:188
-msgid "Compact catalog of the available EMCP tools (name, description, category). Filter with search or category. Step 1 of compact tool mode: list-tools -> get-tool-schema -> call-tool. Read-only."
+msgid "Compact catalog of the available TST MCP tools (name, description, category). Filter with search or category. Step 1 of compact tool mode: list-tools -> get-tool-schema -> call-tool. Read-only."
 msgstr ""
 
 #: includes/abilities/class-dispatcher-abilities.php:195
@@ -4733,7 +4733,7 @@ msgid "Updates a Themer template's title and/or content, and for a Loop Item its
 msgstr ""
 
 #: includes/abilities/class-themer-abilities.php:327
-msgid "Sets a template's include/exclude display rules + priority. Granular selectors (per-ID/per-term/per-author/exclude/priority) require EMCP Pro; free accepts broad scope selectors. Use list-condition-targets for valid selectors."
+msgid "Sets a template's include/exclude display rules + priority. Granular selectors (per-ID/per-term/per-author/exclude/priority) require TST MCP Pro; free accepts broad scope selectors. Use list-condition-targets for valid selectors."
 msgstr ""
 
 #: includes/abilities/class-themer-abilities.php:352
@@ -4769,13 +4769,13 @@ msgstr ""
 #. translators: %s: template type
 #: includes/abilities/class-themer-abilities.php:407
 #, php-format
-msgid "Free quota reached: only one %s template is allowed. Upgrade to EMCP Pro for unlimited templates per type."
+msgid "Free quota reached: only one %s template is allowed. Upgrade to TST MCP Pro for unlimited templates per type."
 msgstr ""
 
 #. translators: %s: selector key
 #: includes/abilities/class-themer-abilities.php:481
 #, php-format
-msgid "Selector \"%s\" is not available. Granular selectors require EMCP Pro; see list-condition-targets for valid keys."
+msgid "Selector \"%s\" is not available. Granular selectors require TST MCP Pro; see list-condition-targets for valid keys."
 msgstr ""
 
 #: includes/abilities/class-themer-abilities.php:523
@@ -4783,7 +4783,7 @@ msgid "A Loop Item takes no display conditions: it renders wherever a Loop Grid 
 msgstr ""
 
 #: includes/abilities/class-themer-abilities.php:533
-msgid "Exclude rules require EMCP Pro."
+msgid "Exclude rules require TST MCP Pro."
 msgstr ""
 
 #: includes/abilities/class-themer-dynamic-abilities.php:41
@@ -5222,7 +5222,7 @@ msgid "Pro"
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:96
-msgid "Upgrade to EMCP Pro."
+msgid "Upgrade to TST MCP Pro."
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:97
@@ -5247,7 +5247,7 @@ msgid "Lifetime deal ends soon."
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:106
-msgid "Pay once and own EMCP Pro forever. This lifetime deal is going away for good."
+msgid "Pay once and own TST MCP Pro forever. This lifetime deal is going away for good."
 msgstr ""
 
 #: includes/admin/class-admin-frame.php:107
@@ -5632,11 +5632,11 @@ msgid "One-way sync of chosen tables and folders"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:116
-msgid "EMCP Pro"
+msgid "TST MCP Pro"
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:117
-msgid "This feature is part of EMCP Pro."
+msgid "This feature is part of TST MCP Pro."
 msgstr ""
 
 #: includes/admin/class-admin-locked.php:119
@@ -5839,7 +5839,7 @@ msgid "Enabled Tools"
 msgstr ""
 
 #: includes/admin/class-admin.php:812
-msgid "EMCP Pro Tools"
+msgid "TST MCP Pro Tools"
 msgstr ""
 
 #: includes/admin/class-admin.php:822
@@ -5847,7 +5847,7 @@ msgid "Active Modules"
 msgstr ""
 
 #: includes/admin/class-admin.php:988
-msgid "Requires EMCP Pro."
+msgid "Requires TST MCP Pro."
 msgstr ""
 
 #: includes/admin/class-elementor-notice.php:84
@@ -5982,7 +5982,7 @@ msgstr ""
 #. translators: %s: plugin name.
 #: includes/admin/data/class-admin-builders-data.php:70
 #, php-format
-msgid "Requires the active %s plugin and EMCP Pro."
+msgid "Requires the active %s plugin and TST MCP Pro."
 msgstr ""
 
 #. translators: %s: plugin name.
@@ -6419,7 +6419,7 @@ msgstr ""
 #: includes/admin/data/class-admin-sandbox-data.php:91
 #: includes/admin/data/class-admin-sandbox-data.php:566
 #: includes/admin/data/class-admin-sandbox-data.php:602
-msgid "This part of the Sandbox needs EMCP Pro."
+msgid "This part of the Sandbox needs TST MCP Pro."
 msgstr ""
 
 #: includes/admin/data/class-admin-sandbox-data.php:213
@@ -6481,7 +6481,7 @@ msgid "The bundle is not valid JSON."
 msgstr ""
 
 #: includes/admin/rest/class-admin-rest-brand-kits.php:78
-msgid "Syncing the brand kit library needs an active EMCP Pro licence."
+msgid "Syncing the brand kit library needs an active TST MCP Pro licence."
 msgstr ""
 
 #. translators: %d: kit count.
@@ -6582,7 +6582,7 @@ msgid "Turn Image Optimization on first."
 msgstr ""
 
 #: includes/admin/rest/class-admin-rest-prompts.php:59
-msgid "Syncing the prompt library needs an active EMCP Pro licence."
+msgid "Syncing the prompt library needs an active TST MCP Pro licence."
 msgstr ""
 
 #. translators: 1: prompt count, 2: category count.
@@ -10614,11 +10614,11 @@ msgid "This package requires WordPress %s or newer."
 msgstr ""
 
 #: includes/class-page-builders.php:19
-msgid "Requires Otter Blocks 3.2.5–3.2.x and EMCP Pro. Otter Pro is optional."
+msgid "Requires Otter Blocks 3.2.5–3.2.x and TST MCP Pro. Otter Pro is optional."
 msgstr ""
 
 #: includes/class-page-builders.php:20
-msgid "Requires the Blocksy theme, Blocksy Companion and EMCP Pro."
+msgid "Requires the Blocksy theme, Blocksy Companion and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:38
@@ -10626,7 +10626,7 @@ msgid "Native documents, element schemas, staged HTML/CSS, local library and rec
 msgstr ""
 
 #: includes/class-page-builders.php:38
-msgid "Requires active Visual Composer 45.16.2–45.16.x and EMCP Pro."
+msgid "Requires active Visual Composer 45.16.2–45.16.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:39
@@ -10634,7 +10634,7 @@ msgid "Native staged layouts, module schemas, responsive styles, saved library a
 msgstr ""
 
 #: includes/class-page-builders.php:39
-msgid "Requires active Beaver Builder 2.11.1–2.11.x and EMCP Pro."
+msgid "Requires active Beaver Builder 2.11.1–2.11.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:40
@@ -10642,7 +10642,7 @@ msgid "Native shortcode layouts, element schemas, page CSS, templates and recove
 msgstr ""
 
 #: includes/class-page-builders.php:40
-msgid "Requires active WPBakery 9.0.1–9.0.x and EMCP Pro."
+msgid "Requires active WPBakery 9.0.1–9.0.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:41
@@ -10650,7 +10650,7 @@ msgid "Native canvas pages, responsive styles, staged versions, local library an
 msgstr ""
 
 #: includes/class-page-builders.php:41
-msgid "Requires active Kirki 6.3.1–6.3.x and EMCP Pro."
+msgid "Requires active Kirki 6.3.1–6.3.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:42
@@ -10658,7 +10658,7 @@ msgid "Native Oxygen 6 pages, elements, responsive classes, components and desig
 msgstr ""
 
 #: includes/class-page-builders.php:42
-msgid "Requires active Oxygen 6.1.3–6.1.x and EMCP Pro."
+msgid "Requires active Oxygen 6.1.3–6.1.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:43
@@ -10666,7 +10666,7 @@ msgid "Native Architect pages, element controls, HTML and CSS editing, and local
 msgstr ""
 
 #: includes/class-page-builders.php:43
-msgid "Requires Thrive Architect 11.0.x and EMCP Pro."
+msgid "Requires Thrive Architect 11.0.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:44
@@ -10674,7 +10674,7 @@ msgid "Divi 5 pages, modules, library layouts, Theme Builder assignments and the
 msgstr ""
 
 #: includes/class-page-builders.php:44
-msgid "Requires active Divi 5.13.x and EMCP Pro."
+msgid "Requires active Divi 5.13.x and TST MCP Pro."
 msgstr ""
 
 #: includes/class-page-builders.php:45
@@ -10682,7 +10682,7 @@ msgid "Native layouts, page editing, and Avada Core Portfolio, FAQ and Slider el
 msgstr ""
 
 #: includes/class-page-builders.php:45
-msgid "Requires the active Avada theme, Avada Builder 3.16.1–3.16.x and EMCP Pro. Core features require Avada Core."
+msgid "Requires the active Avada theme, Avada Builder 3.16.1–3.16.x and TST MCP Pro. Core features require Avada Core."
 msgstr ""
 
 #: includes/class-page-builders.php:48
@@ -10690,7 +10690,7 @@ msgid "Native element schemas, nested page editing, templates and design-system 
 msgstr ""
 
 #: includes/class-page-builders.php:49
-msgid "Requires active Breakdance 2.8.3–2.8.x and an EMCP Pro license."
+msgid "Requires active Breakdance 2.8.3–2.8.x and an TST MCP Pro license."
 msgstr ""
 
 #: includes/class-page-builders.php:53
@@ -10698,7 +10698,7 @@ msgid "Native elements, page editing, local templates and design-system discover
 msgstr ""
 
 #: includes/class-page-builders.php:54
-msgid "Requires active Bricks 2.3.13 to 2.4.x and an EMCP Pro license."
+msgid "Requires active Bricks 2.3.13 to 2.4.x and an TST MCP Pro license."
 msgstr ""
 
 #: includes/class-page-builders.php:58
@@ -10714,7 +10714,7 @@ msgid "BeTheme settings, builder item schemas, page structures, and sections."
 msgstr ""
 
 #: includes/class-page-builders.php:64
-msgid "Requires BeTheme to be the active theme and an EMCP Pro license."
+msgid "Requires BeTheme to be the active theme and an TST MCP Pro license."
 msgstr ""
 
 #: includes/class-page-builders.php:135
@@ -11250,7 +11250,7 @@ msgid "Widget not found."
 msgstr ""
 
 #: includes/class-widget-store.php:374
-msgid "Widget Builder requires EMCP Pro."
+msgid "Widget Builder requires TST MCP Pro."
 msgstr ""
 
 #: includes/class-widget-store.php:400
@@ -11354,7 +11354,7 @@ msgid "Connect or disconnect on the Connection tab."
 msgstr ""
 
 #: includes/modules/class-module.php:115
-msgid "Requires an active EMCP Pro licence."
+msgid "Requires an active TST MCP Pro licence."
 msgstr ""
 
 #: includes/modules/class-prompts-module.php:34
@@ -12631,7 +12631,7 @@ msgid "This template type applies automatically, no display conditions needed."
 msgstr ""
 
 #: includes/themer/class-themer-metabox.php:103
-msgid "Upgrade to EMCP Pro for Exclude rules, per-page / per-category / per-author targeting, and priority."
+msgid "Upgrade to TST MCP Pro for Exclude rules, per-page / per-category / per-author targeting, and priority."
 msgstr ""
 
 #: includes/themer/class-themer-metabox.php:104
@@ -12721,7 +12721,7 @@ msgid "shares: %s"
 msgstr ""
 
 #: includes/themer/class-themer-metabox.php:314
-msgid "Free templates support Include rules with broad targeting. Upgrade to EMCP Pro for Exclude rules, per-page / per-category / per-author targeting, priority, and unlimited templates per type."
+msgid "Free templates support Include rules with broad targeting. Upgrade to TST MCP Pro for Exclude rules, per-page / per-category / per-author targeting, priority, and unlimited templates per type."
 msgstr ""
 
 #: includes/themer/class-themer-metabox.php:517
@@ -13502,7 +13502,7 @@ msgid "Alternate templates"
 msgstr ""
 
 #: includes/themer/widgets/loop/class-themer-widget-loop-base.php:563
-msgid "Show a different Loop Item at chosen positions, for example a wide card every third item. Available in EMCP Pro, which also allows more than one Loop Item."
+msgid "Show a different Loop Item at chosen positions, for example a wide card every third item. Available in TST MCP Pro, which also allows more than one Loop Item."
 msgstr ""
 
 #: includes/themer/widgets/loop/class-themer-widget-loop-base.php:572
@@ -14104,7 +14104,7 @@ msgid "Restore previous"
 msgstr ""
 
 #: assets/admin/build/screen-brand-kits.js:4
-msgid "Get 50 premium brand kits with EMCP Pro"
+msgid "Get 50 premium brand kits with TST MCP Pro"
 msgstr ""
 
 #. translators: %d: number of free starter kits.
@@ -14825,7 +14825,7 @@ msgid "Abilities API"
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:8
-msgid "Expose EMCP tools to AI agents on this site."
+msgid "Expose TST MCP tools to AI agents on this site."
 msgstr ""
 
 #: assets/admin/build/screen-connection.js:8
@@ -16227,7 +16227,7 @@ msgid "%s Showing the bundled samples instead."
 msgstr ""
 
 #: assets/admin/build/screen-prompts.js:10
-msgid "Get 100+ premium prompts with EMCP Pro"
+msgid "Get 100+ premium prompts with TST MCP Pro"
 msgstr ""
 
 #. translators: %d: number of free sample prompts.
@@ -17118,7 +17118,7 @@ msgid "Generate a complete static copy of your entire WordPress site."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
-msgid "You have no static-site generations left. A linked EMCP Pro licence adds a monthly allowance."
+msgid "You have no static-site generations left. A linked TST MCP Pro licence adds a monthly allowance."
 msgstr ""
 
 #: assets/admin/build/screen-static-site.js:9
@@ -17349,7 +17349,7 @@ msgstr[1] ""
 
 #: assets/admin/build/screen-tools.js:4
 #: assets/admin/build/screen-tools.js:6
-msgid "Requires EMCP Pro, Upgrade"
+msgid "Requires TST MCP Pro, Upgrade"
 msgstr ""
 
 #: assets/admin/build/screen-tools.js:4

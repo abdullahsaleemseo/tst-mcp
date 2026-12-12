@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud HTTP transport (JSON + form POST), with a test-injectable seam.
+ * TST MCP Cloud HTTP transport (JSON + form POST), with a test-injectable seam.
  *
  * @package EMCP_Tools
  */

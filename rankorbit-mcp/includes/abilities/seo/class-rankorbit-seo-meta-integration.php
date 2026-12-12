@@ -2,7 +2,7 @@
 /**
  * TST MCP: shared base for the Yoast SEO and Rank Math adapters.
  *
- * Written for this fork (not upstream code). It sits on the upstream
+ * Written for TST MCP (original code). It sits on the
  * EMCP_Tools_SEO_Integration two-dispatcher base and adds what both adapters
  * share: per-object permission checks, argument validation, a site-wide SEO
  * audit, and the common read/write operation map. Each adapter supplies the

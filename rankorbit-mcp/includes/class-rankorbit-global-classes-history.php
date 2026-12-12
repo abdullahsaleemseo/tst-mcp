@@ -2,7 +2,7 @@
 /**
  * TST MCP: History (undo) for Elementor global class writes.
  *
- * Written for this fork. create-, update-, delete- and reorder-global-class
+ * Written for TST MCP. create-, update-, delete- and reorder-global-class
  * write through Elementor's Global_Classes_Repository and were not recorded
  * in History, so they could not be undone and left no audit trail. Each write
  * now records the whole class set (items and order) as it was before, and an
@@ -15,7 +15,7 @@
  * the History entry and put back by the undo, so the restored class is applied
  * to the same elements again.
  *
- * Hooks into the upstream change log through its extension filters
+ * Hooks into the core change log through its extension filters
  * (emcp_tools_change_apply_rollback, emcp_tools_change_current_hash), so it
  * also works for an undo from the admin History screen.
  *

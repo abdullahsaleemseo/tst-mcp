@@ -9,7 +9,7 @@
  * preserves the content (issue documented in the Kadence integration).
  *
  * Instead of replicating each pack's save() in PHP (brittle, per-block work),
- * this class automates the recovery itself: when a post an EMCP tool flagged is
+ * this class automates the recovery itself: when a post an TST MCP tool flagged is
  * opened in the block editor, a small script finds the invalid blocks from the
  * covered namespaces and replaces each with a fresh client-side clone —
  * `createBlock( name, attributes, innerBlocks )`, exactly what the "Attempt

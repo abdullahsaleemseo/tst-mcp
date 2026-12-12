@@ -518,7 +518,7 @@ final class EMCP_Tools_Pro_Loader {
 		}
 
 		// Tutor LMS (3.19.0): course, content, quiz and enrolment undo, and the lesson guard (D10),
-		// on every request. The guard acts only while an EMCP tool runs.
+		// on every request. The guard acts only while an TST MCP tool runs.
 		if ( class_exists( 'EMCP_Tools_Tutor_History' ) ) {
 			EMCP_Tools_Tutor_History::boot();
 		}

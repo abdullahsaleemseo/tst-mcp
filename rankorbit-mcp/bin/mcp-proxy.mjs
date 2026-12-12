@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * MCP Tools for WordPress & Page Builders — stdio-to-HTTP proxy (multi-site capable)
+ * TST MCP — stdio-to-HTTP proxy (multi-site capable)
  *
  * Bridges the MCP stdio transport (Claude Desktop, Claude Code, etc.) to the
  * WordPress MCP Adapter HTTP endpoint. Supports a SITE REGISTRY so one session
@@ -37,7 +37,7 @@ const MCP_REST_PATH = '/mcp/tst-mcp-server';
 // A named User-Agent so WAFs/CDNs (Cloudflare, etc.) that block requests with
 // a missing/empty UA don't reject the proxy as a bot. Aggressive bot-protection
 // modes may still block it — those need a host-side allow rule for the MCP path.
-const PROXY_UA = 'emcp-proxy/1.9.2 (+https://emcptools.com; MCP client)';
+const PROXY_UA = 'tst-mcp-proxy (MCP client)';
 const MCP_LOG_FILE = process.env.MCP_LOG_FILE || '';
 const MCP_PROTOCOL_VERSION = process.env.MCP_PROTOCOL_VERSION || '';
 
@@ -417,7 +417,7 @@ function runProxy() {
     }
   }
 
-  logStderr('MCP Tools for WordPress & Page Builders proxy starting');
+  logStderr('TST MCP proxy starting');
   logStderr(`Sites: ${Object.keys(sites).join(', ')} (active: ${state.active})`);
   if (siteCount > 1) logStderr('Multi-site mode: emcp_list_sites / emcp_use_site available.');
 

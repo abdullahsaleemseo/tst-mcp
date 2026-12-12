@@ -1448,7 +1448,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
-			// TST MCP: free in this fork (own adapter, not the upstream Pro one).
+			// TST MCP: free in this build (own adapter, not a separate Pro add-on).
 			'wp_yoast'         => array(
 				'platform' => 'plugins',
 				'group'    => 'seo',
@@ -1473,7 +1473,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
-			// TST MCP: free in this fork (own adapter, not the upstream Pro one).
+			// TST MCP: free in this build (own adapter, not a separate Pro add-on).
 			'wp_rankmath'      => array(
 				'platform' => 'plugins',
 				'group'    => 'seo',
@@ -2371,7 +2371,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 			),
 		);
 
-		// EMCP Cloud — free module, but the tools only register once the site is
+		// TST MCP Cloud — free module, but the tools only register once the site is
 		// actually connected to a cloud account, so the whole section is gated on
 		// that rather than showing toggles that control nothing.
 		if ( class_exists( 'EMCP_Tools_Cloud_Module' ) && EMCP_Tools_Cloud_Module::is_enabled()
@@ -2560,7 +2560,7 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 
 		// SEO & Accessibility toolkit (Pro) + Widget Builder (Pro). ALWAYS added
 		// to the catalog so free users see the (locked) Pro surface; get_all_tools()
-		// flags each 'pro' category "Requires EMCP Pro" and disables its toggles on
+		// flags each 'pro' category "Requires TST MCP Pro" and disables its toggles on
 		// free builds, and the abilities themselves stay license-gated. Bare block
 		// keeps the two category assignments grouped.
 		{

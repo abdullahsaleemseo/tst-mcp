@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class EMCP_Tools_Changelog_Parser {
 
-	const ISSUES = 'https://github.com/msrbuilds/elementor-mcp/issues/';
+	const ISSUES = 'https://mcp.trickysofttech.com/changelog/';
 
 	const ALLOWED = array(
 		'strong' => array(),

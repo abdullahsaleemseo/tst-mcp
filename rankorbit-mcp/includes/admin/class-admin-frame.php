@@ -76,7 +76,7 @@ final class EMCP_Tools_Admin_Frame {
 	 * @return array[]
 	 */
 	public static function announcements( bool $show_upgrade ): array {
-		// TST MCP: no upstream promotions (Cloud, Pro, lifetime deal, community).
+		// TST MCP: no promotions (Cloud, Pro, lifetime deal, community).
 		return array();
 		$list = array(
 			array(
@@ -321,16 +321,16 @@ final class EMCP_Tools_Admin_Frame {
 		if ( isset( $links['affiliate'] ) ) {
 			$html .= '<a class="eui-frame-iconlink" href="' . esc_url( $links['affiliate']['url'] ) . '" aria-label="' . esc_attr__( 'Affiliate', 'emcp-tools' ) . '" title="' . esc_attr__( 'Affiliate', 'emcp-tools' ) . '">' . EMCP_Tools_Admin_Icons::svg( 'dollar-sign', 18 ) . '</a>';
 		}
-		// TST MCP: no changelog link (the upstream changelog screen is not
-		// in this fork and the link answered 403) and no notifications bell (the
-		// upstream feed is not fetched, so it would always be empty).
+		// TST MCP: no changelog link (the changelog screen is not
+		// in this build and the link answered 403) and no notifications bell (the
+		// remote feed is not fetched, so it would always be empty).
 		$bell_label = $unread > 0
 			/* translators: %d: number of unread notifications. */
 			? sprintf( _n( 'Notifications (%d unread)', 'Notifications (%d unread)', $unread, 'emcp-tools' ), $unread )
 			: __( 'Notifications', 'emcp-tools' );
 		$bell       = '<button type="button" class="eui-frame-iconlink eui-frame-bell" data-emcp-notifications-open aria-label="' . esc_attr( $bell_label ) . '" title="' . esc_attr( $bell_label ) . '">' . EMCP_Tools_Admin_Icons::svg( 'bell', 18 )
 			. '<span class="eui-frame-bell__dot" data-emcp-unread' . ( $unread > 0 ? '' : ' hidden' ) . '></span></button>';
-		unset( $bell ); // TST MCP: kept for upstream merges, not output.
+		unset( $bell ); // TST MCP: kept for reference, not output.
 		$avatar     = '' !== ( $user['avatar'] ?? '' )
 			? '<img class="eui-frame-avatar" src="' . esc_url( $user['avatar'] ) . '" alt="" width="32" height="32" />'
 			: '<span class="eui-frame-avatar" aria-hidden="true">' . esc_html( $user['initials'] ?? '' ) . '</span>';

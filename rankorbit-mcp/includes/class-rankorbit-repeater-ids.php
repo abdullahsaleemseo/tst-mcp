@@ -2,7 +2,7 @@
 /**
  * TST MCP: give every Elementor repeater row the ids Elementor expects.
  *
- * Written for this fork. Elementor's own editor adds an `_id` to every
+ * Written for TST MCP. Elementor's own editor adds an `_id` to every
  * repeater row (form fields, icon list items, price list items, slides, tabs)
  * and Elementor Pro gives every form field a `custom_id`. Rows created through
  * MCP tools often had neither, so a form rendered its inputs as

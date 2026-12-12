@@ -1,6 +1,6 @@
 <?php
 /**
- * Static Site module (free, off by default). Generations are metered by EMCP Cloud.
+ * Static Site module (free, off by default). Generations are metered by the cloud service.
  *
  * @package EMCP_Tools
  */
@@ -71,7 +71,7 @@ class EMCP_Tools_Static_Site_Module extends EMCP_Tools_Module {
 	public function render_settings(): void {}
 
 	public static function is_enabled(): bool {
-		// TST MCP: Static Site depends on EMCP Cloud, removed from this fork.
+		// TST MCP: Static Site depends on TST MCP Cloud, removed from this build.
 		return false;
 	}
 

@@ -3,7 +3,7 @@
  * Sandbox Cloud abilities — export/import any sandbox artifact (block/widget/
  * snippet) as a portable bundle over the cloud contract.
  *
- * This is the single MCP surface a future EMCP Cloud client reuses: it does
+ * This is the single MCP surface a future TST MCP Cloud client reuses: it does
  * not know or care which concrete store backs a given artifact kind, only
  * that the resolved store implements EMCP_Tools_Sandbox_Artifact. Two tools:
  *

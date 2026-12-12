@@ -1,8 +1,8 @@
 <?php
 /**
- * EMCP Cloud MCP abilities — status, backup, list, pull, config sync.
+ * TST MCP Cloud MCP abilities — status, backup, list, pull, config sync.
  *
- * Free tree. Registered only when the site is connected to EMCP Cloud (the
+ * Free tree. Registered only when the site is connected to TST MCP Cloud (the
  * Cloud module is active and a token bundle is stored). Each tool delegates to
  * EMCP_Tools_Cloud_Sync and requires manage_options.
  *

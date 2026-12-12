@@ -173,7 +173,7 @@ final class EMCP_Tools_Attention_Updates extends EMCP_Tools_Attention_Base {
 	}
 }
 
-/** EMCP Cloud disconnected while Marketplace installs depend on it. */
+/** TST MCP Cloud disconnected while Marketplace installs depend on it. */
 final class EMCP_Tools_Attention_Cloud extends EMCP_Tools_Attention_Base {
 	public function id(): string {
 		return 'cloud-disconnected';

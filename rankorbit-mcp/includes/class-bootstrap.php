@@ -575,7 +575,7 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/forms/class-cf7-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-slimseo-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-visibility-integration.php';
-		// TST MCP: free Yoast SEO and Rank Math adapters written for this fork.
+		// TST MCP: free Yoast SEO and Rank Math adapters written for TST MCP.
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-seo-meta-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-yoast-integration.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/seo/class-rankorbit-rankmath-integration.php';
@@ -782,10 +782,10 @@ class EMCP_Tools_Bootstrap {
 		add_action( 'admin_init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults' ), 20 );
 		// TST MCP: also on the first front-end / REST / MCP request after an update.
 		add_action( 'init', array( 'RankOrbit_MCP_Schema_Module', 'apply_defaults_early' ), 1 );
-		// TST MCP: Static Site needs EMCP Cloud credits, so it is not registered.
+		// TST MCP: Static Site needs TST MCP Cloud credits, so it is not registered.
 		$emcp_modules->register( new EMCP_Tools_Agent_Skills_Module() );
 		$emcp_modules->register( new EMCP_Tools_SVG_Support_Module() );
-		// TST MCP: the EMCP Cloud module (emcptools.com) is not registered.
+		// TST MCP: the TST MCP Cloud module (mcp.trickysofttech.com) is not registered.
 		EMCP_Tools_Pro_Loader::register_modules( $emcp_modules );
 		do_action( 'emcp_tools_register_modules', $emcp_modules );
 		$emcp_modules->apply_defaults();
@@ -799,9 +799,9 @@ class EMCP_Tools_Bootstrap {
 		( new EMCP_Tools_Admin_Bar() )->init();
 
 
-		// TST MCP: the upstream GitHub updater is not started. It would
-		// replace this fork with the original plugin. Updates are installed
-		// manually from this fork's releases.
+		// TST MCP: the bundled GitHub updater is not started. It would
+		// replace this build with a different plugin. Updates are installed
+		// manually from this build's releases.
 	}
 
 	/**
@@ -832,7 +832,7 @@ class EMCP_Tools_Bootstrap {
 		EMCP_Tools_Pro_Loader::load_admin();
 		EMCP_Tools_Pro_Loader::wire_admin_hooks();
 
-		// TST MCP: the upstream "Upgrade to Pro" admin notice is not loaded.
+		// TST MCP: the "Upgrade to Pro" admin notice is not loaded.
 
 	}
 

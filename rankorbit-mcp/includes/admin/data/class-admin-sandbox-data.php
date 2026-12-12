@@ -307,7 +307,7 @@ final class EMCP_Tools_Admin_Sandbox_Data {
 		foreach ( array( 'widgets', 'snippets', 'blocks' ) as $type ) {
 			$rows    = $this->all_rows( $type );
 			$active  = count( array_filter( array_column( $rows, 'active' ) ) );
-			// TST MCP: Widgets and Blocks are Pro features this fork does not include.
+			// TST MCP: Widgets and Blocks are Pro features this build does not include.
 			if ( true !== self::can( $type ) && ! $rows ) {
 				continue;
 			}

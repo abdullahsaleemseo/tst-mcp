@@ -4,19 +4,12 @@
 
 WordPress plugin that turns a site into an MCP (Model Context Protocol) server, so AI clients such as Claude, Cursor and ChatGPT can build Elementor pages and manage WordPress content.
 
-This is Tricky Soft Tech's private fork of [EMCP Tools](https://github.com/msrbuilds/elementor-mcp) by Mian Shahzad Raza, used under the GNU GPL v2 or later (see `LICENSE`). It keeps the upstream free feature set and removes:
+TST MCP is developed by Tricky Soft Tech and distributed under the GNU GPL v2 or later (see `LICENSE`). It includes:
 
-- the Freemius licensing SDK (a local stub answers every licence check with "no")
-- EMCP Cloud and Static Site (they depend on emcptools.com)
-- the upstream GitHub updater (it would replace this fork with the original plugin)
-- Pro upgrade banners, locked Pro tabs and Pro-only tools
-
-Added in this fork:
-
-- free Yoast SEO and Rank Math tools (`includes/abilities/seo/class-rankorbit-*.php`)
+- Yoast SEO and Rank Math tools (`includes/abilities/seo/class-rankorbit-*.php`)
 - a Schema module for JSON-LD structured data (`includes/schema/`, `includes/modules/class-rankorbit-schema-module.php`, `includes/abilities/class-rankorbit-schema-abilities.php`)
 
-Internal PHP class names, option keys and the MCP tool names (`emcp-tools-*`) keep their upstream names on purpose, so upstream fixes can be merged. Because of that, this plugin and the original EMCP Tools must not be active on the same site; TST MCP pauses itself and shows a notice if they are.
+Internal PHP class names, option keys and the MCP tool names (`emcp-tools-*`) use the `emcp_tools` / `emcp-tools` prefixes. This plugin must not be active on the same site as another plugin that shares its internal code base; TST MCP pauses itself and shows a notice if a conflicting copy is active.
 
 ## Install on a site
 

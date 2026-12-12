@@ -1,6 +1,6 @@
 <?php
 /**
- * Authenticated EMCP Cloud REST client (bearer + auto-refresh).
+ * Authenticated TST MCP Cloud REST client (bearer + auto-refresh).
  *
  * @package EMCP_Tools
  */
@@ -87,7 +87,7 @@ class EMCP_Tools_Cloud_Client {
 	}
 
 	/**
-	 * Upload the site's gateway credential to EMCP Cloud so the hosted gateway
+	 * Upload the site's gateway credential to TST MCP Cloud so the hosted gateway
 	 * can redeem it. The Cloud-side route is a Phase 2 concern; this is purely
 	 * the plugin-side client call.
 	 *
@@ -117,7 +117,7 @@ class EMCP_Tools_Cloud_Client {
 	}
 
 	/**
-	 * Delete the site's gateway credential from EMCP Cloud.
+	 * Delete the site's gateway credential from TST MCP Cloud.
 	 *
 	 * @return bool True on success.
 	 */

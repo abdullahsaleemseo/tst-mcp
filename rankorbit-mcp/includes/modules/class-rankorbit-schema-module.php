@@ -2,7 +2,7 @@
 /**
  * TST MCP: Schema module (free, on by default).
  *
- * Written for this fork. Outputs the site business profile and per-page
+ * Written for TST MCP. Outputs the site business profile and per-page
  * schema items as JSON-LD (joining the Yoast SEO or Rank Math graph when one
  * is present) and makes the schema-read / schema-write MCP tools available.
  *
@@ -20,7 +20,7 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 
 	const ID = 'schema';
 
-	/** Fork-local defaults version (kept apart from the upstream counter). */
+	/** Build-local defaults version (kept apart from the base counter). */
 	const DEFAULTS_OPTION  = 'rankorbit_mcp_defaults_version';
 	const DEFAULTS_VERSION = 4;
 
@@ -99,8 +99,8 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 	}
 
 	/**
-	 * Fork-local tool defaults, each step applied once per site. Runs on
-	 * admin_init after the upstream defaults (priority 20), so the upstream
+	 * Build-local tool defaults, each step applied once per site. Runs on
+	 * admin_init after the base defaults (priority 20), so the base
 	 * first-install step cannot switch the preset tools back off.
 	 *
 	 * v1: schema-write off (superseded by v2).
@@ -139,10 +139,10 @@ class RankOrbit_MCP_Schema_Module extends EMCP_Tools_Module {
 	}
 
 	/**
-	 * Apply pending fork defaults on any request (init), not only in wp-admin,
+	 * Apply pending build defaults on any request (init), not only in wp-admin,
 	 * so an update takes effect even when the next request is an MCP call.
-	 * Waits until the upstream defaults ran once (first install happens in
-	 * wp-admin), so the upstream first-install step cannot undo the preset.
+	 * Waits until the base defaults ran once (first install happens in
+	 * wp-admin), so the base first-install step cannot undo the preset.
 	 */
 	public static function apply_defaults_early(): void {
 		if ( (int) get_option( self::DEFAULTS_OPTION, 0 ) >= self::DEFAULTS_VERSION ) {

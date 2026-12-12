@@ -1,21 +1,25 @@
-# @msrbuilds/emcp-proxy
+# TST MCP — stdio proxy
 
-stdio↔HTTP proxy that connects MCP clients (Claude Desktop, Claude Code, Cursor, etc.) to a **remote** WordPress site running the [MCP Tools for WordPress & Page Builders (EMCP)](https://emcptools.com) plugin.
+stdio↔HTTP proxy that connects MCP clients (Claude Desktop, Claude Code, Cursor, etc.) to a **remote** WordPress site running the [TST MCP](https://mcp.trickysofttech.com) plugin.
 
 MCP clients like Claude Desktop only speak the **stdio** transport and launch their servers as a local subprocess. This proxy runs locally, accepts JSON-RPC over stdio, and forwards it to your WordPress site's MCP HTTP endpoint — handling authentication, the `Mcp-Session-Id` session lifecycle, and pretty/plain permalink detection for you.
 
-> Because the client launches it locally, the proxy must run on the **same machine as your MCP client**, not on the WordPress server. `npx` is the easiest way to do that without keeping a local copy in sync.
+> Because the client launches it locally, the proxy must run on the **same machine as your MCP client**, not on the WordPress server.
+
+> Most clients can connect directly to the HTTP endpoint (or via the public `mcp-remote` helper) using the config shown on the plugin's **Connect** screen. Use this proxy only if the HTTP transport gives you handshake trouble.
+
+This file (`mcp-proxy.mjs`) ships inside the plugin, under `bin/`. Copy it to the machine running your MCP client and run it with Node.js directly — no separate download needed.
 
 ## Usage (Claude Desktop)
 
-Add to `claude_desktop_config.json`:
+Add to `claude_desktop_config.json` (adjust the path to where you copied `mcp-proxy.mjs`):
 
 ```json
 {
   "mcpServers": {
-    "emcp-tools": {
-      "command": "npx",
-      "args": ["-y", "@msrbuilds/emcp-proxy@latest"],
+    "tst-mcp": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-proxy.mjs"],
       "env": {
         "WP_URL": "https://your-site.com",
         "WP_USERNAME": "admin",
@@ -36,9 +40,9 @@ Instead of the single `WP_URL` set, provide a **site registry** and drive severa
 ```json
 {
   "mcpServers": {
-    "emcp-tools": {
-      "command": "npx",
-      "args": ["-y", "@msrbuilds/emcp-proxy@latest"],
+    "tst-mcp": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-proxy.mjs"],
       "env": {
         "EMCP_SITES": "{\"acme\":{\"url\":\"https://acme.com\",\"username\":\"admin\",\"appPassword\":\"xxxx xxxx xxxx xxxx\"},\"globex\":{\"url\":\"https://globex.com\",\"username\":\"admin\",\"appPassword\":\"yyyy yyyy yyyy yyyy\"}}",
         "EMCP_DEFAULT_SITE": "acme"
@@ -71,7 +75,7 @@ Single-site `WP_URL` mode is unchanged and does **not** add these tools.
 ## Requirements
 
 - Node.js 18+ on the machine running the MCP client
-- WordPress with the MCP Tools for WordPress & Page Builders plugin active, and an Application Password
+- WordPress with the TST MCP plugin active, and an Application Password
 
 ## License
 

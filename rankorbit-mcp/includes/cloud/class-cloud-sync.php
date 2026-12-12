@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud sync: push/pull sandbox artifact bundles + config via the Cloud API.
+ * TST MCP Cloud sync: push/pull sandbox artifact bundles + config via the Cloud API.
  *
  * @package EMCP_Tools
  */

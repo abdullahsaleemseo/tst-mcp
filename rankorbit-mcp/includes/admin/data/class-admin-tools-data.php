@@ -118,7 +118,7 @@ final class EMCP_Tools_Admin_Tools_Data {
 				continue;
 			}
 			$pro_locked         = ! empty( $category['pro'] ) && ! $licensed;
-			// TST MCP: this fork has no Pro code, so Pro-only categories are hidden.
+			// TST MCP: this build has no Pro code, so Pro-only categories are hidden.
 			if ( $pro_locked ) {
 				continue;
 			}

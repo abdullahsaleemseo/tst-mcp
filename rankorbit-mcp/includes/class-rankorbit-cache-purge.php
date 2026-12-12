@@ -2,7 +2,7 @@
 /**
  * TST MCP: clear page caches after MCP writes.
  *
- * Written for this fork. Some MCP writes change a page without going through
+ * Written for TST MCP. Some MCP writes change a page without going through
  * wp_update_post() (Elementor data written straight to post meta, Yoast /
  * Rank Math / schema meta, settings), so the `save_post` hook that page-cache
  * plugins listen to never fires and visitors keep getting the old HTML. After

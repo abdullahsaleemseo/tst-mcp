@@ -1,4 +1,4 @@
-Third-party code bundled in the EMCP Tools admin scripts (assets/admin/build/)
+Third-party code bundled in the TST MCP admin scripts (assets/admin/build/)
 and in includes/admin/icons.php. Fonts carry their own licence files in
 assets/admin/fonts/ and assets/fonts/.
 

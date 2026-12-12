@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class EMCP_Tools_GitHub_Updater {
 
 	/** GitHub `owner/repo` the free releases live on. */
-	const REPO = 'msrbuilds/elementor-mcp';
+	const REPO = 'trickysofttech/tst-mcp';
 
 	/** Transient caching the parsed latest-release payload (limits API hits). */
 	const TRANSIENT = 'emcp_tools_github_release';
@@ -205,8 +205,8 @@ class EMCP_Tools_GitHub_Updater {
 		$info->name          = 'TST MCP';
 		$info->slug          = $this->slug;
 		$info->version       = $release['version'];
-		$info->author        = '<a href="https://msrbuilds.com">Mian Shahzad Raza</a>';
-		$info->homepage      = 'https://github.com/' . self::REPO;
+		$info->author        = '<a href="https://trickysofttech.com">Tricky Soft Tech</a>';
+		$info->homepage      = 'https://mcp.trickysofttech.com';
 		$info->download_link = $release['package'];
 		$info->trunk         = $release['package'];
 		$info->requires      = $release['requires'];

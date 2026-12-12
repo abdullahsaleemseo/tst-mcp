@@ -145,7 +145,7 @@ class EMCP_Tools_Admin {
 	 * @return bool
 	 */
 	public function ai_chat_tab_visible(): bool {
-		// TST MCP: AI Chat is a Pro feature this fork does not include.
+		// TST MCP: AI Chat is a Pro feature this build does not include.
 		return false;
 	}
 
@@ -208,7 +208,7 @@ class EMCP_Tools_Admin {
 				self::PAGE_SLUG . '-history'    => __( 'History', 'emcp-tools' ),
 				self::PAGE_SLUG . '-changelog'  => __( 'Changelog', 'emcp-tools' ),
 			);
-			// TST MCP: this fork has no Pro code, so tabs that only show a
+			// TST MCP: this build has no Pro code, so tabs that only show a
 			// locked "upgrade" screen are left out of the menu.
 			foreach ( array( 'ai-chat', 'memory', 'migrate', 'marketplace', 'static-site', 'templates', 'skills', 'changelog' ) as $emcp_pro_tab ) {
 				unset( $this->submenus[ self::PAGE_SLUG . '-' . $emcp_pro_tab ] );
@@ -835,7 +835,7 @@ class EMCP_Tools_Admin {
 		foreach ( $this->get_all_tools() as $category ) {
 			foreach ( $category['tools'] as $slug => $tool ) {
 				$catalog_tools[ $slug ] = true;
-				// Elementor Pro is a separate product, not an EMCP Pro tool.
+				// Elementor Pro is a separate product, not an TST MCP Pro tool.
 				if ( in_array( 'pro', $tool['badges'] ?? array(), true ) ) {
 					$pro_tools[ $slug ] = true;
 				}
@@ -1004,7 +1004,7 @@ class EMCP_Tools_Admin {
 		// Pro sections are always present in the catalog so free users see the
 		// (locked) Pro surface. On a build without a usable Pro license, lock
 		// every tool in a `pro` category — disable its toggle and swap in a
-		// "Requires EMCP Pro" note — and ensure it carries the `pro` badge. On a
+		// "Requires TST MCP Pro" note — and ensure it carries the `pro` badge. On a
 		// licensed build the category's own availability (e.g. WooCommerce active)
 		// is left untouched, and the abilities themselves stay license-gated.
 		$emcp_is_pro = function_exists( 'emcp_tools_fs' ) && emcp_tools_fs()->can_use_premium_code();

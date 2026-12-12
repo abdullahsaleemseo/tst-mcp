@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud OAuth client: DCR -> authorize -> callback -> token -> refresh -> revoke.
+ * TST MCP Cloud OAuth client: DCR -> authorize -> callback -> token -> refresh -> revoke.
  *
  * @package EMCP_Tools
  */

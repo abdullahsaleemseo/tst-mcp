@@ -3,7 +3,7 @@
  * TST MCP: schema.org types the Schema module understands, and the
  * validation and normalising of schema items.
  *
- * Written for this fork. A schema item is { type, data } where data is the
+ * Written for TST MCP. A schema item is { type, data } where data is the
  * JSON-LD object for that type (schema.org property names) without @context.
  * Known types get their required properties checked (the ones Google's rich
  * result documentation marks required); any other schema.org type is accepted

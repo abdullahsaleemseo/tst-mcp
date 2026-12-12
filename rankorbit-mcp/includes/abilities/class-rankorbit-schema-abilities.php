@@ -2,7 +2,7 @@
 /**
  * TST MCP: schema (structured data) tools.
  *
- * Written for this fork. Two dispatcher tools on the upstream SEO
+ * Written for TST MCP. Two dispatcher tools on the base SEO
  * two-dispatcher base (which records post meta before-images in History):
  * `schema-read` and `schema-write`. They manage the site business profile
  * (LocalBusiness / Organization / Person) and per-page schema items of any

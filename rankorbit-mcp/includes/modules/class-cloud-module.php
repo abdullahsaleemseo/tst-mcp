@@ -1,6 +1,6 @@
 <?php
 /**
- * EMCP Cloud module (free, on by default). Boots the OAuth client admin flow.
+ * TST MCP Cloud module (free, on by default). Boots the OAuth client admin flow.
  *
  * @package EMCP_Tools
  */
@@ -62,7 +62,7 @@ class EMCP_Tools_Cloud_Module extends EMCP_Tools_Module {
 	 * @return bool
 	 */
 	public static function is_enabled(): bool {
-		// TST MCP: EMCP Cloud is removed from this fork.
+		// TST MCP: TST MCP Cloud is removed from this build.
 		return false;
 	}
 }

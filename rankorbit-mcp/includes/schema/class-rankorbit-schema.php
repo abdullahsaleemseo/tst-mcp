@@ -2,7 +2,7 @@
 /**
  * TST MCP: schema storage and front-end output.
  *
- * Written for this fork. Storage:
+ * Written for TST MCP. Storage:
  * - Site business profile: option `rankorbit_schema_profile` = { type, data, updated }.
  * - Page items: post meta `_rankorbit_schema` = list of { id, type, data, enabled, updated }.
  *

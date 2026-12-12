@@ -113,7 +113,7 @@ trait EMCP_Tools_Admin_Tool_Groups_Trait {
 	}
 
 	/**
-	 * The EMCP Cloud + Marketplace tool slugs.
+	 * The TST MCP Cloud + Marketplace tool slugs.
 	 *
 	 * Doubly conditional: the Cloud module must be on AND the site must be
 	 * connected to an account, so their absence is the normal case and must not

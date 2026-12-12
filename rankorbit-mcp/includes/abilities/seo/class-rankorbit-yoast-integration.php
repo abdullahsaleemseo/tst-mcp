@@ -1,6 +1,6 @@
 <?php
 /**
- * TST MCP: Yoast SEO adapter (free in this fork).
+ * TST MCP: Yoast SEO adapter (free in this build).
  *
  * Two dispatcher tools, `yoast-read` / `yoast-write`, over the data Yoast SEO
  * (free) stores:

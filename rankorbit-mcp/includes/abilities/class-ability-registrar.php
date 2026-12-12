@@ -449,7 +449,7 @@ class EMCP_Tools_Ability_Registrar {
 		if ( class_exists( 'EMCP_Tools_Visibility_Integration' ) ) {
 			$seo_integrations[] = new EMCP_Tools_Visibility_Integration();
 		}
-		// TST MCP: Yoast SEO and Rank Math adapters are free in this fork.
+		// TST MCP: Yoast SEO and Rank Math adapters are free in this build.
 		if ( class_exists( 'RankOrbit_MCP_Yoast_Integration' ) ) {
 			$seo_integrations[] = new RankOrbit_MCP_Yoast_Integration();
 		}
@@ -708,7 +708,7 @@ class EMCP_Tools_Ability_Registrar {
 			$this->ability_names = array_merge( $this->ability_names, $cloud->get_ability_names() );
 		}
 
-		// EMCP Cloud sync tools — only when the site is connected to a cloud account.
+		// TST MCP Cloud sync tools — only when the site is connected to a cloud account.
 		if ( class_exists( 'EMCP_Tools_Cloud_Abilities' ) && class_exists( 'EMCP_Tools_Cloud_Module' )
 			&& EMCP_Tools_Cloud_Module::is_enabled() && EMCP_Tools_Cloud::is_connected() ) {
 			$cloud_sync = new EMCP_Tools_Cloud_Abilities();

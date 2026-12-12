@@ -234,11 +234,11 @@ class EMCP_Tools_Schema_Compat {
 		return $value;
 	}
 
-	/** @var int How many EMCP tool callbacks are running (nested calls count). */
+	/** @var int How many TST MCP tool callbacks are running (nested calls count). */
 	private static $depth = 0;
 
 	/**
-	 * Whether an EMCP tool callback is running. Kept here, released in a finally, because core's
+	 * Whether an TST MCP tool callback is running. Kept here, released in a finally, because core's
 	 * WP_Ability::execute() skips wp_after_execute_ability on an error result, a failed output
 	 * check or an exception, so a before/after pair would stay raised in a long-lived process.
 	 *

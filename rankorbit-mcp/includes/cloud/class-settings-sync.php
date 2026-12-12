@@ -2,7 +2,7 @@
 /**
  * Turnkey EMCP settings sync.
  *
- * Collect a curated allowlist of EMCP's own settings, push them to EMCP Cloud,
+ * Collect a curated allowlist of EMCP's own settings, push them to TST MCP Cloud,
  * and pull + apply them on another connected site. Paid-Cloud gated
  * (`syncSettings` entitlement). Never touches secrets or site-specific keys.
  *

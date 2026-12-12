@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * MCP Adapter 0.7 refuses every request after `initialize` that lacks an
  * `MCP-Protocol-Version` header when the session negotiated 2025-06-18 or later
  * (HTTP 400, "MCP-Protocol-Version header is required"). 0.6 never checked it,
- * so clients that only send `Mcp-Session-Id` (the EMCP Cloud Gateway up to
+ * so clients that only send `Mcp-Session-Id` (the TST MCP Cloud Gateway up to
  * 2026-10-30, older SDK builds) stopped working when 3.21.0 bundled 0.7.1.
  *
  * The 2025-06-18 transport spec lets a server rely on the version negotiated at
