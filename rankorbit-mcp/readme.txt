@@ -3,7 +3,7 @@ Contributors: trickysofttech
 Tags: mcp, ai, elementor, page-builder, automation
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.29.5
+Stable tag: 3.29.6
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,9 @@ The plugin only contacts outside services for features you use:
 * The URL you ask a tool to fetch, for example when sideloading an image.
 
 == Changelog ==
+
+= 3.29.6 =
+* White label: the technical tool identifier shown under each tool on the Tools screen is now hidden. Each tool still shows its name, description and on/off switch, and nothing about how tools work changes — the identifier is still what AI clients use behind the scenes.
 
 = 3.29.5 =
 * Fix: the top navigation bar and the breadcrumb bar could overlap on the first two rows. They now stack cleanly. Appearance only — no change to any feature.

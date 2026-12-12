@@ -288,7 +288,19 @@ html:has( .eui-frame ) {
 }
 
 /* ------------------------------------------------------------------ *
- * 4. Small premium touches on the content shell.
+ * 4. White label — hide the raw tool-identifier chip.
+ *    The chip (e.g. "emcp-tools/create-page") is the technical ability
+ *    name the AI client calls AND the enable/disable key, so it must
+ *    stay unchanged in the markup and the payload. It does not need to
+ *    be shown to the customer: hiding it is display-only and reversible.
+ *    Each tool keeps its friendly name, description, badge and toggle.
+ * ------------------------------------------------------------------ */
+.eui-frame .eui-tool__slug {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * 5. Small premium touches on the content shell.
  * ------------------------------------------------------------------ */
 .eui-frame .eui-frame__content {
 	padding-block-start: 24px;

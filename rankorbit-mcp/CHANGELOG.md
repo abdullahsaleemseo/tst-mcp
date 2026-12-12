@@ -2,6 +2,12 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.29.6] - 2026
+
+> White label: hide the raw tool-identifier chip on the Tools screen.
+
+- White label: hide the `.eui-tool__slug` chip (e.g. `emcp-tools/create-page`) via the CSS overlay. The chip is the technical ability name the MCP adapter exposes to AI clients (`wp_register_ability( 'emcp-tools/…' )`) and the enable/disable key, so the markup, payload and 451 hardcoded identifiers are left untouched — only the display is hidden. Each tool keeps its friendly name, description, badge and toggle. Display-only and reversible; no functional, protocol or OAuth-endpoint change.
+
 ## [3.29.5] - 2026
 
 > Fixes an overlap between the top navigation bar and the breadcrumb bar.
