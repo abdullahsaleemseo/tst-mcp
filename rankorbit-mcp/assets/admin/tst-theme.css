@@ -194,9 +194,14 @@ html:has( .eui-frame ) {
 	padding-block-start: 0 !important;
 }
 
-/* The collapse / icon-rail toggle is meaningless for a top bar. */
+/* The collapse / icon-rail toggle is meaningless for a top bar: hide it, and
+   drop the divider the breadcrumb nav drew against it so nothing is left over. */
 .eui-frame .eui-frame-collapse {
 	display: none !important;
+}
+.eui-frame .eui-frame-collapse + nav {
+	border-inline-start: 0;
+	padding-inline-start: 0;
 }
 
 /* The breadcrumb bar sits just under the nav; it keeps its own sticky
