@@ -86,6 +86,16 @@ final class EMCP_Tools_Plan_Gate {
 		'list-themes', 'search-themes', 'install-theme', 'switch-theme', 'update-theme', 'delete-theme',
 		// Users.
 		'list-users', 'get-user', 'create-user', 'update-user',
+		// Comments / moderation.
+		'list-comments', 'get-comment', 'create-comment', 'update-comment', 'delete-comment',
+		// Post revisions.
+		'list-revisions', 'get-revision', 'restore-revision',
+		// Post meta (custom fields).
+		'get-post-meta', 'set-post-meta', 'delete-post-meta',
+		// Transients (cache).
+		'get-transient', 'set-transient', 'delete-transient',
+		// Scheduled events (WP-Cron).
+		'list-cron-events', 'run-cron-event', 'schedule-cron-event', 'unschedule-cron-event',
 		// Project memory.
 		'recall', 'remember', 'save-session-summary',
 	);

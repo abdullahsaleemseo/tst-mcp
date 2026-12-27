@@ -329,6 +329,54 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					),
 				),
 			),
+			'wp_comments'      => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Comments', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-comments'  => array( 'label' => __( 'List Comments', 'emcp-tools' ),  'description' => __( 'Lists comments with status, post and search filters.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/get-comment'    => array( 'label' => __( 'Get Comment', 'emcp-tools' ),    'description' => __( 'Returns one comment in full.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/create-comment' => array( 'label' => __( 'Create Comment', 'emcp-tools' ), 'description' => __( 'Adds a comment or reply to a post.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/update-comment' => array( 'label' => __( 'Update Comment', 'emcp-tools' ), 'description' => __( 'Moderates (approve/spam/trash) or edits a comment.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-comment' => array( 'label' => __( 'Delete Comment', 'emcp-tools' ), 'description' => __( 'Trashes or permanently deletes a comment.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_revisions'     => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Post Revisions', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-revisions'   => array( 'label' => __( 'List Revisions', 'emcp-tools' ),   'description' => __( 'Lists a post\'s stored revisions.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/get-revision'     => array( 'label' => __( 'Get Revision', 'emcp-tools' ),     'description' => __( 'Returns one revision\'s full content.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/restore-revision' => array( 'label' => __( 'Restore Revision', 'emcp-tools' ), 'description' => __( 'Rolls a post back to a stored revision.', 'emcp-tools' ), 'badges' => array() ),
+				),
+			),
+			'wp_post_meta'     => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Custom Fields (Meta)', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/get-post-meta'    => array( 'label' => __( 'Get Post Meta', 'emcp-tools' ),    'description' => __( 'Reads a post\'s custom fields.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/set-post-meta'    => array( 'label' => __( 'Set Post Meta', 'emcp-tools' ),    'description' => __( 'Creates or updates a custom field value.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-post-meta' => array( 'label' => __( 'Delete Post Meta', 'emcp-tools' ), 'description' => __( 'Deletes a custom field from a post.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_transients'    => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Transients & Cache', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/get-transient'    => array( 'label' => __( 'Get Transient', 'emcp-tools' ),    'description' => __( 'Reads a cached transient value.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/set-transient'    => array( 'label' => __( 'Set Transient', 'emcp-tools' ),    'description' => __( 'Creates or updates a transient with optional expiry.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-transient' => array( 'label' => __( 'Delete Transient', 'emcp-tools' ), 'description' => __( 'Deletes a transient to force a cache refresh.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_cron'          => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Scheduled Events (Cron)', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-cron-events'       => array( 'label' => __( 'List Cron Events', 'emcp-tools' ),       'description' => __( 'Lists scheduled WP-Cron events.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/run-cron-event'         => array( 'label' => __( 'Run Cron Event', 'emcp-tools' ),         'description' => __( 'Runs a scheduled hook immediately.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/schedule-cron-event'    => array( 'label' => __( 'Schedule Cron Event', 'emcp-tools' ),    'description' => __( 'Schedules a one-off or recurring event.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/unschedule-cron-event'  => array( 'label' => __( 'Unschedule Cron Event', 'emcp-tools' ),  'description' => __( 'Removes scheduled events for a hook.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
 			'wp_settings'      => array(
 				'platform' => 'wordpress',
 				'label' => __( 'WordPress Settings', 'emcp-tools' ),

@@ -2,6 +2,17 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.30.0] - 2026
+
+> New dedicated WordPress-core tools (batch 1 of the "every operation" coverage work).
+
+- New ability group **Comments** (`class-comment-abilities.php`): `list-comments`, `get-comment`, `create-comment`, `update-comment` (approve/hold/spam/trash/untrash + content edit), `delete-comment` (trash or force). Writes require `moderate_comments`.
+- New ability group **Post Revisions** (`class-revision-abilities.php`): `list-revisions`, `get-revision`, `restore-revision` over native WP revisions; `edit_post` enforced on the parent.
+- New ability group **Post meta** (`class-post-meta-abilities.php`): `get-post-meta`, `set-post-meta`, `delete-post-meta`; protected underscore keys refused unless `allow_protected`.
+- New ability group **Transients** (`class-transient-abilities.php`): `get-transient`, `set-transient`, `delete-transient` (`manage_options`).
+- New ability group **WP-Cron** (`class-cron-abilities.php`): `list-cron-events`, `run-cron-event`, `schedule-cron-event`, `unschedule-cron-event` (`manage_options`).
+- Wiring: all 18 tools required in `class-bootstrap.php`, registered in `class-ability-registrar.php`, shown in five new `trait-admin-catalog.php` categories, and placed on the Standard plan in `class-plan-gate.php`. Destructive tools carry the `destructive` annotation/badge. No existing tool, protocol name or OAuth endpoint changed.
+
 ## [3.29.6] - 2026
 
 > White label: hide the raw tool-identifier chip on the Tools screen.
