@@ -3,7 +3,7 @@ Contributors: trickysofttech
 Tags: mcp, ai, elementor, page-builder, automation
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.30.0
+Stable tag: 3.31.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,9 @@ The plugin only contacts outside services for features you use:
 * The URL you ask a tool to fetch, for example when sideloading an image.
 
 == Changelog ==
+
+= 3.31.0 =
+* New tools: Roles & Capabilities (list, create, edit capabilities, delete), high-privilege User Administration (change a user's role, delete a user with content reassignment), advanced Options (read, set, delete any option) and Content Import from a WordPress WXR export. These are powerful: they live on higher plans, keep administrators and site-breaking settings protected behind explicit flags, and import as drafts by default. Nothing existing changed.
 
 = 3.30.0 =
 * New tools: full WordPress Comments management (list, view, create/reply, moderate — approve, hold, spam, trash — and delete), Post Revisions (list, view, restore), Custom Fields / post meta (read, set, delete), Transients & cache (get, set, delete), and Scheduled Events / WP-Cron (list, run, schedule, unschedule). All are on the Standard plan and respect the usual permission and on/off controls; nothing existing changed.

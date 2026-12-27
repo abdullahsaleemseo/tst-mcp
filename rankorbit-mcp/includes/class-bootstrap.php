@@ -562,6 +562,10 @@ class EMCP_Tools_Bootstrap {
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-post-meta-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-transient-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-cron-abilities.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-role-abilities.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-user-admin-abilities.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-option-abilities.php';
+		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-import-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-nav-menu-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-acf-abilities.php';
 		require_once EMCP_TOOLS_DIR . 'includes/abilities/class-metabox-abilities.php';

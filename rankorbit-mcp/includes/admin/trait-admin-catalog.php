@@ -377,6 +377,40 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					'emcp-tools/unschedule-cron-event'  => array( 'label' => __( 'Unschedule Cron Event', 'emcp-tools' ),  'description' => __( 'Removes scheduled events for a hook.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
 				),
 			),
+			'wp_roles'         => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Roles & Capabilities', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-roles'        => array( 'label' => __( 'List Roles', 'emcp-tools' ),        'description' => __( 'Lists roles with their capabilities and user counts.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/create-role'       => array( 'label' => __( 'Create Role', 'emcp-tools' ),       'description' => __( 'Creates a role with capabilities (admin caps guarded).', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/update-role-caps'  => array( 'label' => __( 'Update Role Capabilities', 'emcp-tools' ), 'description' => __( 'Grants or revokes capabilities on a role.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-role'       => array( 'label' => __( 'Delete Role', 'emcp-tools' ),       'description' => __( 'Deletes a custom role (core roles protected).', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_user_admin'    => array(
+				'platform' => 'wordpress',
+				'label' => __( 'User Administration', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/set-user-role' => array( 'label' => __( 'Set User Role', 'emcp-tools' ), 'description' => __( 'Changes a user\'s role (admins protected).', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-user'   => array( 'label' => __( 'Delete User', 'emcp-tools' ),   'description' => __( 'Deletes a user, optionally reassigning their posts (admins and self protected).', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_options'       => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Options (Advanced)', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/get-option'    => array( 'label' => __( 'Get Option', 'emcp-tools' ),    'description' => __( 'Reads any wp_options value by name.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/update-option' => array( 'label' => __( 'Update Option', 'emcp-tools' ), 'description' => __( 'Sets any option (site-breaking options guarded).', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-option' => array( 'label' => __( 'Delete Option', 'emcp-tools' ), 'description' => __( 'Deletes an option (site-breaking options guarded).', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'wp_import'        => array(
+				'platform' => 'wordpress',
+				'label' => __( 'Import', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/import-content' => array( 'label' => __( 'Import Content (WXR)', 'emcp-tools' ), 'description' => __( 'Imports posts, pages, terms and custom fields from a WordPress WXR export.', 'emcp-tools' ), 'badges' => array() ),
+				),
+			),
 			'wp_settings'      => array(
 				'platform' => 'wordpress',
 				'label' => __( 'WordPress Settings', 'emcp-tools' ),

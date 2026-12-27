@@ -277,6 +277,22 @@ class EMCP_Tools_Ability_Registrar {
 		$cron->register();
 		$this->ability_names = array_merge( $this->ability_names, $cron->get_ability_names() );
 
+		$roles = new EMCP_Tools_Role_Abilities();
+		$roles->register();
+		$this->ability_names = array_merge( $this->ability_names, $roles->get_ability_names() );
+
+		$user_admin = new EMCP_Tools_User_Admin_Abilities();
+		$user_admin->register();
+		$this->ability_names = array_merge( $this->ability_names, $user_admin->get_ability_names() );
+
+		$options = new EMCP_Tools_Option_Abilities();
+		$options->register();
+		$this->ability_names = array_merge( $this->ability_names, $options->get_ability_names() );
+
+		$import = new EMCP_Tools_Import_Abilities();
+		$import->register();
+		$this->ability_names = array_merge( $this->ability_names, $import->get_ability_names() );
+
 		// WordPress Nav Menu abilities (menus, items, theme locations, render).
 		$nav_menus = new EMCP_Tools_Nav_Menu_Abilities();
 		$nav_menus->register();

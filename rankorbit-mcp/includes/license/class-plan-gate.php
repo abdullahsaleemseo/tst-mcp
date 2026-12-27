@@ -53,6 +53,12 @@ final class EMCP_Tools_Plan_Gate {
 		'run-wp-cli', 'dispatch-wp-cli', 'get-wp-cli-job', 'list-wp-cli-jobs',
 		// Server.
 		'list-processes', 'kill-process', 'search-access-log',
+		// Roles & capabilities (high privilege).
+		'list-roles', 'create-role', 'update-role-caps', 'delete-role',
+		// High-privilege user administration.
+		'set-user-role', 'delete-user',
+		// Raw options (beyond the curated get-settings allowlist).
+		'get-option', 'update-option', 'delete-option',
 		// Custom code (CSS / JS / code snippets).
 		'add-custom-css', 'add-custom-js', 'add-code-snippet', 'list-code-snippets', 'update-code-snippet', 'delete-code-snippet',
 		// Custom widgets and blocks (generated code) and their export / import.
@@ -79,8 +85,8 @@ final class EMCP_Tools_Plan_Gate {
 		// Backup and migrate.
 		'create-backup', 'get-backup-status', 'delete-backup', 'list-backups', 'migrate-site', 'sync-to-live',
 		'list-syncable-changes', 'sync-content-item', 'discard-sync-change',
-		// Content export as files.
-		'export-content', 'restore-content', 'list-content-exports',
+		// Content export as files and WXR import.
+		'export-content', 'restore-content', 'list-content-exports', 'import-content',
 		// Plugins and themes.
 		'list-plugins', 'search-plugins', 'install-plugin', 'activate-plugin', 'deactivate-plugin', 'update-plugin', 'delete-plugin',
 		'list-themes', 'search-themes', 'install-theme', 'switch-theme', 'update-theme', 'delete-theme',

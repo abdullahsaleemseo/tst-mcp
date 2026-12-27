@@ -2,6 +2,16 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.31.0] - 2026
+
+> Sensitive WordPress-core tools (batch 2 of the "every operation" coverage work).
+
+- New ability group **Roles & Capabilities** (`class-role-abilities.php`): `list-roles`, `create-role`, `update-role-caps`, `delete-role`. Admin-grade caps need `allow_admin`; core roles and the administrator role are protected; roles in use need `force`.
+- New ability group **User Administration** (`class-user-admin-abilities.php`): `set-user-role`, `delete-user`. Administrators are off-limits, self-deletion is blocked, promotions to admin-grade need `allow_admin`, and delete supports `reassign_to`.
+- New ability group **Options (advanced)** (`class-option-abilities.php`): `get-option`, `update-option`, `delete-option` over the full wp_options table; a critical-option blocklist (siteurl, home, template, active_plugins, default_role, admin_email, ...) is refused unless `allow_critical`.
+- New ability **Content import** (`class-import-abilities.php`): `import-content` parses a WXR export (via `xml` or `url`) and recreates posts/pages/CPTs with terms and non-protected meta; imports as drafts by default; XXE-safe parse (`LIBXML_NONET`); no media download or author remap.
+- Wiring: all 10 tools required in `class-bootstrap.php`, registered in `class-ability-registrar.php`, shown in four new `trait-admin-catalog.php` categories. Plan gate: roles, user-admin and options are **Premium**; import is **Standard**. No existing tool, protocol name or OAuth endpoint changed.
+
 ## [3.30.0] - 2026
 
 > New dedicated WordPress-core tools (batch 1 of the "every operation" coverage work).
