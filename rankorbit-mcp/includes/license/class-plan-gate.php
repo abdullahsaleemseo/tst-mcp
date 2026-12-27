@@ -87,6 +87,8 @@ final class EMCP_Tools_Plan_Gate {
 		'list-syncable-changes', 'sync-content-item', 'discard-sync-change',
 		// Content export as files and WXR import.
 		'export-content', 'restore-content', 'list-content-exports', 'import-content',
+		// Elementor Pro form submissions (collected visitor data).
+		'list-form-submissions', 'get-form-submission', 'delete-form-submission',
 		// Plugins and themes.
 		'list-plugins', 'search-plugins', 'install-plugin', 'activate-plugin', 'deactivate-plugin', 'update-plugin', 'delete-plugin',
 		'list-themes', 'search-themes', 'install-theme', 'switch-theme', 'update-theme', 'delete-theme',

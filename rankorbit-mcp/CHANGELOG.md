@@ -2,6 +2,17 @@
 
 > TST MCP (MCP by Tricky Soft Tech). All notable changes are listed here; the user-facing summary is in `readme.txt`.
 
+## [3.32.0] - 2026
+
+> Elementor Pro tools (batch 3, final batch of the "every operation" coverage work).
+
+- New ability group **Form Submissions** (`class-form-submissions-abilities.php`): `list-form-submissions`, `get-form-submission`, `delete-form-submission` over the Elementor Pro `e_submissions` / `e_submissions_values` tables; a `SHOW TABLES` guard returns `available:false` when Pro is absent. Standard plan.
+- New ability group **Custom Fonts** (`class-elementor-font-abilities.php`): `list-custom-fonts`, `get-custom-font`, `create-custom-font`, `delete-custom-font` over the `elementor_font` post type and its `elementor_font_files` meta. Create uses already-uploaded font files (no upload step).
+- New ability group **Global Widgets** (`class-global-widget-abilities.php`): `list-global-widgets`, `get-global-widget`, `delete-global-widget` over `elementor_library` posts of template type `widget`/`global-widget`.
+- All three groups register only when Elementor is active (registrar `$elementor_active` guard) and self-check their data store at runtime. Shown in three new `trait-admin-catalog.php` Elementor categories.
+- Deliberately **not** added as separate tools: Elementor **motion effects** (already settable via `update-element` / `get-element-settings`) and Elementor **native revisions** (Elementor rides WordPress revisions, handled by `list-revisions` / `restore-revision` from 3.30.0).
+- No existing tool, protocol name or OAuth endpoint changed.
+
 ## [3.31.0] - 2026
 
 > Sensitive WordPress-core tools (batch 2 of the "every operation" coverage work).

@@ -293,6 +293,21 @@ class EMCP_Tools_Ability_Registrar {
 		$import->register();
 		$this->ability_names = array_merge( $this->ability_names, $import->get_ability_names() );
 
+		// Elementor Pro features (self-guard at runtime; only registered with Elementor active).
+		if ( $elementor_active ) {
+			$form_subs = new EMCP_Tools_Form_Submissions_Abilities();
+			$form_subs->register();
+			$this->ability_names = array_merge( $this->ability_names, $form_subs->get_ability_names() );
+
+			$el_fonts = new EMCP_Tools_Elementor_Font_Abilities();
+			$el_fonts->register();
+			$this->ability_names = array_merge( $this->ability_names, $el_fonts->get_ability_names() );
+
+			$global_widgets = new EMCP_Tools_Global_Widget_Abilities();
+			$global_widgets->register();
+			$this->ability_names = array_merge( $this->ability_names, $global_widgets->get_ability_names() );
+		}
+
 		// WordPress Nav Menu abilities (menus, items, theme locations, render).
 		$nav_menus = new EMCP_Tools_Nav_Menu_Abilities();
 		$nav_menus->register();

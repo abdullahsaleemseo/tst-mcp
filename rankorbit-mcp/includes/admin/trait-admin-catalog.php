@@ -411,6 +411,34 @@ trait EMCP_Tools_Admin_Catalog_Trait {
 					'emcp-tools/import-content' => array( 'label' => __( 'Import Content (WXR)', 'emcp-tools' ), 'description' => __( 'Imports posts, pages, terms and custom fields from a WordPress WXR export.', 'emcp-tools' ), 'badges' => array() ),
 				),
 			),
+			'el_form_subs'     => array(
+				'platform' => 'elementor',
+				'label' => __( 'Form Submissions', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-form-submissions'  => array( 'label' => __( 'List Form Submissions', 'emcp-tools' ),  'description' => __( 'Lists Elementor Pro form submissions.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/get-form-submission'    => array( 'label' => __( 'Get Form Submission', 'emcp-tools' ),    'description' => __( 'Returns one submission with its field values.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/delete-form-submission' => array( 'label' => __( 'Delete Form Submission', 'emcp-tools' ), 'description' => __( 'Permanently deletes a form submission.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'el_fonts'         => array(
+				'platform' => 'elementor',
+				'label' => __( 'Custom Fonts', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-custom-fonts'  => array( 'label' => __( 'List Custom Fonts', 'emcp-tools' ),  'description' => __( 'Lists Elementor Pro custom fonts.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/get-custom-font'    => array( 'label' => __( 'Get Custom Font', 'emcp-tools' ),    'description' => __( 'Returns a custom font and its variations.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/create-custom-font' => array( 'label' => __( 'Create Custom Font', 'emcp-tools' ), 'description' => __( 'Registers a custom font from uploaded font files.', 'emcp-tools' ), 'badges' => array() ),
+					'emcp-tools/delete-custom-font' => array( 'label' => __( 'Delete Custom Font', 'emcp-tools' ), 'description' => __( 'Deletes a custom font.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
+			'el_global_widgets'=> array(
+				'platform' => 'elementor',
+				'label' => __( 'Global Widgets', 'emcp-tools' ),
+				'tools' => array(
+					'emcp-tools/list-global-widgets'  => array( 'label' => __( 'List Global Widgets', 'emcp-tools' ),  'description' => __( 'Lists Elementor Pro global widgets.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/get-global-widget'    => array( 'label' => __( 'Get Global Widget', 'emcp-tools' ),    'description' => __( 'Returns a global widget and its element data.', 'emcp-tools' ), 'badges' => array( 'read-only' ) ),
+					'emcp-tools/delete-global-widget' => array( 'label' => __( 'Delete Global Widget', 'emcp-tools' ), 'description' => __( 'Deletes a global widget.', 'emcp-tools' ), 'badges' => array( 'destructive' ) ),
+				),
+			),
 			'wp_settings'      => array(
 				'platform' => 'wordpress',
 				'label' => __( 'WordPress Settings', 'emcp-tools' ),

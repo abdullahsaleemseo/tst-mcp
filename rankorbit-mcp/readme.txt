@@ -3,7 +3,7 @@ Contributors: trickysofttech
 Tags: mcp, ai, elementor, page-builder, automation
 Requires at least: 6.9
 Tested up to: 7.1
-Stable tag: 3.31.0
+Stable tag: 3.32.0
 Requires PHP: 8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,9 @@ The plugin only contacts outside services for features you use:
 * The URL you ask a tool to fetch, for example when sideloading an image.
 
 == Changelog ==
+
+= 3.32.0 =
+* New tools (Elementor Pro): Form Submissions (list, view with all field values, delete), Custom Fonts (list, view, create from uploaded files, delete) and Global Widgets (list, view, delete). They appear only when Elementor Pro is active and report cleanly when a feature is not installed. Note: Elementor motion effects are already handled by the existing element tools, and Elementor revisions by the Post Revisions tools, so no separate tools were added for those. Nothing existing changed.
 
 = 3.31.0 =
 * New tools: Roles & Capabilities (list, create, edit capabilities, delete), high-privilege User Administration (change a user's role, delete a user with content reassignment), advanced Options (read, set, delete any option) and Content Import from a WordPress WXR export. These are powerful: they live on higher plans, keep administrators and site-breaking settings protected behind explicit flags, and import as drafts by default. Nothing existing changed.
